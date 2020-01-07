@@ -1,0 +1,17 @@
+{
+  "name": "fundamentalhealth_website",
+  "version": "1.0.0",
+  "description": "main website",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "mclaysen",
+  "license": "ISC",
+  "dependencies": {
+    "bootstrap": "^4.4.1",
+    "fullpage.js": "^3.0.8",
+    "jquery": "^3.4.1",
+    "popper.js": "^1.16.0"
+  }
+}
