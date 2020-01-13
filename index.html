@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="/node_modules/fullpage.js/dist/fullpage.min.css" />
     <!--<link rel="stylesheet" href="/css/cover.css">-->
     <link rel="stylesheet" href="/css/layout.css">
-    <link rel="icon" href="assets/logo.ico">
+    <link rel="icon" href="assets/fundamental_health.ico">
     <title>FundaMental Health</title>
   </head>
   <body>
@@ -17,13 +17,13 @@
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
+        <div class="collapse navbar-collapse mr-0" id="navbarNav">
           <ul class="navbar-nav" id="menu">
             <li class="nav-item" data-menuanchor="main"><a class="nav-link" href="#main">Home</a></li>
             <li class="nav-item" data-menuanchor="about"><a class="nav-link" href="#about">About</a></li>
             <li class="nav-item" data-menuanchor="contact"><a class="nav-link" href="#contact">Contact</a></li>
           </ul>
-        </div>
+        </div> 
       </nav>
 
 
@@ -31,7 +31,7 @@
         <div class="section" id="mainSection">
 
             <div class="d-flex justify-content-center">
-              <img src="/assets/logo-nobg.png" class="img-fluid" height="450px" />
+              <img src="/assets/fundamental_health.png" class="img-fluid" height="450px"/>
             </div>
 
             <!--<h1 style="text-align: center;" class="">Welcome to FundaMental Health</h1>
@@ -41,26 +41,30 @@
         </div>
         <div class="section" id="aboutSection">
           <div class="container">
-            <h1 style="text-align: center;">Welcome to FundaMental Health</h1>
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11759.77733451493!2d-83.19705015057548!3d42.53523720636693!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8824c7de0fcd3a83%3A0x37e31186de4ecca0!2sFundaMental%20Health%2C%20PLLC!5e0!3m2!1sen!2sus!4v1578362573417!5m2!1sen!2sus" width="400" height="300" frameborder="0" style="border:0;" allowfullscreen=""></iframe>
+            <h1 style="text-align: left;">Welcome to FundaMental Health</h1>
+            <!--<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11759.77733451493!2d-83.19705015057548!3d42.53523720636693!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8824c7de0fcd3a83%3A0x37e31186de4ecca0!2sFundaMental%20Health%2C%20PLLC!5e0!3m2!1sen!2sus!4v1578362573417!5m2!1sen!2sus" width="400" height="300" frameborder="0" style="border:0;" allowfullscreen=""></iframe>-->
+            <div id="map"></div>
           </div>
         </div>
         <div class="section" id="contactSection">
           <div class="container">
+            <div class="shadow p-3 mb-5 bg-white rounded">
+              
+            <h1 style="text-align: left;">Contact us</h1>
 
-            <h1 style="text-align: center;">Contact us</h1>
-
-            <form>
+            <form action="/server/BAL/EmailHandler.php" method="POST">
               <div class="form-row">
                 <div class="col">
-                  <input type="text" class="form-control" placeholder="First name">
+                  <input type="text" class="form-control" name="firstName" placeholder="First name">
                 </div>
                 <div class="col">
-                  <input type="text" class="form-control" placeholder="Last name">
+                  <input type="text" class="form-control" name="email" placeholder="Last name">
                 </div>
               </div>
+              <button type="submit" class="btn btn-primary">Submit</button>
             </form>
           </div>
+        </div>
         </div>
       </div>
 
@@ -68,6 +72,9 @@
     <script src="/node_modules/popper.js/dist/umd/popper.min.js"></script>
     <script src="/node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
     <script src="/node_modules/fullpage.js/dist/fullpage.min.js"></script>
+    <script async defer
+src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAkn5MrEbNLDEbXLnSnxNSmZhrlp8360Z4&callback=initMap">
+</script>
     <script>
       new fullpage('#fullpage', {
         //options here
@@ -77,6 +84,16 @@
         anchors: ["main", "about", "contact"],
         paddingTop: "100px"
       });
+
+      function initMap()  {
+        // The location of Uluru
+        var uluru = {lat: -25.344, lng: 131.036};
+        // The map, centered at Uluru
+        var map = new google.maps.Map(
+            document.getElementById('map'), {zoom: 4, center: uluru});
+        // The marker, positioned at Uluru
+        var marker = new google.maps.Marker({position: uluru, map: map});
+      }
     </script>
   </body>
 </html>
