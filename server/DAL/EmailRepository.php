@@ -24,14 +24,15 @@
             } else {
               echo '<p>Connection to MySQL server successfully established.</p >';
             }
-            $c->query("INSERT INTO Emails (Body, Email, TimeSent) VALUES ('Matt','Claysen',NOW())");
-            //$stmt = $c->prepare("INSERT INTO Emails (Body, Email, TimeSent) VALUES (?,?,NOW())");
-            //$stmt->bind_param($email->firstName, $email->lastName);
-
-            //$stmt->execute();
-            //printf("%d Row inserted.\n", $stmt->affected_rows);
-            //printf($stmt->error_list);
-            //$stmt->close();
+            
+            $stmt = $c->prepare("INSERT INTO Emails (Body, Email, TimeSent) VALUES (?,?,?)");
+            $currentTime = new DateTime();
+            $stmt->bind_param("sss", $email->firstName, $email->lastName, $currentTime->format("Y-m-d H:i:s"));
+            
+            $stmt->execute();
+            printf("%d Row inserted.\n", $stmt->affected_rows);
+            print_r(printf($stmt->error_list));
+            $stmt->close();
             $c->close();
         }
     }
