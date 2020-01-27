@@ -1,14 +1,16 @@
 <?php
     include $_SERVER['DOCUMENT_ROOT']."/server/DAL/EmailRepository.php";
 
-    //if(!empty($_POST["email"]))
-    //{
+    if($_SERVER['REQUEST_METHOD'] == 'POST')
+    {
         $repo = new EmailRepository();
         $data = new Email();
-        $data->firstName = "Matt";
-        $data->lastName = "claysen";
+        $data->FirstName = $_POST["firstName"];
+        $data->LastName = $_POST["lastName"];
+        $data->EmailAddress = $_POST["emailAddress"];
+        $data->Subject = $_POST["subject"];
+        $data->Body = $_POST["body"];
         $data->TimeSent = new DateTime();
         $repo->storeEmail($data);
-    //}
-
+    }
 ?>

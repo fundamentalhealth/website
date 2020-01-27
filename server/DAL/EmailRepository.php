@@ -25,9 +25,9 @@
               echo '<p>Connection to MySQL server successfully established.</p >';
             }
             
-            $stmt = $c->prepare("INSERT INTO Emails (Body, Email, TimeSent) VALUES (?,?,?)");
-            $currentTime = new DateTime();
-            $stmt->bind_param("sss", $email->firstName, $email->lastName, $currentTime->format("Y-m-d H:i:s"));
+            $stmt = $c->prepare("INSERT INTO Emails (FirstName, LastName, EmailAddress, Subject, Body, TimeSent) VALUES (?,?,?,?,?,?)");
+            
+            $stmt->bind_param("ssssss", $email->FirstName, $email->LastName, $email->EmailAddress, $email->Subject, $email->Body, $email->TimeSent->format("Y-m-d H:i:s"));
             
             $stmt->execute();
             printf("%d Row inserted.\n", $stmt->affected_rows);

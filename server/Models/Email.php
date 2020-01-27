@@ -1,8 +1,11 @@
 <?php
     class Email
     {
-        public string $firstName;
-        public string $lastName;
+        public string $FirstName;
+        public string $LastName;
+        public string $EmailAddress;
+        public string $Subject;
+        public string $Body;
         public DateTime $TimeSent;
     }
 ?>
