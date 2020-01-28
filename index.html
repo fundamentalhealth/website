@@ -51,7 +51,9 @@
             <div class="shadow p-3 mb-5 bg-white rounded">
               
             <h1 style="text-align: left;">Contact us</h1>
-
+            <div class="emailSubmittedMessage" id="emailSubmittedHolder">
+              <p>Email submitted</p>
+            </div>
             <form action="/server/BAL/EmailHandler.php" method="POST" name="emailForm" id="emailForm">
               <div class="form-row">
                 <div class="form-group col-md-6">
@@ -111,7 +113,8 @@
             type: "POST",
             success: function(data)
             {
-              alert("submitted");
+              $("#emailSubmittedHolder").show();
+              $("#emailForm").hide();
             }
           })
         });

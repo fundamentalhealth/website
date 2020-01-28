@@ -11,3 +11,6 @@
     height: 400px;
     width: 100%;
 }
+#emailSubmittedHolder   {
+    display: none;
+}
