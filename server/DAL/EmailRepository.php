@@ -1,6 +1,6 @@
 <?php
 
-    include $_SERVER['DOCUMENT_ROOT']."/server/Models/Email.php";
+    require_once $_SERVER['DOCUMENT_ROOT']."/server/Models/Email.php";
 
     class EmailRepository
     {

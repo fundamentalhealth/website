@@ -83,8 +83,8 @@
     <script src="/node_modules/popper.js/dist/umd/popper.min.js"></script>
     <script src="/node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
     <script src="/node_modules/fullpage.js/dist/fullpage.min.js"></script>
-    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAkn5MrEbNLDEbXLnSnxNSmZhrlp8360Z4&callback=initMap">
-</script>
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAkn5MrEbNLDEbXLnSnxNSmZhrlp8360Z4&callback=initMap"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render=6LdjVc4UAAAAAINxMfGPX6uXy5bhcDMQrRR3Q-9N"></script>
     <script>
       new fullpage('#fullpage', {
         //options here
@@ -97,27 +97,34 @@
 
       function initMap()  {
         // The location of Uluru
-        var uluru = {lat: -25.344, lng: 131.036};
+        var fundamentalHealthLoc = {lat: 42.542455, lng:  -83.204600};
         // The map, centered at Uluru
         var map = new google.maps.Map(
-            document.getElementById('map'), {zoom: 4, center: uluru});
+            document.getElementById('map'), {zoom: 12, center: fundamentalHealthLoc});
         // The marker, positioned at Uluru
-        var marker = new google.maps.Marker({position: uluru, map: map});
+        var marker = new google.maps.Marker({position: fundamentalHealthLoc, map: map});
       }
       $(document).ready(function(){
+
         $("#emailForm").on("submit", function(e){
           e.preventDefault();
-          $.ajax({
-            url: "/server/BAL/EmailHandler.php",
-            data: $("#emailForm").serialize(),
-            type: "POST",
-            success: function(data)
-            {
-              $("#emailSubmittedHolder").show();
-              $("#emailForm").hide();
-            }
-          })
-        });
+          //recaptcha
+          grecaptcha.ready(function() {
+            grecaptcha.execute('6LdjVc4UAAAAAINxMfGPX6uXy5bhcDMQrRR3Q-9N', {action: 'homepage'}).then(function(token) {
+              $("#emailForm").prepend('<input type="hidden" name="g-recaptcha-response" value="' + token + '">');
+                  $.ajax({
+                  url: "/server/BAL/EmailHandler.php",
+                  data: $("#emailForm").serialize(),
+                  type: "POST",
+                  success: function(data)
+                  {
+                    $("#emailSubmittedHolder").show();
+                    $("#emailForm").hide();
+                  }
+                })
+              });
+            });
+          });
       });
     </script>
   </body>
