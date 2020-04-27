@@ -6,7 +6,9 @@
     background-attachment: fixed;
     background-image: linear-gradient(180deg, rgba(6,0,112,1) 0%, rgba(9,9,121,1) 33%, rgba(0,212,255,1) 100%);
 }*/
-
+body{
+    background-color: white;
+}
 #map    {
     height: 400px;
     width: 100%;
@@ -14,36 +16,139 @@
 #emailSubmittedHolder   {
     display: none;
 }
-
+.intro:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+.bouncing-arrow {
+    color: #D0D0D0;
+    position: absolute;
+    top: 500px;
+}
 body {
 	background: #2980b9;
 	color: #fff;
 	font-family: 'Lato', Arial, sans-serif;
 }
 
-#intro  {
-    background-image: url("../assets/P4071786.jpg");
-    background-position:center;
-    background-repeat:no-repeat;
+
+html{
+	height: 100%;
+}
+.main-content   {
+    background: url("../assets/P4071786.jpg") 50% 50% fixed;
+    background-size: cover;
+    z-index: 0;
 }
 
-.container svg {
-	display: block;
-}
-
-
-#trianglePath1 {
-	fill: #3498db;
-	stroke: #3498db;
-} 
-
-#trianglePath2 {
-	fill: #2072a7;
-	stroke: #2072a7;
-}
-
-.divider {
-    position: absolute;
-    bottom: 0;
+.intro-content  {
     width: 100%;
+    height: 100%;
+    padding-top: 175px;
+    z-index: 2;
+    position: relative;
+    vertical-align: center;
+}
+.services-content{
+    
+    padding-bottom: 90px;
+}
+
+.intro-content img {
+    margin-left: 1000px;
+    width: 500px;
+}
+.divider    {
+    position:absolute;
+    bottom:0; left:0;
+    width:100%; height:100px;
+    display:block;
+    background: none;
+    z-index: 99;
+    stroke-width: 4;
+}
+
+#intro .divider {
+    fill: white;
+    stroke: white;
+}
+
+#about .divider{
+    fill: #f5f5f5;
+    stroke: #f5f5f5;
+}
+
+#provider .divider{
+    fill: white;
+    stroke: white;
+}
+#services .divider{
+    fill: #f5f5f5;
+    stroke: #f5f5f5;
+}
+#contact .divider{
+    fill: white;
+    stroke: white;
+}
+#contact    {
+    background: #f5f5f5;
+    padding-top: 90px;
+    position: relative;
+    color: #404040;
+    padding-bottom: 100px;
+}
+#services {
+    background: white;
+    padding-top: 90px;
+    position: relative;
+    color: #404040;
+}
+#provider   {
+    background: #f5f5f5;
+    padding-top: 90px;
+    position: relative;
+    color: #404040;
+}
+#about  {
+    background: white;
+    padding-top: 90px;
+    position: relative;
+    
+    color:#404040;
+}
+
+.about-text{
+    display: table;
+    height: 407px;
+ } 
+ .about-content {
+    padding-bottom: 90px;
+ }
+
+.services-content   {
+    
+    padding-bottom: 90px;
+}
+
+.provider-content   {
+    
+    padding-bottom: 90px;
+}
+
+
+footer{
+    background: black;
+    padding: 100px 0;
+}
+
+footer p{
+    font-size: 14px;
+    color: #787878;
+    line-height: 27px;
 }

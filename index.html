@@ -1,139 +1,277 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta name="google-site-verification" content="3PHOhvLM7K8Lxea9XlbfA3ZqkKYRPkd1Dxjg4yunAo4" />
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="stylesheet" href="/node_modules/bootstrap/dist/css/bootstrap.min.css">
-    <!--<link rel="stylesheet" href="/css/cover.css">-->
-    <link rel="stylesheet" href="/css/layout.css">
-    <link rel="icon" href="assets/fundamental_health.ico">
-    <title>FundaMental Health</title>
-  </head>
-  <body>
-      <!--<nav class="navbar fixed-top navbar-expand-sm navbar-light bg-light" id="main-nav">
+  <html lang="en">
+    <head>
+      <meta name="google-site-verification" content="3PHOhvLM7K8Lxea9XlbfA3ZqkKYRPkd1Dxjg4yunAo4" />
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+      <link rel="stylesheet" href="/node_modules/bootstrap/dist/css/bootstrap.min.css">
+      <!--<link rel="stylesheet" href="/css/cover.css">-->
+      <link rel="stylesheet" href="/css/layout.css">
+      <link rel="stylesheet" href="/css/arrow.css">
+      <link rel="stylesheet" href="/node_modules/font-awesome/css/font-awesome.min.css">
+      <link rel="icon" href="assets/fundamental_health.ico">
+      <title>FundaMental Health</title>
+    </head>
+    <body class="main-content">
+      <nav class="navbar fixed-top navbar-expand-sm navbar-light bg-light" id="main-nav">
         <a class="navbar-brand" href="#">FundaMental Health</a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse mr-0" id="navbarNav">
           <ul class="navbar-nav" id="menu">
-            <li class="nav-item" data-menuanchor="main"><a class="nav-link" href="#main">Home</a></li>
+            <li class="nav-item" data-menuanchor="main"><a class="nav-link" href="#intro">Home</a></li>
             <li class="nav-item" data-menuanchor="about"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item" data-menuanchor="contact"><a class="nav-link" href="#provider">Provider Info</a></li>
             <li class="nav-item" data-menuanchor="contact"><a class="nav-link" href="#contact">Contact</a></li>
           </ul>
         </div> 
-      </nav>-->
-      <section id="intro">
-        <h1 style="text-align: left;">Welcome to FundaMental Health</h1>
+      </nav>
+      <section id="intro" class="intro">
+        <div class="intro-content content float-right">
+          <div class="main-logo">
+            <img src="./assets/fundamental_health.svg">
+            <a data-scroll href="#about" class="bouncing-arrow">
+              <i class="fa fa-angle-down fa-6 fa-bounce" style="font-size: 10em;"></i>
+            </a>
+          </div>
+        </div>
         <div class="divider">
-          <svg id="bigTriangleShadow" xmlns="http://www.w3.org/2000/svg" version="1.1" width="100%" height="100" viewBox="0 0 100 100" preserveAspectRatio="none">
-            <path id="trianglePath1" d="M0 0 L50 100 L100 0 Z" />
-            <path id="trianglePath2" d="M50 100 L100 40 L100 0 Z" />
+          <svg width="100%" height="100" viewBox="0 0 100 102" preserveAspectRatio="none">
+            <path d="M-10 0 L20 90 L110 0 V100 H0" />
           </svg>
-      </div>
+        </div>
       </section>
+      <section id="about" class="about">
+        <div class="container about-content">
+          <div class="row">
 
-      <div>
-        <div class="section" id="mainSection">
-
-            <div class="d-flex justify-content-center">
-              <img src="/assets/fundamental_health.png" class="img-fluid" height="450px"/>
-            </div>
-
-            <!--<h1 style="text-align: center;" class="">Welcome to FundaMental Health</h1>
-            <div style=>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean convallis sollicitudin sodales. Nullam volutpat eu metus sit amet accumsan. Mauris at dapibus enim. In iaculis, ligula vel ullamcorper interdum, dui nunc hendrerit elit, non sodales velit nibh ut lorem. Nunc dictum, est ac finibus venenatis, urna neque congue felis, a scelerisque massa nulla sit amet diam. Nam iaculis lorem consequat, scelerisque enim sodales, dictum mi. In tincidunt vehicula accumsan. Praesent vitae justo vitae mi aliquam tristique. Suspendisse in facilisis velit.
-            </div>-->
-        </div>
-        <div class="section" id="aboutSection">
-          <div class="container">
-            
-            <!--<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11759.77733451493!2d-83.19705015057548!3d42.53523720636693!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8824c7de0fcd3a83%3A0x37e31186de4ecca0!2sFundaMental%20Health%2C%20PLLC!5e0!3m2!1sen!2sus!4v1578362573417!5m2!1sen!2sus" width="400" height="300" frameborder="0" style="border:0;" allowfullscreen=""></iframe>-->
-            <div id="map"></div>
-          </div>
-        </div>
-        <div class="section" id="contactSection">
-          <div class="container">
-            <div class="shadow p-3 mb-5 bg-white rounded">
+            <div class="col-sm-8">
               
-            <h1 style="text-align: left;">Contact us</h1>
-            <div class="emailSubmittedMessage" id="emailSubmittedHolder">
-              <p>Email submitted</p>
+              <h2>Welcome to FundaMental Health</h2>
+              <p>FundaMental Health was established in January 2020 with a mission to provide comprehensive and
+                individualized mental health care in the Metro Detroit area. Treatment at FundaMental Health begins
+                with the consideration of many possible therapeutic options and is narrowed down to the most
+                appropriate treatment regimen for each client. Treatment modalities may include psychiatric care with
+                psychotropic medications, dietary supplementation, psychotherapy, lifestyle modification and other
+                natural treatment options. It is the belief at FundaMental Health that a thoughtful focus on each
+                individual’s unique treatment plan ensures the best likelihood for success in making rapid and
+                meaningful progress. After all, our mental health is FundaMental in our overall wellbeing!</p>
             </div>
-            <form action="/server/BAL/EmailHandler.php" method="POST" name="emailForm" id="emailForm">
-              <div class="form-row">
-                <div class="form-group col-md-6">
-                  <input type="text" class="form-control" name="firstName" placeholder="First name">
-                </div>
-                <div class="form-group col-md-6">
-                  <input type="text" class="form-control" name="lastName" placeholder="Last name">
-                </div>
-              </div>
-              <div class="form-group">
-                <input type="email" class="form-control" name="emailAddress" placeholder="Email address">
-              </div>
-              <div class="form-group">
-                <input type="text" class="form-control" name="subject" placeholder="Subject">
-              </div>
-              <div class="form-group">
-                <textarea class="form-control" name="body" rows="4"></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary">Submit</button>
-            </form>
+            <div class="col-sm-4" >
+              <img src="assets/waiting-room.jpg" width="100%">
+            </div>
+          </div>
+          <div class="divider">
+            <svg width="100%" height="100" viewBox="0 0 100 102" preserveAspectRatio="none">
+              <path d="M-10 0 L80 90 L110 0 V100 H0" />
+            </svg>
           </div>
         </div>
+      </section>
+      <section id="provider" class="provider">
+        <div class="container provider-content">
+          <div class="row">
+              <div class="col-sm-4">
+                <img src="/assets/marisa.jpg" width="100%">
+                
+              </div>
+              <div class="col-sm-8">
+                <h2>Provider</h2>
+                <p>
+                  Marisa Karcz Claysen is a certified physician assistant with an integrative and holistic approach to mental
+                  health treatment. She has over five years of working experience in psychiatry and has earned a
+                  Certificate of Added Qualifications in psychiatry through the National Commission on Certification of
+                  Physician Assistants. She graduated from the University of Detroit Mercy with a Master’s of Science in
+                  Physician Assistant Studies in 2014. She received her Bachelor’s of Science from the University of
+                  Michigan in Ann Arbor in Brain, Behavior and Cognitive Science with a minor in Medical Anthropology.
+                  She is licensed to treat, diagnose and prescribe for clients in the state of Michigan under a practice
+                  agreement with a licensed psychiatrist.
+                </p>
+              </div>
+          </div>
         </div>
-      </div>
+        <div class="divider">
+          <svg width="100%" height="100" viewBox="0 0 100 102" preserveAspectRatio="none">
+            <path d="M-10 0 L20 90 L110 0 V100 H0" />
+          </svg>
+        </div>
+      </section>
+      <section id="services" class="services">
+        <div class="container services-content">
+          <div class="row">
+            <div class="col-md-8">
+              <div class="row">
+                <h2>Services and Rates</h2>
+                <div class="col-md-10">
+                  90-minute initial psychiatric evaluation
+                </div>
+                <div class="col-md-2">
+                  $300
+                </div>
+              </div>
+              <BR />
+            
+              <div class="row">
+                <div class="col-md-10">
+                  30-minute medication management and psychoeducation follow up session
+                </div>
+                <div class="col-md-2">
+                  $100-130
+                </div>
+              </div>
+              <BR />
+              <div class="row">
+                <div class="col-md-10">
+                  60-minute session (medication management, psychotherapy, or combination)
+                </div>
+                <div class="col-md-2">
+                  $175
+                </div>
+              </div>
+              <BR />
+              <div class="row">
+                <div class="col-md-12">
+                  Phone consultation will be charged based on time spent, after care is established. There will not be a
+                  charge for intake phone call to schedule initial appointment.
+                </div>
+              </div>
+              <BR />
+              <div class="row">
+                <div class="col-md-12">
+                  Marisa is currently paneled with Blue Cross Blue Shield of Michigan. Upon request, she can provide
+                  detailed receipts for you to submit to your insurance company, if other than BCBS, and you can try to
+                  get reimbursement for services from your insurance provider.
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <img src="./assets/office-leaves.jpg" width="100%">
+            </div>
+          </div>
+        </div>
+        <div class="divider">
+          <svg width="100%" height="100" viewBox="0 0 100 102" preserveAspectRatio="none">
+            <path d="M-10 0 L80 90 L110 0 V100 H0" />
+          </svg>
+        </div>
+      </section>
+      <section id="contact" class="contact">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-6">
+              <img src="./assets/outside.jpg" width="100%">
+            </div>
+            <div class="col-md-6">
+              <address>
+                725 S Adams Rd, Ste 266
+                <br />
+                Birmingham, MI 48009
+                <br />
+                <i class="fa fa-phone" aria-hidden="true"></i> <a href="tel:+12482522829">248-252-2829</a>
+                <br />
+                <i class="fa fa-fax" aria-hidden="true"></i> 248-633-8825
+            </address>
+              <div>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2939.6070221772493!2d-83.20640604818726!3d42.542401879072905!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8824c7de0fcd3a83%3A0x37e31186de4ecca0!2sFundaMental%20Health%2C%20PLLC!5e0!3m2!1sen!2sus!4v1587951914269!5m2!1sen!2sus" width="400" height="300" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+              </div>
+            </div>
 
-    <script src="/node_modules/jquery/dist/jquery.min.js"></script>
-    <script src="/node_modules/popper.js/dist/umd/popper.min.js"></script>
-    <script src="/node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
-    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAkn5MrEbNLDEbXLnSnxNSmZhrlp8360Z4&callback=initMap"></script>
-    <script src="https://www.google.com/recaptcha/api.js?render=6LdjVc4UAAAAAINxMfGPX6uXy5bhcDMQrRR3Q-9N"></script>
-    <script>
+          </div>
+          <br />
+          <div class="row">
+
+            <div class="col-md-6">
+
+              <div class="container contact-content">
+                <div>
+                  
+                <h1 style="text-align: left;">Contact us</h1>
+                <div class="emailSubmittedMessage" id="emailSubmittedHolder">
+                  <p>Email submitted</p>
+                </div>
+                <form action="/server/BAL/EmailHandler.php" method="POST" name="emailForm" id="emailForm">
+                  <div class="form-row">
+                    <div class="form-group col-md-6">
+                      <input type="text" class="form-control" name="firstName" placeholder="First name">
+                    </div>
+                    <div class="form-group col-md-6">
+                      <input type="text" class="form-control" name="lastName" placeholder="Last name">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <input type="email" class="form-control" name="emailAddress" placeholder="Email address">
+                  </div>
+                  <div class="form-group">
+                    <input type="text" class="form-control" name="subject" placeholder="Subject">
+                  </div>
+                  <div class="form-group">
+                    <textarea class="form-control" placeholder="Message" name="body" rows="4"></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary float-right">Submit</button>
+                </form>
+                </div>
+              </div>
 
 
-      function setIntroHeight()  {
-        $("#intro").css("height", $(window).height() + "px");
+            </div>
+            <div class="col-md-6">
+              <img src="./assets/main-lobby.jpg" width="100%">
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <div class="container">
+          <p>&copy; Copyright 2020, FundaMental Health PLLC</p>
+        </div>
+      </footer>
 
-      }
+      <script src="/node_modules/jquery/dist/jquery.min.js"></script>
+      <script src="/node_modules/popper.js/dist/umd/popper.min.js"></script>
+      <script src="/node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
+      <script src="/node_modules/smooth-scroll/dist/smooth-scroll.min.js"></script>
+      <script src="https://www.google.com/recaptcha/api.js?render=6LdjVc4UAAAAAINxMfGPX6uXy5bhcDMQrRR3Q-9N"></script>
+      <script>
+        function setIntroHeight()  {
+          $(".intro-content").css("height", $(window).height() + "px");
+          $("#intro").css("height", $(window).height() + "px");
+        }
+        $(".navbar").hide();
+        $(document).ready(function(){
 
-      function initMap()  {
-        // The location of Uluru
-        var fundamentalHealthLoc = {lat: 42.542455, lng:  -83.204600};
-        // The map, centered at Uluru
-        var map = new google.maps.Map(
-            document.getElementById('map'), {zoom: 12, center: fundamentalHealthLoc});
-        // The marker, positioned at Uluru
-        var marker = new google.maps.Marker({position: fundamentalHealthLoc, map: map});
-      }
-      $(document).ready(function(){
-
-        setIntroHeight();
-
-        $(window).resize(setIntroHeight);
-
-        $("#emailForm").on("submit", function(e){
-          e.preventDefault();
-          //recaptcha
-          grecaptcha.ready(function() {
-            grecaptcha.execute('6LdjVc4UAAAAAINxMfGPX6uXy5bhcDMQrRR3Q-9N', {action: 'homepage'}).then(function(token) {
-              $("#emailForm").prepend('<input type="hidden" name="g-recaptcha-response" value="' + token + '">');
-                  $.ajax({
-                  url: "/server/BAL/EmailHandler.php",
-                  data: $("#emailForm").serialize(),
-                  type: "POST",
-                  success: function(data)
-                  {
-                    $("#emailSubmittedHolder").show();
-                    $("#emailForm").hide();
-                  }
-                })
-              });
-            });
+          // fade in .navbar
+          $(window).scroll(function () {
+            // set distance user needs to scroll before we fadeIn navbar
+            if ($(this).scrollTop() > 600) {
+              $('.navbar').slideDown(100);
+            } else {
+              $('.navbar').slideUp(100);
+            }
           });
-      });
-    </script>
-  </body>
-</html>
+
+          var scroll = new SmoothScroll('a[href*="#"]', {
+            speed: 750,
+            easing: "easeOutQuint"
+          });
+
+          setIntroHeight();
+
+          $(window).resize(setIntroHeight);
+
+          $("#emailForm").on("submit", function(e){
+            $.ajax({
+              url: "/server/BAL/EmailHandler.php",
+              data: $("#emailForm").serialize(),
+              type: "POST",
+              success: function(data)
+              {
+                $("#emailSubmittedHolder").show();
+                $("#emailForm").hide();
+              }
+            })
+          });
+        });
+      </script>
+    </body>
+  </html>
