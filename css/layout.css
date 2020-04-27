@@ -29,7 +29,7 @@ body{
 .bouncing-arrow {
     color: #D0D0D0;
     position: absolute;
-    top: 500px;
+    top: 370px;
 }
 body {
 	background: #2980b9;
@@ -50,7 +50,7 @@ html{
 .intro-content  {
     width: 100%;
     height: 100%;
-    padding-top: 175px;
+    padding-top: 100px;
     z-index: 2;
     position: relative;
     vertical-align: center;
@@ -60,9 +60,13 @@ html{
     padding-bottom: 90px;
 }
 
-.intro-content img {
-    margin-left: 1000px;
-    width: 500px;
+.logo-small {
+    padding-right: 0px;
+    width: 350px;
+}
+.logo-large {
+    width: 350px;
+    padding-right:50px;
 }
 .divider    {
     position:absolute;

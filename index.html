@@ -22,15 +22,21 @@
           <ul class="navbar-nav" id="menu">
             <li class="nav-item" data-menuanchor="main"><a class="nav-link" href="#intro">Home</a></li>
             <li class="nav-item" data-menuanchor="about"><a class="nav-link" href="#about">About</a></li>
-            <li class="nav-item" data-menuanchor="contact"><a class="nav-link" href="#provider">Provider Info</a></li>
+            <li class="nav-item" data-menuanchor="provider"><a class="nav-link" href="#provider">Provider Info</a></li>
+            <li class="nav-item" data-menuanchor="services"><a class="nav-link" href="#services">Services and Rates</a></li>
             <li class="nav-item" data-menuanchor="contact"><a class="nav-link" href="#contact">Contact</a></li>
           </ul>
         </div> 
       </nav>
       <section id="intro" class="intro">
-        <div class="intro-content content float-right">
-          <div class="main-logo">
-            <img src="./assets/fundamental_health.svg">
+        <div class="intro-content content">
+          <div class="main-logo float-right">
+            <div >
+              <img class="logo-large" src="./assets/fundamental_health.svg">
+            </div>
+
+          </div>
+          <div class="float-right">
             <a data-scroll href="#about" class="bouncing-arrow">
               <i class="fa fa-angle-down fa-6 fa-bounce" style="font-size: 10em;"></i>
             </a>
@@ -173,7 +179,7 @@
                 <i class="fa fa-fax" aria-hidden="true"></i> 248-633-8825
             </address>
               <div>
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2939.6070221772493!2d-83.20640604818726!3d42.542401879072905!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8824c7de0fcd3a83%3A0x37e31186de4ecca0!2sFundaMental%20Health%2C%20PLLC!5e0!3m2!1sen!2sus!4v1587951914269!5m2!1sen!2sus" width="400" height="300" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2939.6070221772493!2d-83.20640604818726!3d42.542401879072905!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8824c7de0fcd3a83%3A0x37e31186de4ecca0!2sFundaMental%20Health%2C%20PLLC!5e0!3m2!1sen!2sus!4v1587951914269!5m2!1sen!2sus" width="325" height="300" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
               </div>
             </div>
 
@@ -208,7 +214,7 @@
                   <div class="form-group">
                     <textarea class="form-control" placeholder="Message" name="body" rows="4"></textarea>
                   </div>
-                  <button type="submit" class="btn btn-primary float-right">Submit</button>
+                  <button id="email-button" type="submit" class="btn btn-primary float-right"><i class="fa fa-envelope" aria-hidden="true"></i>&nbspSend</button>
                 </form>
                 </div>
               </div>
@@ -231,7 +237,6 @@
       <script src="/node_modules/popper.js/dist/umd/popper.min.js"></script>
       <script src="/node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
       <script src="/node_modules/smooth-scroll/dist/smooth-scroll.min.js"></script>
-      <script src="https://www.google.com/recaptcha/api.js?render=6LdjVc4UAAAAAINxMfGPX6uXy5bhcDMQrRR3Q-9N"></script>
       <script>
         function setIntroHeight()  {
           $(".intro-content").css("height", $(window).height() + "px");
@@ -260,6 +265,8 @@
           $(window).resize(setIntroHeight);
 
           $("#emailForm").on("submit", function(e){
+            e.preventDefault();
+            $("#email-button").attr("disabled","disabled");
             $.ajax({
               url: "/server/BAL/EmailHandler.php",
               data: $("#emailForm").serialize(),
