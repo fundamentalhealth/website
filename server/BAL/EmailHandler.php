@@ -14,6 +14,18 @@
         $data->Subject = $_POST["subject"];
         $data->Body = $_POST["body"];
         $data->TimeSent = new DateTime();
-        $repo->storeEmail($data);
+
+        //store email
+        $saved = $repo->storeEmail($data)==true ? "Yes" : "No";
+        $message = <<<EOT
+            A message has been sent from FundaMentalHealthMI.com
+            First name: $data->FirstName 
+            Last name: $data->LastName
+            Email: $data->EmailAddress
+            Subject: $data->Subject
+            Message: $data->Body
+            Saved: $saved
+        EOT;
+        mail("contact@marisa-pac.com", "New message from FundaMentalHealthMI.com", $message);
     }
 ?>

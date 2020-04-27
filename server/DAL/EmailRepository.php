@@ -34,6 +34,7 @@
             print_r(printf($stmt->error_list));
             $stmt->close();
             $c->close();
+            return true;
         }
     }
 
