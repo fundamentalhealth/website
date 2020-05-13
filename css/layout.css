@@ -1,11 +1,4 @@
 
-/*body {
-    height:100%;
-    margin: 0;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-image: linear-gradient(180deg, rgba(6,0,112,1) 0%, rgba(9,9,121,1) 33%, rgba(0,212,255,1) 100%);
-}*/
 body{
     background-color: white;
 }
@@ -36,13 +29,18 @@ body {
 	color: #fff;
 	font-family: 'Lato', Arial, sans-serif;
 }
-
-
-html{
-	height: 100%;
+.divider    {
+    position:absolute;
+    bottom:0; left:0;
+    width:100%; 
+    background: none;
+    z-index: 99;
+    stroke-width: 4;
+    margin-bottom: -1px; /*sometimes the bottoms were not matching and background was bleeding through*/
 }
+
 .main-content   {
-    background: url("../assets/P4071786.jpg") 50% 50% fixed;
+    background: url("../assets/pebbles.jpg") 70% 10% fixed;
     background-size: cover;
     z-index: 0;
 }
@@ -68,15 +66,7 @@ html{
     width: 350px;
     padding-right:50px;
 }
-.divider    {
-    position:absolute;
-    bottom:0; left:0;
-    width:100%; height:100px;
-    display:block;
-    background: none;
-    z-index: 99;
-    stroke-width: 4;
-}
+
 
 #intro .divider {
     fill: white;
@@ -87,7 +77,6 @@ html{
     fill: #f5f5f5;
     stroke: #f5f5f5;
 }
-
 #provider .divider{
     fill: white;
     stroke: white;
