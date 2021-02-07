@@ -246,7 +246,7 @@
                   <div class="form-group">
                     <textarea class="form-control" placeholder="Message" name="body" rows="4"></textarea>
                   </div>
-                  <button id="email-button" type="submit" class="btn btn-primary float-right"><i class="fa fa-envelope" aria-hidden="true"></i>&nbspSend</button>
+                  <button data-sitekey="6LdjVc4UAAAAAINxMfGPX6uXy5bhcDMQrRR3Q-9N" data-callback='onSubmit' data-action='submit' id="email-button" class="g-recaptcha btn btn-primary float-right"><i class="fa fa-envelope" aria-hidden="true"></i>&nbspSend</button>
                 </form>
                 </div>
               </div>
@@ -269,11 +269,25 @@
       <script src="/node_modules/popper.js/dist/umd/popper.min.js"></script>
       <script src="/node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
       <script src="/node_modules/smooth-scroll/dist/smooth-scroll.min.js"></script>
+      <script src="https://www.google.com/recaptcha/api.js"></script>
       <script>
         function setIntroHeight()  {
           $(".intro-content").css("height", $(window).height() + "px");
           $("#intro").css("height", $(window).height() + "px");
         }
+        function onSubmit(token) {
+            $("#email-button").attr("disabled","disabled");
+            $.ajax({
+              url: "/server/BAL/EmailHandler.php",
+              data: $("#emailForm").serialize(),
+              type: "POST",
+              success: function(data)
+              {
+                $("#emailSubmittedHolder").show();
+                $("#emailForm").hide();
+              }
+            })
+          }
         $(".navbar").hide();
         $(document).ready(function(){
 
@@ -296,20 +310,8 @@
 
           $(window).resize(setIntroHeight);
 
-          $("#emailForm").on("submit", function(e){
-            e.preventDefault();
-            $("#email-button").attr("disabled","disabled");
-            $.ajax({
-              url: "/server/BAL/EmailHandler.php",
-              data: $("#emailForm").serialize(),
-              type: "POST",
-              success: function(data)
-              {
-                $("#emailSubmittedHolder").show();
-                $("#emailForm").hide();
-              }
-            })
-          });
+
+
         });
       </script>
     </body>

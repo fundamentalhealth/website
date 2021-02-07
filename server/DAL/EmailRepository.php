@@ -4,15 +4,8 @@
 
     class EmailRepository
     {
-        private const USERNAME = "dbu31317";
-        private const PASSWORD = "JfuX7C%fNJq18fX#r";
-        private const HOST = "db5000267119.hosting-data.io";
-        private const PORT = 3306;
-        private const DATABASE = "dbs260678";
-
         public function storeEmail(Email $email)
         {
-            echo($this->DATABASE);
             $host_name = 'db5000267119.hosting-data.io';
             $database = 'dbs260678';
             $user_name = 'dbu31317';

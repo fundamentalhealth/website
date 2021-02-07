@@ -1,7 +1,6 @@
 <?php
     include $_SERVER['DOCUMENT_ROOT']."/server/DAL/EmailRepository.php";
-    require_once $_SERVER['DOCUMENT_ROOT']."/server/Vendors/ReCaptcha/autoload.php";
-
+    require_once $_SERVER['DOCUMENT_ROOT']."/server/services/GoogleRecaptcha.php";
 
 
     if($_SERVER['REQUEST_METHOD'] == 'POST')
@@ -26,6 +25,19 @@
             Message: $data->Body
             Saved: $saved
         EOT;
-        mail("contact@marisa-pac.com", "New message from FundaMentalHealthMI.com", $message);
+
+        $recpatcha = new GoogleRecaptcha;
+
+        $recpatcha->SetResponse($_POST["g-recaptcha-response"]);
+
+        $userValidity = $recpatcha->CheckIfUserIsValid();
+
+
+        var_dump($userValidity);
+
+        if($userValidity->isValid)
+        {
+            mail("contact@marisa-pac.com", "New message from FundaMentalHealthMI.com", $message);
+        }
     }
 ?>
