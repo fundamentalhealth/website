@@ -81,7 +81,7 @@ body {
     stroke: #f5f5f5;
 }
 #contact    {
-    background: #f5f5f5;
+    background: white;
 }
 #services {
     background: white;
@@ -91,6 +91,9 @@ body {
 }
 #about  {
     background: white;
+}
+#testimonials   {
+    background: #f5f5f5;
 }
 
 
@@ -111,4 +114,12 @@ footer p{
     font-size: 14px;
     color: #787878;
     line-height: 27px;
+}
+
+.testimonial-footer 
+{
+    font-size: .9rem;
+    color: #787878;
+    font-style: italic;
+    padding:10px 0px 0px 10px;
 }
