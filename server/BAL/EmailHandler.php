@@ -32,9 +32,6 @@
 
         $userValidity = $recpatcha->CheckIfUserIsValid();
 
-
-        var_dump($userValidity);
-
         if($userValidity->isValid)
         {
             mail("contact@marisa-pac.com", "New message from FundaMentalHealthMI.com", $message);
