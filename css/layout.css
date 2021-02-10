@@ -123,3 +123,8 @@ footer p{
     font-style: italic;
     padding:10px 0px 0px 10px;
 }
+
+.grecaptcha-badge
+{
+    z-index: 100;
+}
