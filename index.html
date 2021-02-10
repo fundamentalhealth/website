@@ -190,7 +190,7 @@
         </div>
         <div class="divider white-divider">
           <svg width="100%" height="100" viewBox="0 0 100 102" preserveAspectRatio="none">
-            <path d="M-10 0 L80 90 L110 0 V100 H0" />
+            <path d="M-10 0 L20 90 L110 0 V100 H0" />
           </svg>
         </div>
       </section>
@@ -201,15 +201,32 @@
               <img src="./assets/outside.jpg" width="100%">
             </div>
             <div class="col-md-6">
-              <address>
-                725 S Adams Rd, Ste 266
-                <br />
-                Birmingham, MI 48009
-                <br />
-                <i class="fa fa-phone" aria-hidden="true"></i> <a href="tel:+12482522829">248-252-2829</a>
-                <br />
-                <i class="fa fa-fax" aria-hidden="true"></i> 248-633-8825
-            </address>
+              <div class="row">
+                <div class="col-md-1">
+                  <i class="fa fa-map-marker" aria-hidden="true"></i>
+                </div>
+                <div class="col-md-11">
+                  <address>
+                    725 S Adams Rd, Ste 266
+                    <br />
+                    Birmingham, MI 48009
+                    <br />
+                  </address>
+                </div>
+                <div class="col-md-1">
+                  <i class="fa fa-phone" aria-hidden="true"></i>
+                </div> 
+                <div class="col-md-11">
+                  <a href="tel:+12482522829">248-252-2829</a>
+                </div>
+                <div class="col-md-1">
+                  <i class="fa fa-fax" aria-hidden="true"></i>
+                </div>
+                <div class="col-md-11">
+                  248-633-8825
+                </div>
+              </div>
+              
               <div>
                 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2939.6070221772493!2d-83.20640604818726!3d42.542401879072905!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8824c7de0fcd3a83%3A0x37e31186de4ecca0!2sFundaMental%20Health%2C%20PLLC!5e0!3m2!1sen!2sus!4v1587951914269!5m2!1sen!2sus" width="325" height="300" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
               </div>
@@ -226,7 +243,7 @@
                   
                 <h1 style="text-align: left;">Contact us</h1>
                 <div class="emailSubmittedMessage" id="emailSubmittedHolder">
-                  <p>Email submitted</p>
+                  <p>Your email has been sent</p>
                 </div>
                 <form action="/server/BAL/EmailHandler.php" method="POST" name="emailForm" id="emailForm">
                   <div class="form-row">
