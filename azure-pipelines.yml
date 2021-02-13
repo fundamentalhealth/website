@@ -18,13 +18,13 @@ steps:
     echo Add other tasks to build, test, and deploy your project.
     echo See https://aka.ms/yaml
   displayName: 'Run a multi-line script'
-- task: Npm@1
-  inputs:
-    command: 'install'
-    workingDir: '/'
 - task: CopyFiles@2
   inputs:
     Contents: '**'
     TargetFolder: '$(build.artifactstagingdirectory)'
     CleanTargetFolder: true
     OverWrite: true
+- task: Npm@1
+  inputs:
+    command: 'install'
+    workingDir: '/'
