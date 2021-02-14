@@ -1,7 +1,6 @@
 <?php
 
 require_once $_SERVER['DOCUMENT_ROOT']."/server/Models/ValidUser.php";
-require_once $_SERVER['DOCUMENT_ROOT']."/../config.ini";
 
 class GoogleRecaptcha
 {
@@ -12,7 +11,7 @@ class GoogleRecaptcha
 
     function __construct()
     {
-        $config = parse_ini_file('config.ini');
+        $config = parse_ini_file($_SERVER['DOCUMENT_ROOT']."/../config.ini");
 
         $this->secret = $config["recaptcha_secret"];
     }
