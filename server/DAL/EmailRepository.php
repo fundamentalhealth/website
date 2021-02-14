@@ -1,7 +1,6 @@
 <?php
-
     require_once $_SERVER['DOCUMENT_ROOT']."/server/Models/Email.php";
-    require_once $_SERVER['DOCUMENT_ROOT']."/config.ini";
+    require_once $_SERVER['DOCUMENT_ROOT']."/../config.ini";
 
     class EmailRepository
     {
