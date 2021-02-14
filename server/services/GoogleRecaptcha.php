@@ -1,13 +1,21 @@
 <?php
 
 require_once $_SERVER['DOCUMENT_ROOT']."/server/Models/ValidUser.php";
+require_once $_SERVER['DOCUMENT_ROOT']."/config.ini";
 
 class GoogleRecaptcha
 {
-    private $secret = "6LdjVc4UAAAAAKKfSrGnQ0aILMqbov8j77ASudFJ";
+    private $secret = "";
     private $response = "";
 
     private $min_score = .6;
+
+    function __construct()
+    {
+        $config = parse_ini_file('config.ini');
+
+        $this->secret = $config["recaptcha_secret"];
+    }
 
     public function SetResponse($response)
     {

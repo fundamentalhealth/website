@@ -26,7 +26,7 @@
             Saved: $saved
         EOT;
 
-        $recpatcha = new GoogleRecaptcha;
+        $recpatcha = new GoogleRecaptcha();
 
         $recpatcha->SetResponse($_POST["g-recaptcha-response"]);
 
