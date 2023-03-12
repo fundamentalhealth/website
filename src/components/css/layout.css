@@ -40,7 +40,7 @@ body {
 }
 
 .main-content   {
-    background: url("../assets/pebbles_comp.jpg") 70% 10% fixed;
+    background: url("/src/assets/pebbles_comp.jpg") 70% 10% fixed;
     background-size: cover;
     z-index: 0;
 }
