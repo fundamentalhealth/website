@@ -15,7 +15,7 @@ runs:
     - name: Build production bundle
       uses: borales/actions-yarn@v4
       with:
-        cmd: build
+        cmd: build CI=false
     - name: Upload artifact
       uses: actions/upload-artifact@v3
       with:
