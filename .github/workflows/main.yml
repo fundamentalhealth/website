@@ -19,12 +19,12 @@ jobs:
       - name: Deploy Code - Staging
         uses: wangyucode/sftp-upload-action@v2.0.2
         env:
-          localDir: 'build/'
+          localDir: 'build'
           host: ${{ secrets.SERVER_ADDRESS }}
           port: $${{ secrets.SERVER_PORT }}
           username: ${{ secrets.SERVER_USER }}
           password: ${{ secrets.SERVER_PASSWORD }}
-          remoteDir: '/fundamentalhealthdev'
+          remoteDir: '/fundamentalhealthdev/'
   production:
     if: github.ref_name == 'main'
     name: Deploy to production
@@ -40,9 +40,9 @@ jobs:
       - name: Deploy Code - Production
         uses: wangyucode/sftp-upload-action@v2.0.2
         env:
-          localDir: 'build/'
+          localDir: 'build'
           host: ${{ secrets.SERVER_ADDRESS }}
           port: $${{ secrets.SERVER_PORT }}
           username: ${{ secrets.SERVER_USER }}
           password: ${{ secrets.SERVER_PASSWORD }}
-          remoteDir: '/fundamentalhealthdev'
+          remoteDir: '/fundamentalhealthdev/'
