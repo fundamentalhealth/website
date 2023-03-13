@@ -18,7 +18,7 @@ jobs:
           path: build
       - name: Deploy Code - Staging
         uses: wangyucode/sftp-upload-action@v2.0.2
-        env:
+        with:
           localDir: 'build'
           host: ${{ secrets.SERVER_ADDRESS }}
           port: $${{ secrets.SERVER_PORT }}
@@ -39,7 +39,7 @@ jobs:
           path: build
       - name: Deploy Code - Production
         uses: wangyucode/sftp-upload-action@v2.0.2
-        env:
+        with:
           localDir: 'build'
           host: ${{ secrets.SERVER_ADDRESS }}
           port: $${{ secrets.SERVER_PORT }}
