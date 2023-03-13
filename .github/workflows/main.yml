@@ -1,0 +1,48 @@
+name: fundamental-healh-ui-deploy
+on: [push]
+
+jobs:
+  staging:
+    name: Deploy to staging
+    runs-on: ubuntu-latest
+    environment:
+      name: Staging
+    steps:
+      - uses: actions/checkout@v3
+      - name: Create Artifact
+        uses: ./.github/actions/build
+      - name: Download artifact
+        uses: actions/download-artifact@v3
+        with:
+          name: fundamental-health-ui-artifact
+          path: build
+      - name: Deploy Code - Staging
+        uses: wangyucode/sftp-upload-action@v2.0.2
+        env:
+          localDir: 'build/'
+          host: ${{ secrets.SERVER_ADDRESS }}
+          port: $${{ secrets.SERVER_PORT }}
+          username: ${{ secrets.SERVER_USER }}
+          password: ${{ secrets.SERVER_PASSWORD }}
+          remoteDir: '/fundamentalhealthdev'
+  production:
+    if: github.ref_name == 'main'
+    name: Deploy to production
+    runs-on: ubuntu-latest
+    needs: [staging]
+    steps:
+      - uses: actions/checkout@v3
+      - name: Download artifact
+        uses: actions/download-artifact@v3
+        with:
+          name: mclaysen.com-artifact
+          path: build
+      - name: Deploy Code - Production
+        uses: wangyucode/sftp-upload-action@v2.0.2
+        env:
+          localDir: 'build/'
+          host: ${{ secrets.SERVER_ADDRESS }}
+          port: $${{ secrets.SERVER_PORT }}
+          username: ${{ secrets.SERVER_USER }}
+          password: ${{ secrets.SERVER_PASSWORD }}
+          remoteDir: '/fundamentalhealthdev'
