@@ -1,4 +1,4 @@
-name: fundamental-healh-ui-deploy
+name: fundamental-health-ui-deploy
 on: [push]
 
 jobs:
