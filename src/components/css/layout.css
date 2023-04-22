@@ -29,21 +29,6 @@ body {
 	color: #fff;
 	font-family: 'Lato', Arial, sans-serif;
 }
-.divider    {
-    position:absolute;
-    bottom:0; left:0;
-    width:100%; 
-    background: none;
-    z-index: 99;
-    stroke-width: 4;
-    margin-bottom: -1px; /*sometimes the bottoms were not matching and background was bleeding through*/
-}
-
-.main-content   {
-    background: url("/src/assets/pebbles_comp.jpg") 70% 10% fixed;
-    background-size: cover;
-    z-index: 0;
-}
 
 .intro-content  {
     width: 100%;
@@ -71,15 +56,7 @@ body {
     padding-bottom: 100px;
 }
 
-.white-divider {
-    fill: white;
-    stroke: white;
-}
 
-.grey-divider{
-    fill: #f5f5f5;
-    stroke: #f5f5f5;
-}
 #contact    {
     background: white;
 }

@@ -1,12 +1,13 @@
-import backgroundImage from './../assets/pebbles_comp.jpg'
 
 const styles = {
-    backgroundImage: `url(${backgroundImage})`,
     backgroundPosition: 'center',
     backgroundSize: 'cover',
     backgroundRepeat: 'no-repeat',
-    width: '100vw',
-    height: '100vh'
+
+    filter: 'brightness(50%)',
+    backgroundPositionX: '70%',
+    backgroundPositionY: '10%',
+    backgroundAttachment: 'fixed'
 };
 
 export default styles;
