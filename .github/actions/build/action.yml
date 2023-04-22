@@ -1,4 +1,4 @@
-name: build-fundamental-healh-ui
+name: build-fundamental-health-ui
 
 runs:
   using: "composite"
