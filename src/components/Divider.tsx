@@ -1,16 +1,16 @@
 import Box from '@mui/material/Box';
 
-const Divider = ({color, direction} : {color: String, direction: String}) => {
+const Divider = ({color, direction, absolute} : {color: String, direction: String, absolute: Boolean}) => {
 
-    const styles = {
-        'position': 'absolute',
+    let styles = {
         'height': '200px',
         'bottom': '0', 
         'left': '0',
         'width': '100%', 
         'background': 'none',
         'z-index': '99',
-        'stroke-width': '4'
+        'stroke-width': '4',
+        'position': absolute ? 'absolute': 'relative'
     }
 
     if(direction == "left" && color == "white")

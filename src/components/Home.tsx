@@ -119,21 +119,26 @@ const Home = () => {
                         </Box>
                     </Box>
             </Box>
-            <Divider color="white" direction="left"></Divider>
+            <Divider color="white" direction="left" absolute={true}></Divider>
         </Box>
-        <Container id="about" className="about section-content" maxWidth={'xl'}>
-            <Grid container spacing={3}>
+        <Container id="about" className="about section-content" maxWidth={'lg'}>
+            <Grid container spacing={2}>
 
-                <Grid item xs={6} sx={{textAlign:'left'}}>
-                    <p >{data?.intro.introStatement}</p>
+                <Grid item xs={7}>
+                    <Typography align='left' variant='h4'>{data?.intro.welcomeMessage}</Typography>
+                    <Typography align='left'>{data?.intro.introStatement}</Typography>
+                    
                 </Grid>
-                <Grid item xs={6}>
-                    <img src={waitingRoom} style={{width: "100%"}} />
+                <Grid item xs={5}>
+                    <Box component='img' src={waitingRoom} sx={{width: "350px"}} />
                 </Grid>
             </Grid>
         </Container>
-
+        <Box>
+            <Divider color="grey" direction="right" absolute={false}></Divider>
+        </Box>
     </Box>
+
     )
 }
 
