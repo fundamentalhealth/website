@@ -5,7 +5,7 @@ interface props {
     position?: string
 }
 
-const LightDivider = ({position}:{position: props | undefined})=> {
+const LightDivider = ({position}:{position: props})=> {
 
     const setPosition = position?.position === undefined ? "" : "absolute";
 
