@@ -19,7 +19,7 @@ import './css/arrow.css';
 import { Hidden } from '@mui/material';
 
 import logo from './../assets/fundamental_health.svg'
-import waitingRoom from './../assets/waiting-room.jpg'
+
 import providerImage from './../assets/marisa.jpg'
 import backgroundImage from './../assets/pebbles_comp.jpg'
 import officeLeaves from './../assets/office-leaves.jpg'
@@ -27,12 +27,16 @@ import officeLeaves from './../assets/office-leaves.jpg'
 
 import Divider from './Divider';
 import Arrow from './BouncingArrow';
-
+import AppNavigation from './AppNavigation';
 
 import HomeStyles from './Home.styles';
 
 import { useFetch } from '../api/useFetch';
 import { width } from '@mui/system';
+import App from '../App';
+import WelcomeSection from './WelcomeSection';
+import LightDivider from './Divider/LightDivider';
+import DarkDivider from './Divider/DarkDivider';
 
 const Home = () => {
     const {data, loading} = useFetch("../../data/homepage.json");
@@ -45,60 +49,7 @@ const Home = () => {
     <Box>
         <GlobalStyles styles={{ ul: { margin: 0, padding: 0, listStyle: 'none' } }} />
         <CssBaseline />
-        <AppBar
-            position="static"
-            color="default"
-            elevation={0}
-            sx={{ borderBottom: (theme) => `1px solid ${theme.palette.divider}`, textAlign:'left' }}
-        >
-            <Toolbar sx={{ flexWrap: 'wrap' }}>
-            <Typography variant="h6" color="inherit" noWrap sx={{ flexGrow: 1 }}>
-                {data?.contactInfo.companyShortName}
-            </Typography>
-            <nav>
-                <Link
-                variant="button"
-                color="text.primary"
-                href="#"
-                sx={{ my: 1, mx: 1.5 }}
-                >
-                About
-                </Link>
-                <Link
-                variant="button"
-                color="text.primary"
-                href="#"
-                sx={{ my: 1, mx: 1.5 }}
-                >
-                Provider Info
-                </Link>
-                <Link
-                variant="button"
-                color="text.primary"
-                href="#"
-                sx={{ my: 1, mx: 1.5 }}
-                >
-                Services
-                </Link>
-                <Link
-                variant="button"
-                color="text.primary"
-                href="#"
-                sx={{ my: 1, mx: 1.5 }}
-                >
-                Testimonials
-                </Link>
-                <Link
-                variant="button"
-                color="text.primary"
-                href="#"
-                sx={{ my: 1, mx: 1.5 }}
-                >
-                Contact
-                </Link>
-            </nav>
-            </Toolbar>
-        </AppBar>
+        <AppNavigation title={data?.contactInfo.companyShortName}></AppNavigation>
         <Box sx={{
                 width: '100vw',
                 height: '100vh',
@@ -130,26 +81,9 @@ const Home = () => {
                                 <Box component='img' sx={{width:'350px', paddingRight: '0'}} src={logo} />
                                 <Arrow></Arrow>
                             </Box>
-            <Divider color="white" direction="left" absolute={true}></Divider>
+            <LightDivider position={{position: "absoute"}}></LightDivider>
         </Box>
-        <Box sx={{backgroundColor: 'white'}}>
-            <Container maxWidth={'lg'}>
-                <Grid container spacing={2}>
-
-                    <Grid item md={8} sm={6} order={{ xs: 2, sm: 1 }}>
-                        <Typography align='left' variant='h4'>{data?.intro.title}</Typography>
-                        <Typography align='left'>{data?.intro.statement}</Typography>
-                        
-                    </Grid>
-                    <Grid item md={4} sm={6} order={{ xs: 1, sm: 2 }}>
-                        <Box component='img' src={waitingRoom} sx={{width: "100%"}} />
-                    </Grid>
-                </Grid>
-            </Container>
-        </Box>
-        <Box sx={{backgroundColor: 'white'}}>
-            <Divider color="grey" direction="right" absolute={false}></Divider>
-        </Box>
+        <WelcomeSection intro={data?.intro}></WelcomeSection>
         <Box sx={{backgroundColor: '#f5f5f5'}}>
             <Container maxWidth={'lg'}>
                 <Grid container spacing={2}>
@@ -164,7 +98,7 @@ const Home = () => {
             </Container>
         </Box>
         <Box sx={{backgroundColor: '#f5f5f5'}}>
-            <Divider color="white" direction="left" absolute={false}></Divider>
+            <LightDivider position={{}}></LightDivider>
         </Box>
         <Box sx={{backgroundColor: 'white'}}>
             <Container maxWidth={'lg'}>
@@ -182,7 +116,7 @@ const Home = () => {
             </Container>
         </Box>
         <Box sx={{backgroundColor: 'white'}}>
-            <Divider color="grey" direction="right" absolute={false}></Divider>
+            <DarkDivider position={{}}></DarkDivider>
         </Box>
         <Box sx={{backgroundColor: '#f5f5f5'}}>
             <Container maxWidth={'lg'}>
@@ -216,7 +150,7 @@ const Home = () => {
             </Container>
         </Box>
         <Box sx={{backgroundColor: '#f5f5f5'}}>
-            <Divider color="white" direction="left" absolute={false}></Divider>
+            <LightDivider position={{}}></LightDivider>
         </Box>
     </Box>
 
