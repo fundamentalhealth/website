@@ -1,6 +1,5 @@
 import Box from '@mui/material/Box';
 import { Container, Grid, Typography } from '@mui/material';
-import Divider from './Divider';
 import waitingRoom from './../assets/waiting-room.jpg'
 
 import { Main } from './HomePageProps';

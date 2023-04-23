@@ -25,7 +25,6 @@ import backgroundImage from './../assets/pebbles_comp.jpg'
 import officeLeaves from './../assets/office-leaves.jpg'
 
 
-import Divider from './Divider';
 import Arrow from './BouncingArrow';
 import AppNavigation from './AppNavigation';
 
