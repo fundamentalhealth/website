@@ -61,7 +61,7 @@ const Home = () => {
                 href="#"
                 sx={{ my: 1, mx: 1.5 }}
                 >
-                Features
+                About
                 </Link>
                 <Link
                 variant="button"
@@ -69,7 +69,7 @@ const Home = () => {
                 href="#"
                 sx={{ my: 1, mx: 1.5 }}
                 >
-                Enterprise
+                Provider Info
                 </Link>
                 <Link
                 variant="button"
@@ -77,7 +77,23 @@ const Home = () => {
                 href="#"
                 sx={{ my: 1, mx: 1.5 }}
                 >
-                Support
+                Services
+                </Link>
+                <Link
+                variant="button"
+                color="text.primary"
+                href="#"
+                sx={{ my: 1, mx: 1.5 }}
+                >
+                Testimonials
+                </Link>
+                <Link
+                variant="button"
+                color="text.primary"
+                href="#"
+                sx={{ my: 1, mx: 1.5 }}
+                >
+                Contact
                 </Link>
             </nav>
             </Toolbar>
@@ -129,13 +145,13 @@ const Home = () => {
             <Container maxWidth={'lg'}>
                 <Grid container spacing={2}>
 
-                    <Grid item xs={7}>
+                    <Grid item md={8} sm={6} order={{ xs: 2, sm: 1 }}>
                         <Typography align='left' variant='h4'>{data?.intro.title}</Typography>
                         <Typography align='left'>{data?.intro.statement}</Typography>
                         
                     </Grid>
-                    <Grid item xs={5}>
-                        <Box component='img' src={waitingRoom} sx={{width: "350px"}} />
+                    <Grid item md={4} sm={6} order={{ xs: 1, sm: 2 }}>
+                        <Box component='img' src={waitingRoom} sx={{width: "100%"}} />
                     </Grid>
                 </Grid>
             </Container>
@@ -146,15 +162,13 @@ const Home = () => {
         <Box sx={{backgroundColor: '#f5f5f5'}}>
             <Container maxWidth={'lg'}>
                 <Grid container spacing={2}>
-                    <Grid item xs={5}>
-                        <Box component='img' src={providerImage} sx={{width: "350px"}} />
+                    <Grid item md={4} sm={6}>
+                        <Box component='img' src={providerImage} sx={{width: "100%"}} />
                     </Grid>
-                    <Grid item xs={7}>
+                    <Grid item md={8} sm={6}>
                         <Typography align='left' variant='h4'>{data?.provider.title}</Typography>
                         <Typography align='left'>{data?.provider.statement}</Typography>
-                        
                     </Grid>
-
                 </Grid>
             </Container>
         </Box>
@@ -164,14 +178,14 @@ const Home = () => {
         <Box sx={{backgroundColor: 'white'}}>
             <Container maxWidth={'lg'}>
                 <Grid container spacing={2}>
-                    <Grid item xs={7}>
+                    <Grid item md={8} sm={6} order={{ xs: 2, sm: 1 }}>
                         <Typography align='left' variant='h4'>{data?.services.title}</Typography>
                         { data?.services.servicesOffered.map((value, index)=>{
                             return (<Box><br /><Typography align='left'>{value}</Typography></Box>)
                         })}
                     </Grid>
-                    <Grid item xs={5}>
-                        <Box component='img' src={officeLeaves} sx={{width: "350px"}} />
+                    <Grid item md={4} sm={6} order={{ xs: 1, sm: 2 }}>
+                        <Box component='img' src={officeLeaves} sx={{width: "100%"}} />
                     </Grid>
                 </Grid>
             </Container>
@@ -191,8 +205,8 @@ const Home = () => {
                                 {
                                     return (
                                         <Grid container>
-                                            <Grid xs={3} />
-                                            <Grid xs={6} item>
+                                            <Grid md={3} />
+                                            <Grid md={6} item>
                                                 <Typography align='left' key={index}>{value.statement}</Typography>
                                                 <Typography align='left' variant='subtitle1'>- {value.attribute}</Typography>
                                             </Grid>
@@ -201,7 +215,7 @@ const Home = () => {
                                 }
                             else
                                 return (
-                                    <Grid item xs={6}>
+                                    <Grid item md={6}>
                                         <Typography align='left' key={index}>{value.statement}</Typography>
                                         <Typography align='left' variant='subtitle1'>- {value.attribute}</Typography>
                                     </Grid>
