@@ -21,6 +21,8 @@ import logo from './../assets/fundamental_health.svg'
 import waitingRoom from './../assets/waiting-room.jpg'
 import providerImage from './../assets/marisa.jpg'
 import backgroundImage from './../assets/pebbles_comp.jpg'
+import officeLeaves from './../assets/office-leaves.jpg'
+
 
 import Divider from './Divider';
 
@@ -157,6 +159,24 @@ const Home = () => {
         </Box>
         <Box sx={{backgroundColor: '#f5f5f5'}}>
             <Divider color="white" direction="left" absolute={false}></Divider>
+        </Box>
+        <Box sx={{backgroundColor: 'white'}}>
+            <Container maxWidth={'lg'}>
+                <Grid container spacing={2}>
+                    <Grid item xs={7}>
+                        <Typography align='left' variant='h4'>{data?.services.title}</Typography>
+                        { data?.services.servicesOffered.map((value, index)=>{
+                            return (<Box><br /><Typography align='left'>{value}</Typography></Box>)
+                        })}
+                    </Grid>
+                    <Grid item xs={5}>
+                        <Box component='img' src={officeLeaves} sx={{width: "350px"}} />
+                    </Grid>
+                </Grid>
+            </Container>
+        </Box>
+        <Box sx={{backgroundColor: 'white'}}>
+            <Divider color="grey" direction="right" absolute={false}></Divider>
         </Box>
     </Box>
 

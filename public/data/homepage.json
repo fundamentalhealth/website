@@ -10,13 +10,17 @@
         "statement": "Marisa Karcz Claysen is a certified physician assistant with an integrative and holistic approach to mental health treatment. She has over five years of working experience in psychiatry and has earned a Certificate of Added Qualifications in psychiatry through the National Commission on Certification of Physician Assistants. She graduated from the University of Detroit Mercy with a Master's of Science in Physician Assistant Studies in 2014. She received her Bachelor's of Science from the University of Michigan in Ann Arbor in Brain, Behavior and Cognitive Science with a minor in Medical Anthropology. She is licensed to treat, diagnose and prescribe for clients in the state of Michigan under a practice agreement with a licensed psychiatrist."
     },
     "services":
-    [
-        "90-minute initial psychiatric evaluation",
-        "30-minute medication management and psychoeducation follow up session",
-        "60-minute session (medication management, psychotherapy, or combination)",
-        "Phone consultation will be charged based on time spent, after care is established. There will not be a charge for intake phone call to schedule initial appointment.",
-        "Marisa is currently paneled with Blue Cross Blue Shield of Michigan and Aetna. If services are not covered detailed receipts can be provided for you to submit to your insurance company."
-    ],
+    {
+        "title": "Services",
+        "servicesOffered":
+        [
+            "90-minute initial psychiatric evaluation",
+            "30-minute medication management and psychoeducation follow up session",
+            "60-minute session (medication management, psychotherapy, or combination)",
+            "Phone consultation will be charged based on time spent, after care is established. There will not be a charge for intake phone call to schedule initial appointment.",
+            "Marisa is currently paneled with Blue Cross Blue Shield of Michigan and Aetna. If services are not covered detailed receipts can be provided for you to submit to your insurance company."
+        ]
+    },
     "testimonials":
     [
         {

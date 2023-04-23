@@ -6,7 +6,7 @@ interface TestimonalStatement {
 export interface WebsiteProps {
     intro: Main;
     provider: Main;
-    services: string[];
+    services: Services;
     testimonials: TestimonalStatement[];
     contactInfo: ContactInfo;
 }
@@ -14,6 +14,10 @@ export interface WebsiteProps {
 export interface Main {
     title: string;
     statement: string;
+}
+export interface Services {
+    title: string;
+    servicesOffered: string[];
 }
 
 export interface ContactInfo {
