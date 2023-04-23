@@ -19,6 +19,7 @@ import './css/arrow.css';
 
 import logo from './../assets/fundamental_health.svg'
 import waitingRoom from './../assets/waiting-room.jpg'
+import providerImage from './../assets/marisa.jpg'
 import backgroundImage from './../assets/pebbles_comp.jpg'
 
 import Divider from './Divider';
@@ -121,21 +122,41 @@ const Home = () => {
             </Box>
             <Divider color="white" direction="left" absolute={true}></Divider>
         </Box>
-        <Container id="about" className="about section-content" maxWidth={'lg'}>
-            <Grid container spacing={2}>
+        <Box sx={{backgroundColor: 'white'}}>
+            <Container maxWidth={'lg'}>
+                <Grid container spacing={2}>
 
-                <Grid item xs={7}>
-                    <Typography align='left' variant='h4'>{data?.intro.welcomeMessage}</Typography>
-                    <Typography align='left'>{data?.intro.introStatement}</Typography>
-                    
+                    <Grid item xs={7}>
+                        <Typography align='left' variant='h4'>{data?.intro.title}</Typography>
+                        <Typography align='left'>{data?.intro.statement}</Typography>
+                        
+                    </Grid>
+                    <Grid item xs={5}>
+                        <Box component='img' src={waitingRoom} sx={{width: "350px"}} />
+                    </Grid>
                 </Grid>
-                <Grid item xs={5}>
-                    <Box component='img' src={waitingRoom} sx={{width: "350px"}} />
-                </Grid>
-            </Grid>
-        </Container>
-        <Box>
+            </Container>
+        </Box>
+        <Box sx={{backgroundColor: 'white'}}>
             <Divider color="grey" direction="right" absolute={false}></Divider>
+        </Box>
+        <Box sx={{backgroundColor: '#f5f5f5'}}>
+            <Container maxWidth={'lg'}>
+                <Grid container spacing={2}>
+                    <Grid item xs={5}>
+                        <Box component='img' src={providerImage} sx={{width: "350px"}} />
+                    </Grid>
+                    <Grid item xs={7}>
+                        <Typography align='left' variant='h4'>{data?.provider.title}</Typography>
+                        <Typography align='left'>{data?.provider.statement}</Typography>
+                        
+                    </Grid>
+
+                </Grid>
+            </Container>
+        </Box>
+        <Box sx={{backgroundColor: '#f5f5f5'}}>
+            <Divider color="white" direction="left" absolute={false}></Divider>
         </Box>
     </Box>
 

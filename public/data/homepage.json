@@ -1,11 +1,12 @@
 {
     "intro":
     {
-        "welcomeMessage": "Welcome to FundaMental Health",
-        "introStatement": "FundaMental Health was established in January 2020 with a mission to provide comprehensive and individualized mental health care in the Metro Detroit area. Treatment at FundaMental Health begins with the consideration of many possible therapeutic options and is narrowed down to the most appropriate treatment regimen for each client. Treatment modalities may include psychiatric care with psychotropic medications, dietary supplementation, psychotherapy, lifestyle modification and other natural treatment options. It is the belief at FundaMental Health that a thoughtful focus on each individual's unique treatment plan ensures the best likelihood for success in making rapid and meaningful progress. After all, our mental health is FundaMental in our overall wellbeing!"
+        "title": "Welcome to FundaMental Health",
+        "statement": "FundaMental Health was established in January 2020 with a mission to provide comprehensive and individualized mental health care in the Metro Detroit area. Treatment at FundaMental Health begins with the consideration of many possible therapeutic options and is narrowed down to the most appropriate treatment regimen for each client. Treatment modalities may include psychiatric care with psychotropic medications, dietary supplementation, psychotherapy, lifestyle modification and other natural treatment options. It is the belief at FundaMental Health that a thoughtful focus on each individual's unique treatment plan ensures the best likelihood for success in making rapid and meaningful progress. After all, our mental health is FundaMental in our overall wellbeing!"
     },
     "provider":
     {
+        "title": "Provider",
         "statement": "Marisa Karcz Claysen is a certified physician assistant with an integrative and holistic approach to mental health treatment. She has over five years of working experience in psychiatry and has earned a Certificate of Added Qualifications in psychiatry through the National Commission on Certification of Physician Assistants. She graduated from the University of Detroit Mercy with a Master's of Science in Physician Assistant Studies in 2014. She received her Bachelor's of Science from the University of Michigan in Ann Arbor in Brain, Behavior and Cognitive Science with a minor in Medical Anthropology. She is licensed to treat, diagnose and prescribe for clients in the state of Michigan under a practice agreement with a licensed psychiatrist."
     },
     "services":

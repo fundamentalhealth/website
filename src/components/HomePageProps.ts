@@ -5,19 +5,14 @@ interface TestimonalStatement {
 
 export interface WebsiteProps {
     intro: Main;
-    provider: ProviderInfo;
+    provider: Main;
     services: string[];
     testimonials: TestimonalStatement[];
     contactInfo: ContactInfo;
 }
 
 export interface Main {
-    welcomeMessage: string;
-    introStatement: string;
-
-}
-
-export interface ProviderInfo {
+    title: string;
     statement: string;
 }
 
