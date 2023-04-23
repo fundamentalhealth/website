@@ -33,6 +33,17 @@ const theme = createTheme({
           },
         },
       },
+      MuiTypography: {
+        styleOverrides:{
+          subtitle1: {
+            fontSize: '.9rem',
+            color: '#787878',
+            fontStyle: 'italic',
+            paddingTop: '10px',
+            paddingLeft: '10px'
+          }
+        }
+      }
     }
   }
 );

@@ -16,6 +16,7 @@ import GlobalStyles from '@mui/material/GlobalStyles';
 import Container from '@mui/material/Container';
 import './css/layout.css';
 import './css/arrow.css';
+import { Hidden } from '@mui/material';
 
 import logo from './../assets/fundamental_health.svg'
 import waitingRoom from './../assets/waiting-room.jpg'
@@ -177,6 +178,40 @@ const Home = () => {
         </Box>
         <Box sx={{backgroundColor: 'white'}}>
             <Divider color="grey" direction="right" absolute={false}></Divider>
+        </Box>
+        <Box sx={{backgroundColor: '#f5f5f5'}}>
+            <Container maxWidth={'lg'}>
+                <Grid container spacing={2} rowSpacing={3}>
+                    <Grid item xs={12}>
+                        <Typography align='left' variant='h4'>{data?.testimonials.title}</Typography>
+                    </Grid>
+                        { data?.testimonials.details.map((value, index)=>{
+                            if(data.testimonials.details.length % 2!=0)
+                                if(data.testimonials.details.length == index+1)
+                                {
+                                    return (
+                                        <Grid container>
+                                            <Grid xs={3} />
+                                            <Grid xs={6} item>
+                                                <Typography align='left' key={index}>{value.statement}</Typography>
+                                                <Typography align='left' variant='subtitle1'>- {value.attribute}</Typography>
+                                            </Grid>
+                                        </Grid>
+                                    )
+                                }
+                            else
+                                return (
+                                    <Grid item xs={6}>
+                                        <Typography align='left' key={index}>{value.statement}</Typography>
+                                        <Typography align='left' variant='subtitle1'>- {value.attribute}</Typography>
+                                    </Grid>
+                                )
+                        })}
+                </Grid>
+            </Container>
+        </Box>
+        <Box sx={{backgroundColor: '#f5f5f5'}}>
+            <Divider color="white" direction="left" absolute={false}></Divider>
         </Box>
     </Box>
 

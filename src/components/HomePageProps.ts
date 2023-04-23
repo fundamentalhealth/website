@@ -1,13 +1,18 @@
-interface TestimonalStatement {
+export interface TestimonalStatement {
     statement: string;
     attribute: string;
+}
+
+export interface Testimonials {
+    title: string;
+    details: TestimonalStatement[]
 }
 
 export interface WebsiteProps {
     intro: Main;
     provider: Main;
     services: Services;
-    testimonials: TestimonalStatement[];
+    testimonials: Testimonials;
     contactInfo: ContactInfo;
 }
 

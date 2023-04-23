@@ -22,20 +22,24 @@
         ]
     },
     "testimonials":
-    [
-        {
-            "statement": "I used to see both a psychiatrist and psychologist. I struggled with the separation and questioned being medicated by a doctor who didn't have a full picture of my daily turmoil. I always feared being improperly medicated, losing my independence and uniqueness. Offering a combination of talk therapy and medication, Marisa's practice has eliminated these concerns and struggles, allowing me the space to focus on my healing. She is attentive and we've worked together to dial in the perfect medication, leaving me clear headed and stable. Equally important, she's a phenomenal listener and ties my stories and experiences together, often reminding me of trends or reoccurring lessons. Marisa is genuine, kind, patient, and thoughtful. She guides me toward recognizing and experiencing my emotions, while gently reminding me that this growth takes time. With Marisa's help, I have positively transformed my perspective on life. My time with her is the best investment I've ever made in myself.",
-            "attribute": "Anonymous, Client of six years"
-        },
-        {
-            "statement": "In my time spent working with Marisa, I learned what it meant to experience a compassionate practitioner. Marisa always made me felt heard and was continually open to working through my struggles. I never felt like she was telling me what to do, rather making me a part of my treatment and allowed me to create the path on my journey. I appreciated that she was fully transparent, offered advice, and understood that my issues were multifaceted, and it wasn’t just medication that would be the fix. Marisa is so compassionate, and always puts the patient first. I felt safe and knew that she always had my best interest at heart. I am grateful to have crossed paths were her during my treatment, and am forever thankful for her heart, care, expertise and will to want to see me at my best.",
-            "attribute": "Anonymous, Former client"
-        },
-        {
-            "statement": "I have had the privilege of knowing Marisa as a dear friend and colleague for the last 5 years. Throughout this time, in addition to attending trainings and participating in study groups together, we have worked collaboratively on several cases and I have witnessed first hand the progress patients make under her care. Marisa is a talented and conscientious clinician who brings an intelligent, caring, and thoughtful approach to her work. Her skill and depth of knowledge about psychotropic medication in combination with her emphasis on a holistic approach towards both mental and physical health, sets her apart from other practitioners. I would without hesitation refer any patient to her practice.",
-            "attribute": "Dr. Corie Gould, Psy.D., Licensed Clinical Psychologist"
-        }
-    ],
+    {
+        "title": "Testimonials",
+        "details":
+        [
+            {
+                "statement": "I used to see both a psychiatrist and psychologist. I struggled with the separation and questioned being medicated by a doctor who didn't have a full picture of my daily turmoil. I always feared being improperly medicated, losing my independence and uniqueness. Offering a combination of talk therapy and medication, Marisa's practice has eliminated these concerns and struggles, allowing me the space to focus on my healing. She is attentive and we've worked together to dial in the perfect medication, leaving me clear headed and stable. Equally important, she's a phenomenal listener and ties my stories and experiences together, often reminding me of trends or reoccurring lessons. Marisa is genuine, kind, patient, and thoughtful. She guides me toward recognizing and experiencing my emotions, while gently reminding me that this growth takes time. With Marisa's help, I have positively transformed my perspective on life. My time with her is the best investment I've ever made in myself.",
+                "attribute": "Anonymous, Client of six years"
+            },
+            {
+                "statement": "In my time spent working with Marisa, I learned what it meant to experience a compassionate practitioner. Marisa always made me felt heard and was continually open to working through my struggles. I never felt like she was telling me what to do, rather making me a part of my treatment and allowed me to create the path on my journey. I appreciated that she was fully transparent, offered advice, and understood that my issues were multifaceted, and it wasn’t just medication that would be the fix. Marisa is so compassionate, and always puts the patient first. I felt safe and knew that she always had my best interest at heart. I am grateful to have crossed paths were her during my treatment, and am forever thankful for her heart, care, expertise and will to want to see me at my best.",
+                "attribute": "Anonymous, Former client"
+            },
+            {
+                "statement": "I have had the privilege of knowing Marisa as a dear friend and colleague for the last 5 years. Throughout this time, in addition to attending trainings and participating in study groups together, we have worked collaboratively on several cases and I have witnessed first hand the progress patients make under her care. Marisa is a talented and conscientious clinician who brings an intelligent, caring, and thoughtful approach to her work. Her skill and depth of knowledge about psychotropic medication in combination with her emphasis on a holistic approach towards both mental and physical health, sets her apart from other practitioners. I would without hesitation refer any patient to her practice.",
+                "attribute": "Dr. Corie Gould, Psy.D., Licensed Clinical Psychologist"
+            }
+        ]
+    },
     "contactInfo":
     {
         "addressLineOne":"725 S Adams Rd",
