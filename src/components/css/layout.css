@@ -9,21 +9,7 @@ body{
 #emailSubmittedHolder   {
     display: none;
 }
-.intro:before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.6);
-    z-index: 1;
-}
-.bouncing-arrow {
-    color: #D0D0D0;
-    position: absolute;
-    top: 370px;
-}
+
 body {
 	color: #fff;
 	font-family: 'Lato', Arial, sans-serif;

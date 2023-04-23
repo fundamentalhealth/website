@@ -26,6 +26,7 @@ import officeLeaves from './../assets/office-leaves.jpg'
 
 
 import Divider from './Divider';
+import Arrow from './BouncingArrow';
 
 
 import HomeStyles from './Home.styles';
@@ -116,29 +117,19 @@ const Home = () => {
                     width: '100%',
                     height: '100%'
                 }}>
-                    <Box sx={{
-                        width: '100%',
-                        height: '100%',
-                        paddingTop: '100px',
-                        zIndex: 2,
-                        position: 'relative',
-                    }}>
-                        <Box sx={{
-                                paddingRight: '0px',
-                                float: 'right',
-                                marginRight: '20px'
-                            }}>
-                            <Box>
-                                <img style={{width:'350px', paddingRight: '0'}} src={logo} />
-                            </Box>
-                        </Box>
-                        <Box className="float-right">
-                            <a data-scroll href="#about" className="bouncing-arrow">
-                                <i className="fa fa-angle-down fa-6 fa-bounce"></i>
-                            </a>
-                        </Box>
-                    </Box>
+
             </Box>
+            <Box sx={{
+                                filter: 'brightness(100%)', 
+                                position:'absolute',
+                                top: '80px',
+                                right: '20px',
+                                zIndex: '100'
+                            }}>
+                                
+                                <Box component='img' sx={{width:'350px', paddingRight: '0'}} src={logo} />
+                                <Arrow></Arrow>
+                            </Box>
             <Divider color="white" direction="left" absolute={true}></Divider>
         </Box>
         <Box sx={{backgroundColor: 'white'}}>
