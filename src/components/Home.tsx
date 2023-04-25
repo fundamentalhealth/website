@@ -1,9 +1,6 @@
 import Box from '@mui/material/Box';
 import CssBaseline from '@mui/material/CssBaseline';
-import Grid from '@mui/material/Grid';
-import Typography from '@mui/material/Typography';
 import GlobalStyles from '@mui/material/GlobalStyles';
-import Container from '@mui/material/Container';
 import './css/layout.css';
 import './css/arrow.css';
 
@@ -24,7 +21,38 @@ import ProviderInfoSection from './ProviderInfoSection';
 import ServicesOfferedSection from './ServicesOfferedSection';
 import TestimonialSection from './TestimonailSection';
 
+import { useRef, useState } from "react";
+
+
+
 const Home = () => {
+    
+    const ref = useRef<HTMLDivElement>(null); 
+
+    const [welcomeRef, setWelcomeRef] = useState(ref);
+    const headersData = [
+    {
+      label: 'About',
+      href: "",
+    },
+    {
+      label: 'Provider Info',
+      href: "",
+    },
+    {
+      label: 'Services',
+      href: "",
+    },
+    {
+      label: 'Testimonials',
+      href: "",
+    }
+  ];
+    const handleClickEvent = ({}) => {
+        console.log("ref", ref);
+        if(ref !==null && ref.current !==null)
+            ref.current.scrollIntoView({ behavior: "smooth" });
+    }
     const {data, loading} = useFetch("../../data/homepage.json");
     if(loading)
     return(
@@ -35,7 +63,7 @@ const Home = () => {
     <Box>
         <GlobalStyles styles={{ ul: { margin: 0, padding: 0, listStyle: 'none' } }} />
         <CssBaseline />
-        <AppNavigation title={data?.contactInfo.companyShortName}></AppNavigation>
+        <AppNavigation appProps={{headerData: headersData, title: data?.contactInfo.companyShortName, click: ()=>{setWelcomeRef(welcomeRef); handleClickEvent({})}, welcomeRef: welcomeRef}}></AppNavigation>
         <Box sx={{
                 width: '100vw',
                 height: '100vh',
@@ -69,7 +97,9 @@ const Home = () => {
                             </Box>
             <LightDivider position={{position: "absoute"}}></LightDivider>
         </Box>
-        <WelcomeSection intro={data?.intro}></WelcomeSection>
+        
+
+        <WelcomeSection ref={ref} title={data?.intro.title!} statement={data?.intro.statement!}></WelcomeSection>
         <ProviderInfoSection info={data?.provider}></ProviderInfoSection>
         <ServicesOfferedSection services={data?.services}></ServicesOfferedSection>
         <TestimonialSection testimonials={data?.testimonials}></TestimonialSection>

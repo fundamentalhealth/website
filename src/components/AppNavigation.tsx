@@ -14,30 +14,18 @@ import {
   import MenuIcon from '@mui/icons-material/Menu'
   import React, { useState, useEffect } from 'react';
 
-  const headersData = [
-    {
-      label: 'About',
-      href: '#about',
-    },
-    {
-      label: 'Provider Info',
-      href: '#provider',
-    },
-    {
-      label: 'Services',
-      href: '#services',
-    },
-    {
-      label: 'Testimonials',
-      href: '#testimonials',
-    },
-    {
-      label: 'Contact',
-      href: '#contact',
-    },
-  ];
-  
- const Header = ({title} : {title: string | undefined})=> {
+  interface AppNavigationProps {
+    headerData: HeaderData[],
+    title: string | undefined,
+    click: Function,
+    welcomeRef: React.RefObject<HTMLDivElement>
+  }
+  interface HeaderData {
+    label: string,
+    href: any
+  }
+
+ const AppNavigation = ({appProps} : {appProps: AppNavigationProps})=> {
   
     const [state, setState] = useState({
       mobileView: false,
@@ -62,11 +50,13 @@ import {
       };
     }, []);
   
+
+
     const displayDesktop = () => {
       return (
         <Toolbar sx={{  color: 'black',    display: 'flex',
         justifyContent: 'space-between'}}>
-          {title}
+          {appProps.title}
           <div>{getMenuButtons()}</div>
         </Toolbar>
       );
@@ -77,6 +67,8 @@ import {
         setState((prevState) => ({ ...prevState, drawerOpen: true }));
       const handleDrawerClose = () =>
         setState((prevState) => ({ ...prevState, drawerOpen: false }));
+    
+    
   
       return (
         <Toolbar>
@@ -103,25 +95,25 @@ import {
             <Box sx={{      padding: '20px 30px'}}>{getDrawerChoices()}</Box>
           </SwipeableDrawer>
   
-          <Box sx={{color: 'black'}}>{title}</Box>
+          <Box sx={{color: 'black'}}>{appProps.title}</Box>
         </Toolbar>
       );
     };
   
     const getDrawerChoices = () => {
-      return headersData.map(({ label, href }) => {
+      return appProps.headerData.map(({ label, href }) => {
         return (
           <List>
             <ListItem>
             <Link
             {...{
-              to: href,
+              to: "",
               color: 'inherit',
               style: { textDecoration: 'none' },
-              key: label,
+              key: label
             }}
           >
-            <MenuItem sx={{color:'black'}}>{label}</MenuItem>
+            <MenuItem onClick={()=>{debugger; appProps.click()}} sx={{color:'black'}}>{label}</MenuItem>
             </Link>
             </ListItem>
           </List>
@@ -132,19 +124,21 @@ import {
 
   
     const getMenuButtons = () => {
-      return headersData.map(({ label, href }) => {
+      return appProps.headerData.map(({ label, href }) => {
         return (
           <Button
             {...{
               key: label,
               color: 'inherit',
               to: href
+
             }}
             sx={{      fontFamily: 'Open Sans, sans-serif',
             fontWeight: 700,
             size: '18px',
             marginLeft: '38px',
             color:'black'}}
+            onClick={()=>{debugger; appProps.click();}}
           >
             {label}
           </Button>
@@ -165,4 +159,4 @@ import {
       </header>
     );
   };
-  export default Header;
+  export default AppNavigation;
