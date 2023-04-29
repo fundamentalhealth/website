@@ -1,15 +1,14 @@
 import {
     AppBar,
     Toolbar,
-    Typography,
     Button,
     IconButton,
-    SwipeableDrawer,
     Link,
     MenuItem,
     Box,
     List,
     ListItem,
+    Drawer,
   } from '@mui/material'
   import MenuIcon from '@mui/icons-material/Menu'
   import React, { useState, useEffect } from 'react';
@@ -32,6 +31,10 @@ import {
     });
   
     const { mobileView, drawerOpen } = state;
+
+    const closeDrawer = () => {
+      setState({...state, drawerOpen: false})
+    }
   
     useEffect(() => {
       const setResponsiveness = () => {
@@ -83,7 +86,7 @@ import {
             <MenuIcon />
           </IconButton>
   
-          <SwipeableDrawer
+          <Drawer
             {...{
               anchor: 'left',
               open: drawerOpen,
@@ -92,7 +95,7 @@ import {
             }}
           >
             <Box sx={{      padding: '20px 30px'}}>{getDrawerChoices()}</Box>
-          </SwipeableDrawer>
+          </Drawer>
   
           <Box sx={{color: 'black'}}>{appProps.title}</Box>
         </Toolbar>
@@ -112,7 +115,7 @@ import {
               key: label
             }}
           >
-            <MenuItem onClick={()=>{debugger; appProps.click()}} sx={{color:'black'}}>{label}</MenuItem>
+            <MenuItem onClick={()=>{appProps.click(href);closeDrawer();}} sx={{color:'black'}}>{label}</MenuItem>
             </Link>
             </ListItem>
           </List>
@@ -137,7 +140,7 @@ import {
             size: '18px',
             marginLeft: '38px',
             color:'black'}}
-            onClick={()=>{debugger;appProps.click(href);}}
+            onClick={()=>{appProps.click(href);}}
           >
             {label}
           </Button>
