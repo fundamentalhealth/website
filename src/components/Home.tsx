@@ -21,57 +21,84 @@ import ProviderInfoSection from './ProviderInfoSection';
 import ServicesOfferedSection from './ServicesOfferedSection';
 import TestimonialSection from './TestimonailSection';
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useReducer, Reducer } from "react";
 
+interface State {
+  ref: React.RefObject<HTMLDivElement>
+}
 
+interface Action {
+  type: string,
+  value: React.RefObject<HTMLDivElement> | undefined
+}
 
 const Home = () => {
-    
-    const [actualRef, setActualRef] = useState(useRef<HTMLDivElement>(null));
+  const mainRef = useRef<HTMLDivElement>(null);
+  const welcomeRef = useRef<HTMLDivElement>(null); 
+  const providerRef = useRef<HTMLDivElement>(null);
+  const serviceRef = useRef<HTMLDivElement>(null);
+  const testimonailRef = useRef<HTMLDivElement>(null);
 
-    const welcomeRef = useRef<HTMLDivElement>(null); 
-    const providerRef = useRef<HTMLDivElement>(null);
-    const serviceRef = useRef<HTMLDivElement>(null);
-    const testimonailRef = useRef<HTMLDivElement>(null);
-    
-    const headersData = [
-      {
-        label: 'About',
-        href: welcomeRef,
-      },
-      {
-        label: 'Provider Info',
-        href: providerRef,
-      },
-      {
-        label: 'Services',
-        href: serviceRef,
-      },
-      {
-        label: 'Testimonials',
-        href: testimonailRef,
-      }
-    ];
-    useEffect(()=>{
-      if(actualRef.current !==null)
-        actualRef.current.scrollIntoView({ behavior: "smooth" })
-    }, [actualRef]);
+  const initialState : State = {
+    ref: mainRef
+  }
 
-    const handleClickEvent = (divRef: any) => {
-        setActualRef(divRef);
-    }
-    const scrollToAbout = () => {
-      handleClickEvent(welcomeRef);
-    }
+  const ReducerFunction = (state: State, action: Action) => {
+    if(action.type === "reset" || action.value === undefined)
+      return initialState;
     
-    const {data, loading} = useFetch("../../data/homepage.json");
-    if(loading)
-    return(
-      <div>loading</div>
-    )
-    return (
+    const result: State = {...state}
+    result.ref = action.value;
+    return result;
+  }
+  
+  const [state, dispatch] = useReducer<Reducer<State, Action>, State>(ReducerFunction, initialState, ()=> initialState);
+  const headersData = [
+    {
+      label: 'About',
+      href: welcomeRef,
+    },
+    {
+      label: 'Provider Info',
+      href: providerRef,
+    },
+    {
+      label: 'Services',
+      href: serviceRef,
+    },
+    {
+      label: 'Testimonials',
+      href: testimonailRef,
+    }
+  ];
+  useEffect(()=>{
+    if(state.ref.current !==null)
+      state.ref.current.scrollIntoView({ behavior: "smooth" })
+  }, [state]);
+
+  const handleClickEvent = (divRef: React.RefObject<HTMLDivElement>) => {
+      dispatch({
+        type: "scollEvent",
+        value: divRef
+      })
+  }
+  const scrollToAbout = () => {
+    //handleClickEvent(welcomeRef);
+
+    dispatch({
+      type: "reset",
+      value: undefined
+    })
+  }
+    
+  const {data, loading} = useFetch("../../data/homepage.json");
+  if(loading)
+  return(
+    <div>loading</div>
+  )
+  return (
         
-    <Box>
+    <Box ref={mainRef}>
         <GlobalStyles styles={{ ul: { margin: 0, padding: 0, listStyle: 'none' } }} />
         <CssBaseline />
         <AppNavigation appProps={{headerData: headersData, title: data?.contactInfo.companyShortName, click: (href: any)=>{handleClickEvent(href)}}}></AppNavigation>
@@ -116,7 +143,7 @@ const Home = () => {
         <TestimonialSection ref={testimonailRef} data={data?.testimonials}></TestimonialSection>
     </Box>
 
-    )
+  )
 }
 
 export default Home;
