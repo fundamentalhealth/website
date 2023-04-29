@@ -53,11 +53,15 @@ const Home = () => {
       }
     ];
     useEffect(()=>{
-      if(actualRef !==null && actualRef.current !==null)
+      if(actualRef.current !==null)
         actualRef.current.scrollIntoView({ behavior: "smooth" })
     }, [actualRef]);
+
     const handleClickEvent = (divRef: any) => {
         setActualRef(divRef);
+    }
+    const scrollToAbout = () => {
+      handleClickEvent(welcomeRef);
     }
     
     const {data, loading} = useFetch("../../data/homepage.json");
@@ -100,7 +104,7 @@ const Home = () => {
                             }}>
                                 
                                 <Box component='img' sx={{width:'350px', paddingRight: '0'}} src={logo} />
-                                <Arrow></Arrow>
+                                <Arrow click={scrollToAbout}></Arrow>
                             </Box>
             <LightDivider position={{position: "absoute"}}></LightDivider>
         </Box>
