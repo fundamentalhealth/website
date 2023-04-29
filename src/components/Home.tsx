@@ -21,7 +21,8 @@ import ProviderInfoSection from './ProviderInfoSection';
 import ServicesOfferedSection from './ServicesOfferedSection';
 import TestimonialSection from './TestimonailSection';
 
-import { useRef, useState, useEffect, useReducer, Reducer } from "react";
+import { useRef, useEffect, useReducer, Reducer } from "react";
+import ContactSection from './ContactSection';
 
 interface State {
   ref: React.RefObject<HTMLDivElement>
@@ -38,6 +39,7 @@ const Home = () => {
   const providerRef = useRef<HTMLDivElement>(null);
   const serviceRef = useRef<HTMLDivElement>(null);
   const testimonailRef = useRef<HTMLDivElement>(null);
+  const contactRef = useRef<HTMLDivElement>(null);
 
   const initialState : State = {
     ref: mainRef
@@ -69,11 +71,16 @@ const Home = () => {
     {
       label: 'Testimonials',
       href: testimonailRef,
+    },
+    {
+      label: 'Contact',
+      href: contactRef
     }
+
   ];
   useEffect(()=>{
     if(state.ref.current !==null)
-      state.ref.current.scrollIntoView({ behavior: "smooth" })
+      state.ref.current.scrollIntoView({ block: "center", behavior: "smooth" })
   }, [state]);
 
   const handleClickEvent = (divRef: React.RefObject<HTMLDivElement>) => {
@@ -83,15 +90,11 @@ const Home = () => {
       })
   }
   const scrollToAbout = () => {
-    //handleClickEvent(welcomeRef);
-
-    dispatch({
-      type: "reset",
-      value: undefined
-    })
+    handleClickEvent(welcomeRef);
   }
     
   const {data, loading} = useFetch("../../data/homepage.json");
+
   if(loading)
   return(
     <div>loading</div>
@@ -141,6 +144,7 @@ const Home = () => {
         <ProviderInfoSection ref ={providerRef} data={data?.provider}></ProviderInfoSection>
         <ServicesOfferedSection ref={serviceRef} data={data?.services}></ServicesOfferedSection>
         <TestimonialSection ref={testimonailRef} data={data?.testimonials}></TestimonialSection>
+        <ContactSection ref={contactRef} data={data?.contactInfo}></ContactSection>
     </Box>
 
   )

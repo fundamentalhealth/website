@@ -50,6 +50,8 @@
         "phone":"248-252-2829",
         "fax":"248-633-8825",
         "companyFullName":"FundaMental Health",
-        "companyShortName":"FundaMental Health PLLC"
+        "companyShortName":"FundaMental Health PLLC",
+        "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2939.6070221772493!2d-83.20640604818726!3d42.542401879072905!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8824c7de0fcd3a83%3A0x37e31186de4ecca0!2sFundaMental%20Health%2C%20PLLC!5e0!3m2!1sen!2sus!4v1587951914269!5m2!1sen!2sus",
+        "openMapUrl": "https://goo.gl/maps/kVA6HQXq97mMFqMz6"
     }
 }

@@ -35,4 +35,6 @@ export interface ContactInfo {
     fax: string;
     companyFullName: string;
     companyShortName: string;
+    mapUrl: string;
+    openMapUrl: string;
 }
