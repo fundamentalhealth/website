@@ -21,38 +21,46 @@ import ProviderInfoSection from './ProviderInfoSection';
 import ServicesOfferedSection from './ServicesOfferedSection';
 import TestimonialSection from './TestimonailSection';
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 
 
 
 const Home = () => {
     
-    const ref = useRef<HTMLDivElement>(null); 
+    const [actualRef, setActualRef] = useState(useRef<HTMLDivElement>(null));
 
-    const [welcomeRef, setWelcomeRef] = useState(ref);
+    
+    const welcomeRef = useRef<HTMLDivElement>(null); 
+    const providerRef = useRef<HTMLDivElement>(null);
+    const serviceRef = useRef<HTMLDivElement>(null);
+    const testimonailRef = useRef<HTMLDivElement>(null);
+    
     const headersData = [
-    {
-      label: 'About',
-      href: "",
-    },
-    {
-      label: 'Provider Info',
-      href: "",
-    },
-    {
-      label: 'Services',
-      href: "",
-    },
-    {
-      label: 'Testimonials',
-      href: "",
+      {
+        label: 'About',
+        href: welcomeRef,
+      },
+      {
+        label: 'Provider Info',
+        href: providerRef,
+      },
+      {
+        label: 'Services',
+        href: serviceRef,
+      },
+      {
+        label: 'Testimonials',
+        href: testimonailRef,
+      }
+    ];
+    useEffect(()=>{
+      if(actualRef !==null && actualRef.current !==null)
+        actualRef.current.scrollIntoView({ behavior: "smooth" })
+    }, [actualRef]);
+    const handleClickEvent = (divRef: any) => {
+        setActualRef(divRef);
     }
-  ];
-    const handleClickEvent = ({}) => {
-        console.log("ref", ref);
-        if(ref !==null && ref.current !==null)
-            ref.current.scrollIntoView({ behavior: "smooth" });
-    }
+    
     const {data, loading} = useFetch("../../data/homepage.json");
     if(loading)
     return(
@@ -63,7 +71,7 @@ const Home = () => {
     <Box>
         <GlobalStyles styles={{ ul: { margin: 0, padding: 0, listStyle: 'none' } }} />
         <CssBaseline />
-        <AppNavigation appProps={{headerData: headersData, title: data?.contactInfo.companyShortName, click: ()=>{setWelcomeRef(welcomeRef); handleClickEvent({})}, welcomeRef: welcomeRef}}></AppNavigation>
+        <AppNavigation appProps={{headerData: headersData, title: data?.contactInfo.companyShortName, click: (href: any)=>{handleClickEvent(href)}}}></AppNavigation>
         <Box sx={{
                 width: '100vw',
                 height: '100vh',
@@ -99,8 +107,8 @@ const Home = () => {
         </Box>
         
 
-        <WelcomeSection ref={ref} title={data?.intro.title!} statement={data?.intro.statement!}></WelcomeSection>
-        <ProviderInfoSection info={data?.provider}></ProviderInfoSection>
+        <WelcomeSection ref={welcomeRef} title={data?.intro.title!} statement={data?.intro.statement!}></WelcomeSection>
+        <ProviderInfoSection ref ={providerRef} title={data?.provider.title!} statement={data?.provider.statement!}></ProviderInfoSection>
         <ServicesOfferedSection services={data?.services}></ServicesOfferedSection>
         <TestimonialSection testimonials={data?.testimonials}></TestimonialSection>
     </Box>

@@ -18,7 +18,6 @@ import {
     headerData: HeaderData[],
     title: string | undefined,
     click: Function,
-    welcomeRef: React.RefObject<HTMLDivElement>
   }
   interface HeaderData {
     label: string,
@@ -138,7 +137,7 @@ import {
             size: '18px',
             marginLeft: '38px',
             color:'black'}}
-            onClick={()=>{debugger; appProps.click();}}
+            onClick={()=>{debugger;appProps.click(href);}}
           >
             {label}
           </Button>

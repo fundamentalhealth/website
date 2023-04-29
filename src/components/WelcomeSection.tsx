@@ -12,7 +12,7 @@ const WelcomeSection = forwardRef<HTMLDivElement | null, Main | undefined>(
         welcomeProps, ref
     ) => {
     return (
-        <div ref={ref}>
+        <Box ref={ref}>
         <Box sx={{backgroundColor: 'white'}}>
         <Container maxWidth={'lg'}>
             <Grid container spacing={2}>
@@ -31,7 +31,7 @@ const WelcomeSection = forwardRef<HTMLDivElement | null, Main | undefined>(
     <Box sx={{backgroundColor: 'white'}}>
         <DarkDivider position={{}}></DarkDivider>
     </Box>
-    </div>
+    </Box>
     )});
 
 export default WelcomeSection;

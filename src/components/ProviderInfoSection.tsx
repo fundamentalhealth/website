@@ -1,13 +1,17 @@
 import Box from '@mui/material/Box';
 import { Container, Grid, Typography } from '@mui/material';
 import providerImage from './../assets/marisa.jpg'
+import { forwardRef } from "react"; 
 
 import { Main } from './HomePageProps';
 import LightDivider from './Divider/LightDivider';
 
-const ProviderInfoSection = ({info} : {info: Main | undefined}) => {
+const ProviderInfoSection = forwardRef<HTMLDivElement | null, Main | undefined>(
+    (
+        info, ref
+    ) => {
     return (
-        <Box>
+        <Box ref={ref}>
         <Box sx={{backgroundColor: '#f5f5f5'}}>
             <Container maxWidth={'lg'}>
                 <Grid container spacing={2}>
@@ -25,6 +29,6 @@ const ProviderInfoSection = ({info} : {info: Main | undefined}) => {
             <LightDivider position={{}}></LightDivider>
         </Box>
     </Box>
-    )};
+    )})
 
 export default ProviderInfoSection;
