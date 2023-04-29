@@ -1,37 +1,41 @@
 import Box from '@mui/material/Box';
 import { Container, Grid, Typography } from '@mui/material';
 import waitingRoom from './../assets/waiting-room.jpg'
-import { forwardRef } from "react"; 
+import { forwardRef } from 'react'; 
 
 import { Main } from './HomePageProps';
 import DarkDivider from './Divider/DarkDivider';
 
+interface WelcomeSectionProps   {
+    data: Main | undefined
+}
 
-const WelcomeSection = forwardRef<HTMLDivElement | null, Main | undefined>(
+const WelcomeSection = forwardRef<HTMLDivElement | null, WelcomeSectionProps>(
     (
-        welcomeProps, ref
+        props, ref
     ) => {
-    return (
+       
+        return (
         <Box ref={ref}>
-        <Box sx={{backgroundColor: 'white'}}>
-        <Container maxWidth={'lg'}>
-            <Grid container spacing={2}>
+            <Box sx={{backgroundColor: 'white'}}>
+                <Container maxWidth={'lg'}>
+                    <Grid container spacing={2}>
 
-                <Grid item md={8} sm={6} order={{ xs: 2, sm: 1 }}>
-                    <Typography align='left' variant='h4'>{welcomeProps?.title}</Typography>
-                    <Typography align='left'>{welcomeProps?.statement}</Typography>
-                    
-                </Grid>
-                <Grid item md={4} sm={6} order={{ xs: 1, sm: 2 }}>
-                    <Box component='img' src={waitingRoom} sx={{width: "100%"}} />
-                </Grid>
-            </Grid>
-        </Container>
-    </Box>
-    <Box sx={{backgroundColor: 'white'}}>
-        <DarkDivider position={{}}></DarkDivider>
-    </Box>
-    </Box>
+                        <Grid item md={8} sm={6} order={{ xs: 2, sm: 1 }}>
+                            { props?.data !==undefined && <Typography align='left' variant='h4'>{props.data.title}</Typography> }
+                            { props?.data !==undefined && <Typography align='left'>{props.data.statement}</Typography>}
+                            
+                        </Grid>
+                        <Grid item md={4} sm={6} order={{ xs: 1, sm: 2 }}>
+                            <Box component='img' src={waitingRoom} sx={{width: "100%"}} />
+                        </Grid>
+                    </Grid>
+                </Container>
+            </Box>
+            <Box sx={{backgroundColor: 'white'}}>
+                <DarkDivider position={{}}></DarkDivider>
+            </Box>
+        </Box>
     )});
 
 export default WelcomeSection;

@@ -29,7 +29,6 @@ const Home = () => {
     
     const [actualRef, setActualRef] = useState(useRef<HTMLDivElement>(null));
 
-    
     const welcomeRef = useRef<HTMLDivElement>(null); 
     const providerRef = useRef<HTMLDivElement>(null);
     const serviceRef = useRef<HTMLDivElement>(null);
@@ -107,10 +106,10 @@ const Home = () => {
         </Box>
         
 
-        <WelcomeSection ref={welcomeRef} title={data?.intro.title!} statement={data?.intro.statement!}></WelcomeSection>
-        <ProviderInfoSection ref ={providerRef} title={data?.provider.title!} statement={data?.provider.statement!}></ProviderInfoSection>
-        <ServicesOfferedSection services={data?.services}></ServicesOfferedSection>
-        <TestimonialSection testimonials={data?.testimonials}></TestimonialSection>
+        <WelcomeSection ref={welcomeRef} data={data?.intro}></WelcomeSection>
+        <ProviderInfoSection ref ={providerRef} data={data?.provider}></ProviderInfoSection>
+        <ServicesOfferedSection ref={serviceRef} data={data?.services}></ServicesOfferedSection>
+        <TestimonialSection ref={testimonailRef} data={data?.testimonials}></TestimonialSection>
     </Box>
 
     )

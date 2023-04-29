@@ -6,9 +6,13 @@ import { forwardRef } from "react";
 import { Main } from './HomePageProps';
 import LightDivider from './Divider/LightDivider';
 
-const ProviderInfoSection = forwardRef<HTMLDivElement | null, Main | undefined>(
+interface ProviderInfoSectionProps  {
+    data: Main | undefined
+}
+
+const ProviderInfoSection = forwardRef<HTMLDivElement | null, ProviderInfoSectionProps>(
     (
-        info, ref
+        props, ref
     ) => {
     return (
         <Box ref={ref}>
@@ -19,8 +23,8 @@ const ProviderInfoSection = forwardRef<HTMLDivElement | null, Main | undefined>(
                         <Box component='img' src={providerImage} sx={{width: "100%"}} />
                     </Grid>
                     <Grid item md={8} sm={6}>
-                        <Typography align='left' variant='h4'>{info?.title}</Typography>
-                        <Typography align='left'>{info?.statement}</Typography>
+                        { props?.data !==undefined && <Typography align='left' variant='h4'>{props.data.title}</Typography> }
+                        { props?.data !==undefined && <Typography align='left'>{props.data.statement}</Typography> }
                     </Grid>
                 </Grid>
             </Container>
