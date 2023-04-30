@@ -11,6 +11,7 @@ import FaxIcon from '@mui/icons-material/Fax';
 import { ContactInfo } from './HomePageProps';
 import LightDivider from './Divider/LightDivider';
 import ContactUsForm from './ContactUsForm';
+import DarkDivider from './Divider/DarkDivider';
 
 interface ContactSectionProps  {
     data: ContactInfo | undefined
@@ -90,7 +91,7 @@ const ContactSection = forwardRef<HTMLDivElement | null, ContactSectionProps>(
             </Container>
         </Box>
         <Box sx={{backgroundColor: 'white'}}>
-            <LightDivider position={{}}></LightDivider>
+            <DarkDivider position={{}}></DarkDivider>
         </Box>
     </Box>
     )})

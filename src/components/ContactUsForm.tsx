@@ -1,7 +1,13 @@
 import { useFormik } from 'formik';
 import * as yup from 'yup'
-import { Button, Container, Grid, Paper, Typography } from '@mui/material';
+import { Button, Grid, Typography } from '@mui/material';
 import {TextField, Box} from '@mui/material';
+import {
+    useGoogleReCaptcha
+  } from 'react-google-recaptcha-v3';
+import _ from 'lodash';
+import { useCallback, useEffect, useState } from 'react';
+import { PostToServer, ContactApi } from '../api/PostToServer';
 
 const validationSchema = yup.object({
     firstName: yup
@@ -22,9 +28,9 @@ const validationSchema = yup.object({
         .required("Enter why you are contacting us")
 });
 
-type Contact = yup.InferType<typeof validationSchema>;
+export type Contact = yup.InferType<typeof validationSchema>;
 
-const contact: Contact = {
+const initialContact: Contact = {
     firstName: "",
     lastName: "",
     emailAddress: "",
@@ -34,11 +40,44 @@ const contact: Contact = {
 
 const ContactUsForm = ({} : {}) =>{
 
+    const [token, setToken] = useState('');
+    const [contact, setContact] = useState<Contact>(initialContact);
+
+    useEffect(()=> {
+        _.isEmpty(contact) ? setContact(initialContact) : setContact(contact);
+
+        if(_.isEqual(initialContact, contact) || token === '') {
+            return;
+        }
+
+        const contactApi: ContactApi = {...contact, 'g-recaptcha-response': token}
+
+        PostToServer('http://localhost:3000/api/contact', contactApi);
+
+    }, [contact]);
+
+    const { executeRecaptcha } = useGoogleReCaptcha();
+
+    const handleReCaptchaVerify = useCallback(async () => {
+        
+        if (!executeRecaptcha) {
+            console.log('Execute recaptcha not yet available');
+            return;
+        }
+        const token = await executeRecaptcha('contact_us');
+
+        setToken(token);
+    }, [executeRecaptcha]);
+
+    useEffect(() => {
+        handleReCaptchaVerify();
+    }, [handleReCaptchaVerify]);
+
     const formik = useFormik({
         initialValues: contact,
         validationSchema: validationSchema,
         onSubmit: (values) => {
-            alert(JSON.stringify(values, null, 2));
+            setContact(values);
         }
     })
 
@@ -121,7 +160,12 @@ const ContactUsForm = ({} : {}) =>{
                         </Grid>
                         <Grid item xs={12}>
                             <Box>
-                                <Button color="primary" variant='contained' type='submit' fullWidth={true}>Submit</Button>
+                                <Button 
+                                    color="primary" 
+                                    variant='contained' 
+                                    type='submit' 
+                                    fullWidth={true}>Submit
+                                </Button>
                             </Box>
                         </Grid>
                     </Grid>
