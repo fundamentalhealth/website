@@ -1,26 +1,25 @@
-import Box from '@mui/material/Box';
 import { useFormik } from 'formik';
 import * as yup from 'yup'
 import { Button, Container, Grid, Paper, Typography } from '@mui/material';
-import {TextField} from '@mui/material';
+import {TextField, Box} from '@mui/material';
 
 const validationSchema = yup.object({
     firstName: yup
         .string()
-        .required('Please enter your first name'),
+        .required('Enter your first name'),
     lastName: yup
         .string()
-        .required('Please enter your last name'),
+        .required('Enter your last name'),
     emailAddress: yup
         .string()
         .email()
-        .required("Please enter your email address"),
+        .required("Enter your email address"),
     subject: yup
         .string()
-        .required("Please enter a subject for this message"),
+        .required("Enter a subject for this message"),
     message: yup
         .string()
-        .required("Please enter why you are contacting us")
+        .required("Enter why you are contacting us")
 });
 
 type Contact = yup.InferType<typeof validationSchema>;
@@ -44,12 +43,11 @@ const ContactUsForm = ({} : {}) =>{
     })
 
     return (
-        <Paper sx={{padding:2, height:'100%'}}>
+            <>
             <Typography variant='h5' sx={{textAlign: 'left'}}>Send us a message</Typography>
             <form onSubmit={formik.handleSubmit}>
-                <Container maxWidth={'lg'}>
-                    <Grid container spacing={2}>
-                        <Grid item sm={6}>
+                    <Grid item container spacing={2}>
+                        <Grid item md={6} xs={12}>
                             <TextField 
                                 id="firstName"
                                 name="firstName"
@@ -63,7 +61,7 @@ const ContactUsForm = ({} : {}) =>{
                                 helperText={formik.touched.firstName && formik.errors.firstName}
                             ></TextField>
                         </Grid>
-                        <Grid item sm={6}>
+                        <Grid item md={6} xs={12}>
                             <TextField 
                                 id="lastName"
                                 name="lastName"
@@ -77,7 +75,7 @@ const ContactUsForm = ({} : {}) =>{
                                 helperText={formik.touched.lastName && formik.errors.lastName}
                             ></TextField>
                         </Grid>
-                        <Grid item sm={12}>
+                        <Grid item xs={12}>
                             <TextField 
                                 id="emailAddress"
                                 name="emailAddress"
@@ -91,7 +89,7 @@ const ContactUsForm = ({} : {}) =>{
                                 helperText={formik.touched.emailAddress && formik.errors.emailAddress}
                             ></TextField>
                         </Grid>
-                        <Grid item sm={12}>
+                        <Grid item xs={12}>
                             <TextField 
                                 id="subject"
                                 name="subject"
@@ -105,7 +103,7 @@ const ContactUsForm = ({} : {}) =>{
                                 helperText={formik.touched.subject && formik.errors.subject}
                             ></TextField>
                         </Grid>
-                        <Grid item sm={12}>
+                        <Grid item xs={12}>
                             <TextField 
                                 id="message"
                                 multiline
@@ -121,11 +119,14 @@ const ContactUsForm = ({} : {}) =>{
                                 helperText={formik.touched.message && formik.errors.message}
                             ></TextField>
                         </Grid>
+                        <Grid item xs={12}>
+                            <Box>
+                                <Button color="primary" variant='contained' type='submit' fullWidth={true}>Submit</Button>
+                            </Box>
+                        </Grid>
                     </Grid>
-                </Container>
-                <Button color="primary" type='submit'>Submit</Button>
             </form>
-        </Paper>
+            </>
     )};
 
 export default ContactUsForm;

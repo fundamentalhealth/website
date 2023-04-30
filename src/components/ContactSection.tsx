@@ -25,12 +25,12 @@ const ContactSection = forwardRef<HTMLDivElement | null, ContactSectionProps>(
         <Box sx={{backgroundColor: 'white'}}>
             <Container maxWidth={'lg'}>
                 <Grid container spacing={2}>
-                    <Grid item md={6} sm={12}>
-                        <Paper elevation={0}>
-                            <Box component='img' src={officeImage} sx={{width:'100%'}} />
+                    <Grid item md={6} xs={12} order={{ xs: 3, md: 1}}>
+                        <Paper sx={{height:'100%', width:'100%'}}>
+                            <Box component='img' src={officeImage} sx={{width:'100%', height:'100%', objectFit:'cover'}} />
                         </Paper>
                     </Grid>
-                    <Grid item md={6} sm={12}>
+                    <Grid item md={6} xs={12} order={{ xs: 1, md: 2}}>
 
                         <Card>
                             <CardHeader title="Contact us" sx={{textAlign: 'left'}}>
@@ -39,6 +39,7 @@ const ContactSection = forwardRef<HTMLDivElement | null, ContactSectionProps>(
                             <CardMedia
                                 component='iframe'
                                 src={props.data?.mapUrl}
+                                sx={{border:0}}
                             >
                             </CardMedia>
                             <CardContent>
@@ -75,11 +76,15 @@ const ContactSection = forwardRef<HTMLDivElement | null, ContactSectionProps>(
                             </CardActions>
                         </Card>
                     </Grid>
-                    <Grid item sm={6}>
-                        <ContactUsForm></ContactUsForm>
+                    <Grid item md={6} xs={12} order={{ xs: 2, md: 3}}>
+                        <Paper sx={{padding:2, height:'100%'}}>
+                            <ContactUsForm></ContactUsForm>
+                        </Paper>
                     </Grid>
-                    <Grid item sm={6}>
-                        <Box component='img' src={lobbyImage} sx={{width: "100%"}} />
+                    <Grid item md={6} xs={12} order={{ xs: 4 }}>
+                        <Paper sx={{height:'100%', width:'100%'}}>
+                            <Box component='img' src={lobbyImage} sx={{objectFit:'cover', width:'100%', height:'100%'}} />
+                        </Paper>
                     </Grid>
                 </Grid>
             </Container>
