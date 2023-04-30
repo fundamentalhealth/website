@@ -19,7 +19,7 @@ import WelcomeSection from './WelcomeSection';
 import LightDivider from './Divider/LightDivider';
 import ProviderInfoSection from './ProviderInfoSection';
 import ServicesOfferedSection from './ServicesOfferedSection';
-import TestimonialSection from './TestimonailSection';
+import TestimonialSection from './TestimonialSection';
 
 import { useRef, useEffect, useReducer, Reducer } from "react";
 import ContactSection from './ContactSection';
