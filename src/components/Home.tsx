@@ -23,6 +23,8 @@ import TestimonialSection from './TestimonailSection';
 
 import { useRef, useEffect, useReducer, Reducer } from "react";
 import ContactSection from './ContactSection';
+import DarkDivider from './Divider/DarkDivider';
+import Footer from './Footer';
 
 interface State {
   ref: React.RefObject<HTMLDivElement>
@@ -145,6 +147,7 @@ const Home = () => {
         <ServicesOfferedSection ref={serviceRef} data={data?.services}></ServicesOfferedSection>
         <TestimonialSection ref={testimonailRef} data={data?.testimonials}></TestimonialSection>
         <ContactSection ref={contactRef} data={data?.contactInfo}></ContactSection>
+        <Footer></Footer>                
     </Box>
 
   )
