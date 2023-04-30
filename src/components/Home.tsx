@@ -60,23 +60,23 @@ const Home = () => {
   const headersData = [
     {
       label: 'About',
-      href: welcomeRef,
+      divRef: welcomeRef,
     },
     {
       label: 'Provider Info',
-      href: providerRef,
+      divRef: providerRef,
     },
     {
       label: 'Services',
-      href: serviceRef,
+      divRef: serviceRef,
     },
     {
       label: 'Testimonials',
-      href: testimonailRef,
+      divRef: testimonailRef,
     },
     {
       label: 'Contact',
-      href: contactRef
+      divRef: contactRef
     }
 
   ];

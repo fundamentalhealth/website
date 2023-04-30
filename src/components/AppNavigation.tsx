@@ -11,7 +11,7 @@ import {
     Drawer,
   } from '@mui/material'
   import MenuIcon from '@mui/icons-material/Menu'
-  import React, { useState, useEffect } from 'react';
+  import { useState, useEffect } from 'react';
 
   interface AppNavigationProps {
     headerData: HeaderData[],
@@ -20,7 +20,7 @@ import {
   }
   interface HeaderData {
     label: string,
-    href: any
+    divRef: any
   }
 
  const AppNavigation = ({appProps} : {appProps: AppNavigationProps})=> {
@@ -51,15 +51,14 @@ import {
         window.removeEventListener('resize', () => setResponsiveness());
       };
     }, []);
-  
-
 
     const displayDesktop = () => {
       return (
-        <Toolbar sx={{  color: 'black',    display: 'flex',
-        justifyContent: 'space-between'}}>
+        <Toolbar sx={{   
+          justifyContent: 'space-between'
+          }}>
           {appProps.title}
-          <div>{getMenuButtons()}</div>
+          <Box>{getMenuButtons()}</Box>
         </Toolbar>
       );
     };
@@ -69,8 +68,6 @@ import {
         setState((prevState) => ({ ...prevState, drawerOpen: true }));
       const handleDrawerClose = () =>
         setState((prevState) => ({ ...prevState, drawerOpen: false }));
-    
-    
   
       return (
         <Toolbar>
@@ -85,7 +82,6 @@ import {
           >
             <MenuIcon />
           </IconButton>
-  
           <Drawer
             {...{
               anchor: 'left',
@@ -94,53 +90,46 @@ import {
               onOpen: handleDrawerOpen
             }}
           >
-            <Box sx={{      padding: '20px 30px'}}>{getDrawerChoices()}</Box>
+            <Box sx={{paddingRight: '40px'}}>{getDrawerChoices()}</Box>
           </Drawer>
-  
-          <Box sx={{color: 'black'}}>{appProps.title}</Box>
+          <Box>{appProps.title}</Box>
         </Toolbar>
       );
     };
   
     const getDrawerChoices = () => {
-      return appProps.headerData.map(({ label, href }) => {
+      return appProps.headerData.map(({ label, divRef }) => {
         return (
           <List>
             <ListItem>
-            <Link
-            {...{
-              to: "",
-              color: 'inherit',
-              style: { textDecoration: 'none' },
-              key: label
-            }}
-          >
-            <MenuItem onClick={()=>{appProps.click(href);closeDrawer();}} sx={{color:'black'}}>{label}</MenuItem>
-            </Link>
+              <Link
+              {...{
+                color: 'inherit',
+                style: { textDecoration: 'none' },
+                key: label
+              }}
+              >
+                <MenuItem onClick={()=>{appProps.click(divRef);closeDrawer();}}>{label}</MenuItem>
+              </Link>
             </ListItem>
           </List>
         );
       });
     };
   
-
-  
     const getMenuButtons = () => {
-      return appProps.headerData.map(({ label, href }) => {
+      return appProps.headerData.map(({ label, divRef }) => {
         return (
           <Button
             {...{
               key: label,
-              color: 'inherit',
-              to: href
-
+              color: 'inherit'
             }}
-            sx={{      fontFamily: 'Open Sans, sans-serif',
-            fontWeight: 700,
-            size: '18px',
-            marginLeft: '38px',
-            color:'black'}}
-            onClick={()=>{appProps.click(href);}}
+            sx={{     
+              fontWeight: 600,
+              fontSize: '14px',
+              marginLeft: '10px'}}
+            onClick={()=>{appProps.click(divRef);}}
           >
             {label}
           </Button>
@@ -150,12 +139,14 @@ import {
   
     return (
       <header>
-        <AppBar sx={{      backgroundColor: '#f5f5f5',
-      paddingRight: '79px',
-      paddingLeft: '118px',
-      '@media (max-width: 900px)': {
-        paddingLeft: 0,
-      }}}>
+        <AppBar 
+          color='primary'
+          sx={{     
+            paddingLeft: '10px',
+            paddingRight: '10px',
+            '@media (max-width: 900px)': {
+              paddingLeft: 0,
+            }}}>
           {mobileView ? displayMobile() : displayDesktop()}
         </AppBar>
       </header>

@@ -1,6 +1,8 @@
 import { createTheme } from '@mui/material/styles';
 import { red } from '@mui/material/colors';
 
+import { PrimaryGrey, PrimaryWhite } from './components/Colors';
+
 const theme = createTheme({
   palette: {
     primary: {
@@ -11,7 +13,10 @@ const theme = createTheme({
     },
     error: {
       main: red.A400,
-    },
+    }
+  },
+  typography:{
+    fontFamily: 'Roboto'
   },
   components:{
     MuiLink: {
@@ -40,6 +45,16 @@ const theme = createTheme({
             fontStyle: 'italic',
             paddingTop: '10px',
             paddingLeft: '10px'
+          }
+        }
+      },
+      MuiAppBar: {
+        styleOverrides: {
+          colorPrimary: {
+            backgroundColor: PrimaryGrey,
+          },
+          root:{
+            color: 'black'
           }
         }
       }
