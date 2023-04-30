@@ -10,6 +10,7 @@ import FaxIcon from '@mui/icons-material/Fax';
 
 import { ContactInfo } from './HomePageProps';
 import LightDivider from './Divider/LightDivider';
+import ContactUsForm from './ContactUsForm';
 
 interface ContactSectionProps  {
     data: ContactInfo | undefined
@@ -75,7 +76,7 @@ const ContactSection = forwardRef<HTMLDivElement | null, ContactSectionProps>(
                         </Card>
                     </Grid>
                     <Grid item sm={6}>
-
+                        <ContactUsForm></ContactUsForm>
                     </Grid>
                     <Grid item sm={6}>
                         <Box component='img' src={lobbyImage} sx={{width: "100%"}} />
