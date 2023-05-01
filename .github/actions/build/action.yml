@@ -1,4 +1,4 @@
-name: build-fundamental-healh-ui
+name: build-fundamental-health-ui
 
 runs:
   using: "composite"
@@ -16,6 +16,8 @@ runs:
       uses: borales/actions-yarn@v4
       with:
         cmd: build
+      env:
+        CI: false
     - name: Upload artifact
       uses: actions/upload-artifact@v3
       with:

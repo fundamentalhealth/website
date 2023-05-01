@@ -9,40 +9,10 @@ body{
 #emailSubmittedHolder   {
     display: none;
 }
-.intro:before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.6);
-    z-index: 1;
-}
-.bouncing-arrow {
-    color: #D0D0D0;
-    position: absolute;
-    top: 370px;
-}
+
 body {
-	background: #2980b9;
 	color: #fff;
 	font-family: 'Lato', Arial, sans-serif;
-}
-.divider    {
-    position:absolute;
-    bottom:0; left:0;
-    width:100%; 
-    background: none;
-    z-index: 99;
-    stroke-width: 4;
-    margin-bottom: -1px; /*sometimes the bottoms were not matching and background was bleeding through*/
-}
-
-.main-content   {
-    background: url("../assets/pebbles_comp.jpg") 70% 10% fixed;
-    background-size: cover;
-    z-index: 0;
 }
 
 .intro-content  {
@@ -63,23 +33,7 @@ body {
     padding-right:50px;
 }
 
-.section-content
-{
-    padding-top: 90px;
-    position: relative;
-    color: #404040;
-    padding-bottom: 100px;
-}
 
-.white-divider {
-    fill: white;
-    stroke: white;
-}
-
-.grey-divider{
-    fill: #f5f5f5;
-    stroke: #f5f5f5;
-}
 #contact    {
     background: white;
 }
@@ -89,9 +43,7 @@ body {
 #provider   {
     background: #f5f5f5;
 }
-#about  {
-    background: white;
-}
+
 #testimonials   {
     background: #f5f5f5;
 }
