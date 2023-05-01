@@ -146,7 +146,8 @@ import {
             paddingRight: '10px',
             '@media (max-width: 900px)': {
               paddingLeft: 0,
-            }}}>
+            }
+          }}>
           {mobileView ? displayMobile() : displayDesktop()}
         </AppBar>
       </header>
