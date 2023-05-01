@@ -52,7 +52,7 @@ const ContactUsForm = ({} : {}) =>{
 
         const contactApi: ContactApi = {...contact, 'g-recaptcha-response': token}
 
-        PostToServer('http://localhost:3000/api/contact', contactApi);
+        PostToServer('/server/BAL/EmailHandler.php', contactApi);
 
     }, [contact]);
 
