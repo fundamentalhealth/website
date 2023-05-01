@@ -23,7 +23,7 @@ const validationSchema = yup.object({
     subject: yup
         .string()
         .required("Enter a subject for this message"),
-    message: yup
+    body: yup
         .string()
         .required("Enter why you are contacting us")
 });
@@ -35,7 +35,7 @@ const initialContact: Contact = {
     lastName: "",
     emailAddress: "",
     subject: "",
-    message: ""
+    body: ""
 }
 
 const ContactUsForm = ({} : {}) =>{
@@ -144,18 +144,18 @@ const ContactUsForm = ({} : {}) =>{
                         </Grid>
                         <Grid item xs={12}>
                             <TextField 
-                                id="message"
+                                id="body"
                                 multiline
-                                name="message"
+                                name="body"
                                 label="Message"
                                 type="text"
                                 variant="standard"
                                 rows={4}
                                 fullWidth={true}
-                                value={formik.values.message}
+                                value={formik.values.body}
                                 onChange={formik.handleChange}
-                                error={formik.touched.message && Boolean(formik.errors.message)}
-                                helperText={formik.touched.message && formik.errors.message}
+                                error={formik.touched.body && Boolean(formik.errors.body)}
+                                helperText={formik.touched.body && formik.errors.body}
                             ></TextField>
                         </Grid>
                         <Grid item xs={12}>
