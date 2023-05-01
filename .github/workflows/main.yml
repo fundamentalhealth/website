@@ -35,7 +35,7 @@ jobs:
       - name: Download artifact
         uses: actions/download-artifact@v3
         with:
-          name: mclaysen.com-artifact
+          name: fundamental-health-ui-artifact
           path: build
       - name: Deploy Code - Production
         uses: wangyucode/sftp-upload-action@v2.0.2
@@ -45,4 +45,4 @@ jobs:
           port: ${{ secrets.SERVER_PORT }}
           username: ${{ secrets.SERVER_USER }}
           password: ${{ secrets.SERVER_PASSWORD }}
-          remoteDir: '/fundamentalhealthdev/'
+          remoteDir: '/fundamentalhealthmain/'
