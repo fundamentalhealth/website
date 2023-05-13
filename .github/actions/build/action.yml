@@ -1,4 +1,5 @@
 name: build-fundamental-health-ui
+description: 'Builds the fundamental-health-ui project and uploads the build artifact to the GitHub Actions workflow run.'
 
 runs:
   using: "composite"
@@ -16,8 +17,6 @@ runs:
       uses: borales/actions-yarn@v4
       with:
         cmd: build
-      env:
-        CI: false
     - name: Upload artifact
       uses: actions/upload-artifact@v3
       with:

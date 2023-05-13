@@ -41,6 +41,12 @@ jobs:
         with:
           name: mclaysen.com-artifact
           path: build
+      - name: 'Create env file'
+        run: |
+          echo "" > .env
+          echo "REACT_APP_RECAPTCHA_KEY=$PROD_RECAPTCHA" >> .env
+          echo "REACT_APP_SITE_VERIFICATION=$PROD_SITE_VERIFICATION" >> .env
+          echo "REACT_APP_GTM_ID=$PROD_GTM" >> .env
       - name: Deploy Code - Production
         uses: wangyucode/sftp-upload-action@v2.0.2
         with:
