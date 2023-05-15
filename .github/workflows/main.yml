@@ -5,6 +5,11 @@ jobs:
   staging:
     name: Deploy to staging
     runs-on: ubuntu-latest
+    env:
+      REACT_APP_RECAPTCHA_KEY: $DEV_RECAPTCHA
+      REACT_APP_SITE_VERIFICATION: $DEV_SITE_VERIFICATION
+      REACT_APP_GTM_ID: $DEV_GTM
+      REACT_APP_API_URL: $DEV_API
     steps:
       - uses: actions/checkout@v3
       - name: 'Create env file'
