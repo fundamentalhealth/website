@@ -20,6 +20,7 @@ jobs:
           echo "REACT_APP_RECAPTCHA_KEY=$DEV_RECAPTCHA" >> .env
           echo "REACT_APP_SITE_VERIFICATION=$DEV_SITE_VERIFICATION" >> .env
           echo "REACT_APP_GTM_ID=$DEV_GTM" >> .env
+          echo "REACT_APP_API_URL=$DEV_API" >> .env
       - name: Deploy Code - Staging
         uses: wangyucode/sftp-upload-action@v2.0.2
         with:
@@ -47,6 +48,7 @@ jobs:
           echo "REACT_APP_RECAPTCHA_KEY=$PROD_RECAPTCHA" >> .env
           echo "REACT_APP_SITE_VERIFICATION=$PROD_SITE_VERIFICATION" >> .env
           echo "REACT_APP_GTM_ID=$PROD_GTM" >> .env
+          echo "REACT_APP_API_URL=$PROD_API" >> .env
       - name: Deploy Code - Production
         uses: wangyucode/sftp-upload-action@v2.0.2
         with:

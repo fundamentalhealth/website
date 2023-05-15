@@ -61,7 +61,7 @@ const ContactUsForm = ({} : {}) =>{
             }
         })
 
-        PostToServer('/server/BAL/EmailHandler.php', contactApi);
+        PostToServer(process.env.REACT_APP_API_URL+'/BAL/EmailHandler.php', contactApi);
 
     }, [contact]);
 
