@@ -7,13 +7,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-      - name: Create Artifact
-        uses: ./.github/actions/build
-      - name: Download artifact
-        uses: actions/download-artifact@v3
-        with:
-          name: fundamental-health-ui-artifact
-          path: build
       - name: 'Create env file'
         run: |
           echo "" > .env
@@ -21,6 +14,13 @@ jobs:
           echo "REACT_APP_SITE_VERIFICATION=$DEV_SITE_VERIFICATION" >> .env
           echo "REACT_APP_GTM_ID=$DEV_GTM" >> .env
           echo "REACT_APP_API_URL=$DEV_API" >> .env
+      - name: Create Artifact
+        uses: ./.github/actions/build
+      - name: Download artifact
+        uses: actions/download-artifact@v3
+        with:
+          name: fundamental-health-ui-artifact
+          path: build
       - name: Deploy Code - Staging
         uses: wangyucode/sftp-upload-action@v2.0.2
         with:
@@ -37,11 +37,6 @@ jobs:
     needs: [staging]
     steps:
       - uses: actions/checkout@v3
-      - name: Download artifact
-        uses: actions/download-artifact@v3
-        with:
-          name: mclaysen.com-artifact
-          path: build
       - name: 'Create env file'
         run: |
           echo "" > .env
@@ -49,6 +44,11 @@ jobs:
           echo "REACT_APP_SITE_VERIFICATION=$PROD_SITE_VERIFICATION" >> .env
           echo "REACT_APP_GTM_ID=$PROD_GTM" >> .env
           echo "REACT_APP_API_URL=$PROD_API" >> .env
+      - name: Download artifact
+        uses: actions/download-artifact@v3
+        with:
+          name: mclaysen.com-artifact
+          path: build
       - name: Deploy Code - Production
         uses: wangyucode/sftp-upload-action@v2.0.2
         with:
