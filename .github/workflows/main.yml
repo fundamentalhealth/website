@@ -6,19 +6,12 @@ jobs:
     name: Deploy to staging
     runs-on: ubuntu-latest
     env:
-      REACT_APP_RECAPTCHA_KEY: $DEV_RECAPTCHA
-      REACT_APP_SITE_VERIFICATION: $DEV_SITE_VERIFICATION
-      REACT_APP_GTM_ID: $DEV_GTM
-      REACT_APP_API_URL: $DEV_API
+      REACT_APP_RECAPTCHA_KEY: ${{ vars.DEV_RECAPTCHA }}
+      REACT_APP_SITE_VERIFICATION: ${{ vars.DEV_SITE_VERIFICATION }}
+      REACT_APP_GTM_ID: ${{ vars.DEV_GTM }}
+      REACT_APP_API_URL: ${{ vars.DEV_API }}
     steps:
       - uses: actions/checkout@v3
-      - name: 'Create env file'
-        run: |
-          echo "" > .env
-          echo "REACT_APP_RECAPTCHA_KEY=$DEV_RECAPTCHA" >> .env
-          echo "REACT_APP_SITE_VERIFICATION=$DEV_SITE_VERIFICATION" >> .env
-          echo "REACT_APP_GTM_ID=$DEV_GTM" >> .env
-          echo "REACT_APP_API_URL=$DEV_API" >> .env
       - name: Create Artifact
         uses: ./.github/actions/build
       - name: Download artifact
