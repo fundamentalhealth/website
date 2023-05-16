@@ -8,6 +8,8 @@ import {
 import _ from 'lodash';
 import { useCallback, useEffect, useState } from 'react';
 import { PostToServer, ContactApi } from '../api/PostToServer';
+import TagManager from 'react-gtm-module';
+
 
 const validationSchema = yup.object({
     firstName: yup
@@ -52,7 +54,14 @@ const ContactUsForm = ({} : {}) =>{
 
         const contactApi: ContactApi = {...contact, 'g-recaptcha-response': token}
 
-        PostToServer('/server/BAL/EmailHandler.php', contactApi);
+        TagManager.dataLayer({
+            dataLayer: {
+                event: 'contactSubmit',
+                email: contact.emailAddress
+            }
+        })
+
+        PostToServer(process.env.REACT_APP_API_URL+'/BAL/EmailHandler.php', contactApi);
 
     }, [contact]);
 

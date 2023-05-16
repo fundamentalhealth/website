@@ -1,4 +1,5 @@
 name: build-fundamental-health-ui
+description: 'Builds the fundamental-health-ui project and uploads the build artifact to the GitHub Actions workflow run.'
 
 runs:
   using: "composite"
