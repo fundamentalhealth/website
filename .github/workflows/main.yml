@@ -32,16 +32,14 @@ jobs:
     if: github.ref_name == 'main'
     name: Deploy to production
     runs-on: ubuntu-latest
+    env:
+      REACT_APP_RECAPTCHA_KEY: ${{ vars.PROD_RECAPTCHA }}
+      REACT_APP_SITE_VERIFICATION: ${{ vars.PROD_SITE_VERIFICATION }}
+      REACT_APP_GTM_ID: ${{ vars.PROD_GTM }}
+      REACT_APP_API_URL: ${{ vars.PROD_API }}
     needs: [staging]
     steps:
       - uses: actions/checkout@v3
-      - name: 'Create env file'
-        run: |
-          echo "" > .env
-          echo "REACT_APP_RECAPTCHA_KEY=$PROD_RECAPTCHA" >> .env
-          echo "REACT_APP_SITE_VERIFICATION=$PROD_SITE_VERIFICATION" >> .env
-          echo "REACT_APP_GTM_ID=$PROD_GTM" >> .env
-          echo "REACT_APP_API_URL=$PROD_API" >> .env
       - name: Download artifact
         uses: actions/download-artifact@v3
         with:
