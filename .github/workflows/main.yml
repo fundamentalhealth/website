@@ -40,6 +40,8 @@ jobs:
     needs: [staging]
     steps:
       - uses: actions/checkout@v3
+      - name: Create Artifact
+        uses: ./.github/actions/build
       - name: Download artifact
         uses: actions/download-artifact@v3
         with:
