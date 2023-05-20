@@ -19,7 +19,7 @@ const TestimonialSection = forwardRef<HTMLDivElement | null, TestimonailSectionP
         <Box ref={ref}>
             <Box sx={{backgroundColor: '#f5f5f5'}}>
                 <Container maxWidth={'lg'}>
-                    <Grid container spacing={2} rowSpacing={3}>
+                    <Grid container spacing={2} rowSpacing={0}>
                         <Grid item xs={12}>
                             { props?.data !==undefined && <Typography align='left' variant='h4'>{props.data.title}</Typography> }
                         </Grid>

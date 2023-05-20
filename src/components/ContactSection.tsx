@@ -1,5 +1,5 @@
 import Box from '@mui/material/Box';
-import { Button, Card, CardActionArea, CardActions, CardContent, CardHeader, CardMedia, Container, Grid, Link, List, ListItem, ListItemIcon, ListItemText, Paper, Typography } from '@mui/material';
+import { Button, Card, CardActions, CardContent, CardMedia, Container, Grid, Link, List, ListItem, ListItemIcon, ListItemText, Paper, Typography } from '@mui/material';
 import lobbyImage from './../assets/main-lobby.jpg'
 import officeImage from './../assets/outside.jpg'
 import { forwardRef } from "react"; 
@@ -9,7 +9,6 @@ import PhoneIcon from '@mui/icons-material/Phone';
 import FaxIcon from '@mui/icons-material/Fax';
 
 import { ContactInfo } from './HomePageProps';
-import LightDivider from './Divider/LightDivider';
 import ContactUsForm from './ContactUsForm';
 import DarkDivider from './Divider/DarkDivider';
 
@@ -26,17 +25,16 @@ const ContactSection = forwardRef<HTMLDivElement | null, ContactSectionProps>(
         <Box sx={{backgroundColor: 'white'}}>
             <Container maxWidth={'lg'}>
                 <Grid container spacing={2}>
+                    <Grid item xs={12}>
+                        <Typography align='left' variant='h4'>Contact Us</Typography>
+                    </Grid>
                     <Grid item md={6} xs={12} order={{ xs: 3, md: 1}}>
                         <Paper sx={{height:'100%', width:'100%'}}>
                             <Box component='img' src={officeImage} sx={{width:'100%', height:'100%', objectFit:'cover'}} />
                         </Paper>
                     </Grid>
                     <Grid item md={6} xs={12} order={{ xs: 1, md: 2}}>
-
                         <Card>
-                            <CardHeader title="Contact us" sx={{textAlign: 'left'}}>
-                                
-                            </CardHeader>
                             <CardMedia
                                 component='iframe'
                                 src={props.data?.mapUrl}
