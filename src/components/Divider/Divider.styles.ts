@@ -7,11 +7,8 @@ export const DividerStyles = styled(Box, {
 })
 
 (({dividerPosition}: {dividerPosition : string})=>({
-    height: '200px',
-    bottom: '0',
-    left: '0',
+    bottom: dividerPosition == 'absolute' ? '-8px' : '0',
     width: '100%',
-    background: 'none',
     zIndex: '99',
     strokeWidth: '4',
     position: dividerPosition == 'absolute' ? 'absolute' : 'relative'

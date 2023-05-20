@@ -36,6 +36,8 @@ interface Action {
 }
 
 const Home = () => {
+  const scrollOffset = 70;
+
   const mainRef = useRef<HTMLDivElement>(null);
   const welcomeRef = useRef<HTMLDivElement>(null); 
   const providerRef = useRef<HTMLDivElement>(null);
@@ -82,7 +84,10 @@ const Home = () => {
   ];
   useEffect(()=>{
     if(state.ref.current !==null)
-      state.ref.current.scrollIntoView({ block: "center", behavior: "smooth" })
+    {
+      const yPosition = state.ref.current.getBoundingClientRect().top + window.scrollY - scrollOffset;
+      window.scrollTo({top: yPosition, behavior: 'smooth'});
+    }
   }, [state]);
 
   const handleClickEvent = (divRef: React.RefObject<HTMLDivElement>) => {
@@ -108,9 +113,9 @@ const Home = () => {
         <CssBaseline />
         <AppNavigation appProps={{headerData: headersData, title: data?.contactInfo.companyShortName, click: (href: any)=>{handleClickEvent(href)}}}></AppNavigation>
         <Box sx={{
-                width: '100vw',
                 height: '100vh',
-                position: 'relative'
+                position: 'relative',
+                minHeight: '450px'
         }}>
 
 
@@ -135,7 +140,7 @@ const Home = () => {
                                 zIndex: '100'
                             }}>
                                 
-                                <Box component='img' sx={{width:'350px', paddingRight: '0'}} src={logo} />
+                                <Box component='img' sx={{width:'350px', paddingRight: '0', maxHeight: '250px', height:'25vh', minHeight: '100px'}} src={logo} />
                                 <Arrow click={scrollToAbout}></Arrow>
                             </Box>
             <LightDivider position={{position: "absoute"}}></LightDivider>
