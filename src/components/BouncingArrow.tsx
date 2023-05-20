@@ -13,7 +13,7 @@ const Arrow = ({click} : {click  : any}) => {
     return (                      
     <Box className="float-right">
         <Link onClick={click}>
-            <div className='fa-bounce'><KeyboardArrowDownIcon sx={{...styles, width: '100px', height: '100px'}}></KeyboardArrowDownIcon></div>
+            <div className='fa-bounce'><KeyboardArrowDownIcon sx={{...styles, width: '100px', maxHeight: '100px', height: '10vh', minHeight: '50px'}}></KeyboardArrowDownIcon></div>
         </Link>
     </Box>)
 

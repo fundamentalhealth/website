@@ -28,11 +28,13 @@ const TestimonialSection = forwardRef<HTMLDivElement | null, TestimonailSectionP
                                 if(testimonalLength == index+1)
                                 {
                                     return (
-                                        <Grid container>
-                                            <Grid md={3} />
-                                            <Grid md={6} item>
-                                                <Typography align='left' key={index}>{value.statement}</Typography>
-                                                <Typography align='left' variant='subtitle1'>- {value.attribute}</Typography>
+                                        <Grid item md={12}>
+                                            <Grid container>
+                                                <Grid md={3} item />
+                                                <Grid md={6} item>
+                                                    <Typography align='left' key={index}>{value.statement}</Typography>
+                                                    <Typography align='left' variant='subtitle1'>- {value.attribute}</Typography>
+                                                </Grid>
                                             </Grid>
                                         </Grid>
                                     )
