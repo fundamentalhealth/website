@@ -1,7 +1,21 @@
 import { createTheme } from '@mui/material/styles';
 import { red } from '@mui/material/colors';
 
-import { PrimaryGrey, PrimaryWhite } from './components/Colors';
+
+const PrimaryGrey = '#f5f5f5';
+
+const PrimaryWhite = 'white';
+
+declare module '@mui/material/styles' {
+  interface PaletteOptions  {
+    lightDivider: PaletteOptions ['primary'];
+    darkDivider: PaletteOptions ['primary'];
+  }
+  interface Palette {
+    lightDivider: Palette['primary'];
+    darkDivider: Palette['primary'];
+  }
+}
 
 const theme = createTheme({
   palette: {
@@ -13,6 +27,12 @@ const theme = createTheme({
     },
     error: {
       main: red.A400,
+    },
+    lightDivider: {
+      main: PrimaryWhite
+    },
+    darkDivider: {  
+      main: PrimaryGrey
     }
   },
   typography:{

@@ -1,13 +1,13 @@
 import Box from '@mui/material/Box';
 import CssBaseline from '@mui/material/CssBaseline';
 import GlobalStyles from '@mui/material/GlobalStyles';
-import './css/layout.css';
-import './css/arrow.css';
+import Grid from '@mui/material/Grid';
+import Container from '@mui/material/Container';
 import logo from './../assets/fundamental_health.svg'
 import backgroundImage from './../assets/pebbles_comp.jpg'
 import Arrow from './BouncingArrow';
 import AppNavigation from './AppNavigation';
-import HomeStyles from './Home.styles';
+import { BackgroundImageStyles, LogoParentStyles, ArrowHolderStyles, ParentMainStyles } from './Home.styles';
 import { useFetch } from '../api/useFetch';
 import WelcomeSection from './WelcomeSection';
 import LightDivider from './Divider/LightDivider';
@@ -17,6 +17,9 @@ import TestimonialSection from './TestimonialSection';
 import { useRef, useEffect, useReducer, Reducer } from "react";
 import ContactSection from './ContactSection';
 import Footer from './Footer';
+import Skeleton from '@mui/material/Skeleton';
+import { useTheme } from '@mui/material/styles';
+import DarkDivider from './Divider/DarkDivider';
 
 interface State {
   ref: React.RefObject<HTMLDivElement>
@@ -91,59 +94,79 @@ const Home = () => {
   const scrollToAbout = () => {
     handleClickEvent(welcomeRef);
   }
-    
+
   const {data, loading} = useFetch("../../data/homepage.json");
 
+  const theme = useTheme();
+
   if(loading)
-  return(
-    <div>loading</div>
-  )
-  return (
-        
-    <Box ref={mainRef}>
-      <GlobalStyles styles={{ ul: { margin: 0, padding: 0, listStyle: 'none' } }} />
-      <CssBaseline />
-      <AppNavigation appProps={{headerData: headersData, title: data?.contactInfo.companyShortName, click: (href: any)=>{handleClickEvent(href)}}}></AppNavigation>
-      <Box sx={{
-              height: '100vh',
-              position: 'relative',
-              minHeight: '450px'
-            }}>
+  {
+    return(
+      <Container maxWidth={'lg'}>
+        <Grid container spacing={2}>
+          <Grid item xs={12}>
+            <Skeleton variant="rectangular" height={25} sx={{marginBottom: '25px'}} />
+            <Skeleton variant="rectangular" height={500} />
+          </Grid>
+        </Grid>
+      </Container>
+    )
+  }
+  else
+  {
+    return (
+      <Box ref={mainRef}>
+        <GlobalStyles styles={{ ul: { margin: 0, padding: 0, listStyle: 'none' } }} />
+        <CssBaseline />
+        <AppNavigation appProps={{headerData: headersData, title: data?.contactInfo.companyShortName, click: (href: any)=>{handleClickEvent(href)}}}></AppNavigation>
+        <Box sx={ParentMainStyles}>
           <Box  sx=
               {{ 
-                ...HomeStyles,
-                position: 'absolute',
-                bottom: '0px',
-                paddingBottom: '200px',
-                zIndex: 1,
+                ...BackgroundImageStyles,
                 backgroundImage: `url(${backgroundImage})`,
-                width: '100%',
-                height: '100%'
               }}>
           </Box>
-          <Box sx={{
-                    filter: 'brightness(100%)', 
-                    position:'absolute',
-                    top: '80px',
-                    right: '20px',
-                    zIndex: '100'
-                  }}>
-                              
-            <Box component='img' sx={{width:'350px', paddingRight: '0', maxHeight: '250px', height:'25vh', minHeight: '100px'}} src={logo} />
-              <Arrow click={scrollToAbout}></Arrow>
-            </Box>
+          <Box sx={ LogoParentStyles }>
+            <Box component='img' sx={ ArrowHolderStyles } src={logo} />
+            <Arrow click={scrollToAbout}></Arrow>
+          </Box>
           <LightDivider position={{position: "absoute"}}></LightDivider>
         </Box>
-        
-        <WelcomeSection ref={welcomeRef} data={data?.intro}></WelcomeSection>
-        <ProviderInfoSection ref ={providerRef} data={data?.provider}></ProviderInfoSection>
-        <ServicesOfferedSection ref={serviceRef} data={data?.services}></ServicesOfferedSection>
-        <TestimonialSection ref={testimonailRef} data={data?.testimonials}></TestimonialSection>
-        <ContactSection ref={contactRef} data={data?.contactInfo}></ContactSection>
-        <Footer></Footer>                
-    </Box>
-
-  )
+        <WelcomeSection 
+          ref={welcomeRef} 
+          data={data?.intro} 
+          color={theme.palette.lightDivider.main} 
+          divider={<DarkDivider position={{}}></DarkDivider>}>
+        </WelcomeSection>
+        <ProviderInfoSection 
+          ref={providerRef} 
+          data={data?.provider} 
+          color={theme.palette.darkDivider.main}
+          divider={<LightDivider position={{}}></LightDivider>}>
+        </ProviderInfoSection>
+        <ServicesOfferedSection 
+          ref={serviceRef} 
+          data={data?.services}
+          color={theme.palette.lightDivider.main} 
+          divider={<DarkDivider position={{}}></DarkDivider>}>
+        </ServicesOfferedSection>
+        <TestimonialSection 
+          ref={testimonailRef} 
+          data={data?.testimonials}
+          color={theme.palette.darkDivider.main}
+          divider={<LightDivider position={{}}></LightDivider>}>
+        </TestimonialSection>
+        <ContactSection 
+          ref={contactRef} 
+          data={data?.contactInfo}
+          color={theme.palette.lightDivider.main} 
+          divider={<DarkDivider position={{}}></DarkDivider>}>
+        </ContactSection>
+        <Footer
+          color={theme.palette.darkDivider.main} />
+      </Box>
+    )
+  }
 }
 
 export default Home;
