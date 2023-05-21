@@ -7,18 +7,24 @@
     "provider":
     {
         "title": "Provider",
-        "statement": "Marisa Karcz Claysen is a certified physician assistant with an integrative and holistic approach to mental health treatment. She has over five years of working experience in psychiatry and has earned a Certificate of Added Qualifications in psychiatry through the National Commission on Certification of Physician Assistants. She graduated from the University of Detroit Mercy with a Master's of Science in Physician Assistant Studies in 2014. She received her Bachelor's of Science from the University of Michigan in Ann Arbor in Brain, Behavior and Cognitive Science with a minor in Medical Anthropology. She is licensed to treat, diagnose and prescribe for clients in the state of Michigan under a practice agreement with a licensed psychiatrist."
+        "statement": "Marisa Karcz Claysen is a certified physician assistant with an integrative and holistic approach to mental health treatment. She has over eight years of working experience in psychiatry and has earned a Certificate of Added Qualifications in psychiatry through the National Commission on Certification of Physician Assistants. She graduated from the University of Detroit Mercy with a Master's of Science in Physician Assistant Studies in 2014. She received her Bachelor's of Science from the University of Michigan in Ann Arbor in Brain, Behavior and Cognitive Science with a minor in Medical Anthropology. She is licensed to treat, diagnose and prescribe for clients in the state of Michigan under a practice agreement with a licensed psychiatrist."
     },
     "services":
     {
         "title": "Services",
         "servicesOffered":
         [
+            "All services are provided remotely via telemedicine",
             "90-minute initial psychiatric evaluation",
             "30-minute medication management and psychoeducation follow up session",
             "60-minute session (medication management, psychotherapy, or combination)",
-            "Phone consultation will be charged based on time spent, after care is established. There will not be a charge for intake phone call to schedule initial appointment.",
-            "Marisa is currently paneled with Blue Cross Blue Shield of Michigan and Aetna. If services are not covered detailed receipts can be provided for you to submit to your insurance company."
+            "Phone consultation will be charged based on time spent, after care is established. There will not be a charge for intake phone call to schedule initial appointment."
+        ],
+        "insuranceInformation":
+        [
+            "Marisa is currently paneled with Blue Cross Blue Shield of Michigan and Aetna, and will bill for services when clients are insured by one of these providers. Clients will be responsible for all charges as determined by BCBS or Aetna, including deductible, copays, and co-insurance. It is the client's responsibility to know their insurance coverage and to inform Marisa regarding any changes in coverage.",
+            "If clients are not insured by BCBS or Aetna, they are considered out-of-network clients and will be responsible for paying the full out-of-network fees for services. Detailed receipts can be provided to the client upon request, and the client can submit these to their insurance company in an attempt to get reimbursed for payment for services. Reimbursement may or may not be approved depending on the client's insurance provider and they may not cover full fees for services if reimbursement is approved.",
+            "All clients have the right to receive a Good Faith Estimate for expected costs they may incur during their treatment."
         ]
     },
     "testimonials":
@@ -28,14 +34,18 @@
         [
             {
                 "statement": "I used to see both a psychiatrist and psychologist. I struggled with the separation and questioned being medicated by a doctor who didn't have a full picture of my daily turmoil. I always feared being improperly medicated, losing my independence and uniqueness. Offering a combination of talk therapy and medication, Marisa's practice has eliminated these concerns and struggles, allowing me the space to focus on my healing. She is attentive and we've worked together to dial in the perfect medication, leaving me clear headed and stable. Equally important, she's a phenomenal listener and ties my stories and experiences together, often reminding me of trends or reoccurring lessons. Marisa is genuine, kind, patient, and thoughtful. She guides me toward recognizing and experiencing my emotions, while gently reminding me that this growth takes time. With Marisa's help, I have positively transformed my perspective on life. My time with her is the best investment I've ever made in myself.",
-                "attribute": "Anonymous, Client of six years"
+                "attribute": "Anonymous, Client of eight years"
             },
             {
                 "statement": "In my time spent working with Marisa, I learned what it meant to experience a compassionate practitioner. Marisa always made me felt heard and was continually open to working through my struggles. I never felt like she was telling me what to do, rather making me a part of my treatment and allowed me to create the path on my journey. I appreciated that she was fully transparent, offered advice, and understood that my issues were multifaceted, and it wasn’t just medication that would be the fix. Marisa is so compassionate, and always puts the patient first. I felt safe and knew that she always had my best interest at heart. I am grateful to have crossed paths were her during my treatment, and am forever thankful for her heart, care, expertise and will to want to see me at my best.",
                 "attribute": "Anonymous, Former client"
             },
             {
-                "statement": "I have had the privilege of knowing Marisa as a dear friend and colleague for the last 5 years. Throughout this time, in addition to attending trainings and participating in study groups together, we have worked collaboratively on several cases and I have witnessed first hand the progress patients make under her care. Marisa is a talented and conscientious clinician who brings an intelligent, caring, and thoughtful approach to her work. Her skill and depth of knowledge about psychotropic medication in combination with her emphasis on a holistic approach towards both mental and physical health, sets her apart from other practitioners. I would without hesitation refer any patient to her practice.",
+                "statement": "I was initially referred to Marisa by a friend, because of her holistic approach. I have seen other psychiatric professionals in the past that were quick to prescribe medications without taking the time to really get to know me. This was far from my experience with Marisa. She spent a great deal of time learning my history and what was going on with me currently. She is very caring and compassionate. I can tell that she genuinely wants to do what is best for me. She makes it clear that working together is a collaborative process and wants my input with the suggestions she makes. She has helped me explore both traditional and holistic ways of treating my anxiety and depression until finding the best fit. I have also done talk therapy sessions with her and that has been incredibly helpful in identifying negative thinking patterns as well as my strengths and solutions to managing difficulties with mood. I can honestly say that I am in a much better place emotionally than when I first started seeing her and truly believe that she has a great deal to do with that!",
+                "attribute": "Anonymous, Client of six years"
+            },
+            {
+                "statement": "I have had the privilege of knowing Marisa as a dear friend and colleague for the last 7 years. Throughout this time, in addition to attending trainings and participating in study groups together, we have worked collaboratively on several cases and I have witnessed first hand the progress patients make under her care. Marisa is a talented and conscientious clinician who brings an intelligent, caring, and thoughtful approach to her work. Her skill and depth of knowledge about psychotropic medication in combination with her emphasis on a holistic approach towards both mental and physical health, sets her apart from other practitioners. I would without hesitation refer any patient to her practice.",
                 "attribute": "Dr. Corie Gould, Psy.D., Licensed Clinical Psychologist"
             }
         ]
