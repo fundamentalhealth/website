@@ -23,6 +23,7 @@ export interface Main {
 export interface Services {
     title: string;
     servicesOffered: string[];
+    insuranceInformation: string[];
 }
 
 export interface ContactInfo {

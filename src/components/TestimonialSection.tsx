@@ -26,21 +26,20 @@ const TestimonialSection = forwardRef<HTMLDivElement | null, TestimonailSectionP
                             { props?.data !==undefined && <Typography align='left' variant='h4'>{props.data.title}</Typography> }
                         </Grid>
                         { props?.data !== undefined && props.data?.details.map((value, index)=>{
-                            if(testimonalLength % 2!=0)
-                                if(testimonalLength == index+1)
-                                {
-                                    return (
-                                        <Grid item md={12}>
-                                            <Grid container>
-                                                <Grid md={3} item />
-                                                <Grid md={6} item>
-                                                    <Typography align='left' key={index}>{value.statement}</Typography>
-                                                    <Typography align='left' variant='subtitle1'>- {value.attribute}</Typography>
-                                                </Grid>
+                            if(testimonalLength % 2!=0 && testimonalLength == index+1)
+                            {
+                                return (
+                                    <Grid item md={12}>
+                                        <Grid container>
+                                            <Grid md={3} item />
+                                            <Grid md={6} item>
+                                                <Typography align='left' key={index}>{value.statement}</Typography>
+                                                <Typography align='left' variant='subtitle1'>- {value.attribute}</Typography>
                                             </Grid>
                                         </Grid>
-                                    )
-                                }
+                                    </Grid>
+                                )
+                            }
                             else
                                 return (
                                     <Grid item md={6}>

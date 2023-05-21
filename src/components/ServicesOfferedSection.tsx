@@ -29,6 +29,13 @@ const ServicesOfferedSection = forwardRef<HTMLDivElement | null, ServicesOffered
                         <Box component='img' src={officeLeaves} sx={{width: "100%"}} />
                     </Grid>
                 </Grid>
+                <Grid container spacing={2}>
+                    <Grid item xs={12}>
+                        { props.data?.insuranceInformation !== undefined && props.data.insuranceInformation.map((value, index)=>{
+                            return (<Box><br /><Typography align='left'>{value}</Typography></Box>)
+                        })}
+                    </Grid>
+                </Grid>
             </Container>
         </Box>
         <Box sx={{backgroundColor: props.color}}>
