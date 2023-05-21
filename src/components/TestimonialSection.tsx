@@ -3,10 +3,13 @@ import { Container, Grid, Typography } from '@mui/material';
 
 import { Testimonials } from './HomePageProps';
 import LightDivider from './Divider/LightDivider';
-import { forwardRef } from 'react';
+import { ReactElement, ReactNode, forwardRef } from 'react'; 
 
 interface TestimonailSectionProps   {
-    data: Testimonials | undefined
+    data: Testimonials | undefined,
+    color: string,
+    divider: ReactElement;
+    children: ReactNode;
 }
 
 const TestimonialSection = forwardRef<HTMLDivElement | null, TestimonailSectionProps>(
@@ -17,7 +20,7 @@ const TestimonialSection = forwardRef<HTMLDivElement | null, TestimonailSectionP
         const testimonalLength = props.data !== undefined ? props.data?.details.length : 0;
         return (
         <Box ref={ref}>
-            <Box sx={{backgroundColor: '#f5f5f5'}}>
+            <Box sx={{backgroundColor: props.color}}>
                 <Container maxWidth={'lg'}>
                     <Grid container spacing={2} rowSpacing={0}>
                         <Grid item xs={12}>
@@ -50,9 +53,10 @@ const TestimonialSection = forwardRef<HTMLDivElement | null, TestimonailSectionP
                     </Grid>
                 </Container>
             </Box>
-            <Box sx={{backgroundColor: '#f5f5f5'}}>
-                <LightDivider position={{}}></LightDivider>
+            <Box sx={{backgroundColor: props.color}}>
+                {props.divider}
             </Box>
+            {props.children}
         </Box>
     )});
 

@@ -18,6 +18,8 @@ import { useRef, useEffect, useReducer, Reducer } from "react";
 import ContactSection from './ContactSection';
 import Footer from './Footer';
 import Skeleton from '@mui/material/Skeleton';
+import { useTheme } from '@mui/material/styles';
+import DarkDivider from './Divider/DarkDivider';
 
 interface State {
   ref: React.RefObject<HTMLDivElement>
@@ -92,49 +94,79 @@ const Home = () => {
   const scrollToAbout = () => {
     handleClickEvent(welcomeRef);
   }
-    
+
   const {data, loading} = useFetch("../../data/homepage.json");
 
-  if(loading)
-  return(
-    <Container maxWidth={'lg'}>
-      <Grid container spacing={2}>
-        <Grid item xs={12}>
-          <Skeleton variant="rectangular" height={25} sx={{marginBottom: '25px'}} />
-          <Skeleton variant="rectangular" height={500} />
-        </Grid>
-      </Grid>
-    </Container>
-  )
-  return (
-    <Box ref={mainRef}>
-      <GlobalStyles styles={{ ul: { margin: 0, padding: 0, listStyle: 'none' } }} />
-      <CssBaseline />
-      <AppNavigation appProps={{headerData: headersData, title: data?.contactInfo.companyShortName, click: (href: any)=>{handleClickEvent(href)}}}></AppNavigation>
-      <Box sx={ParentMainStyles}>
-        <Box  sx=
-            {{ 
-              ...BackgroundImageStyles,
-              backgroundImage: `url(${backgroundImage})`,
-            }}>
-        </Box>
-        <Box sx={ LogoParentStyles }>
-                            
-          <Box component='img' sx={ ArrowHolderStyles } src={logo} />
-            <Arrow click={scrollToAbout}></Arrow>
-        </Box>
-        <LightDivider position={{position: "absoute"}}></LightDivider>
-      </Box>
-        
-        <WelcomeSection ref={welcomeRef} data={data?.intro}></WelcomeSection>
-        <ProviderInfoSection ref ={providerRef} data={data?.provider}></ProviderInfoSection>
-        <ServicesOfferedSection ref={serviceRef} data={data?.services}></ServicesOfferedSection>
-        <TestimonialSection ref={testimonailRef} data={data?.testimonials}></TestimonialSection>
-        <ContactSection ref={contactRef} data={data?.contactInfo}></ContactSection>
-        <Footer></Footer>                
-    </Box>
+  const theme = useTheme();
 
-  )
+  if(loading)
+  {
+    return(
+      <Container maxWidth={'lg'}>
+        <Grid container spacing={2}>
+          <Grid item xs={12}>
+            <Skeleton variant="rectangular" height={25} sx={{marginBottom: '25px'}} />
+            <Skeleton variant="rectangular" height={500} />
+          </Grid>
+        </Grid>
+      </Container>
+    )
+  }
+  else
+  {
+    return (
+      <Box ref={mainRef}>
+        <GlobalStyles styles={{ ul: { margin: 0, padding: 0, listStyle: 'none' } }} />
+        <CssBaseline />
+        <AppNavigation appProps={{headerData: headersData, title: data?.contactInfo.companyShortName, click: (href: any)=>{handleClickEvent(href)}}}></AppNavigation>
+        <Box sx={ParentMainStyles}>
+          <Box  sx=
+              {{ 
+                ...BackgroundImageStyles,
+                backgroundImage: `url(${backgroundImage})`,
+              }}>
+          </Box>
+          <Box sx={ LogoParentStyles }>
+            <Box component='img' sx={ ArrowHolderStyles } src={logo} />
+            <Arrow click={scrollToAbout}></Arrow>
+          </Box>
+          <LightDivider position={{position: "absoute"}}></LightDivider>
+        </Box>
+        <WelcomeSection 
+          ref={welcomeRef} 
+          data={data?.intro} 
+          color={theme.palette.lightDivider.main} 
+          divider={<DarkDivider position={{}}></DarkDivider>}>
+        </WelcomeSection>
+        <ProviderInfoSection 
+          ref={providerRef} 
+          data={data?.provider} 
+          color={theme.palette.darkDivider.main}
+          divider={<LightDivider position={{}}></LightDivider>}>
+        </ProviderInfoSection>
+        <ServicesOfferedSection 
+          ref={serviceRef} 
+          data={data?.services}
+          color={theme.palette.lightDivider.main} 
+          divider={<DarkDivider position={{}}></DarkDivider>}>
+        </ServicesOfferedSection>
+        <TestimonialSection 
+          ref={testimonailRef} 
+          data={data?.testimonials}
+          color={theme.palette.darkDivider.main}
+          divider={<LightDivider position={{}}></LightDivider>}>
+        </TestimonialSection>
+        <ContactSection 
+          ref={contactRef} 
+          data={data?.contactInfo}
+          color={theme.palette.lightDivider.main} 
+          divider={<DarkDivider position={{}}></DarkDivider>}>
+        </ContactSection>
+        <Footer
+          color={theme.palette.darkDivider.main} />
+      </Box>
+    )
+  }
 }
 
 export default Home;

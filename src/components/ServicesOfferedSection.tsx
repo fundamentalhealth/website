@@ -1,13 +1,14 @@
 import Box from '@mui/material/Box';
 import { Container, Grid, Typography } from '@mui/material';
 import officeLeaves from './../assets/office-leaves.jpg'
-
 import { Services } from './HomePageProps';
-import DarkDivider from './Divider/DarkDivider';
-import { forwardRef } from 'react';
+import { ReactElement, ReactNode, forwardRef } from 'react'; 
 
 interface ServicesOfferedSectionProps   {
-    data: Services | undefined
+    data: Services | undefined,
+    color: string,
+    divider: ReactElement;
+    children: ReactNode;
 }
 
 const ServicesOfferedSection = forwardRef<HTMLDivElement | null, ServicesOfferedSectionProps>(
@@ -16,7 +17,7 @@ const ServicesOfferedSection = forwardRef<HTMLDivElement | null, ServicesOffered
     ) => {
     return (
     <Box ref={ref}>
-        <Box sx={{backgroundColor: 'white'}}>
+        <Box sx={{backgroundColor: props.color}}>
             <Container maxWidth={'lg'}>
                 <Grid container spacing={2}>
                     <Grid item md={8} sm={6} order={{ xs: 2, sm: 1 }}>
@@ -31,9 +32,10 @@ const ServicesOfferedSection = forwardRef<HTMLDivElement | null, ServicesOffered
                 </Grid>
             </Container>
         </Box>
-        <Box sx={{backgroundColor: 'white'}}>
-            <DarkDivider position={{}}></DarkDivider>
-        </Box>
+        <Box sx={{backgroundColor: props.color}}>
+                {props.divider}
+            </Box>
+        {props.children}
     </Box>
     )});
 
