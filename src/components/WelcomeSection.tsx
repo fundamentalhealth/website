@@ -8,7 +8,6 @@ interface WelcomeSectionProps   {
     data: Main | undefined,
     color: string,
     divider: ReactElement;
-    children: ReactNode;
 }
 
 const WelcomeSection = forwardRef<HTMLDivElement | null, WelcomeSectionProps>(
@@ -40,7 +39,6 @@ const WelcomeSection = forwardRef<HTMLDivElement | null, WelcomeSectionProps>(
             <Box sx={{backgroundColor: props.color}}>
                 {props.divider}
             </Box>
-            {props.children}
         </Box>
     )});
 
