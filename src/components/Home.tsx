@@ -1,8 +1,6 @@
 import Box from '@mui/material/Box';
 import CssBaseline from '@mui/material/CssBaseline';
 import GlobalStyles from '@mui/material/GlobalStyles';
-import './css/layout.css';
-import './css/arrow.css';
 import logo from './../assets/fundamental_health.svg'
 import backgroundImage from './../assets/pebbles_comp.jpg'
 import Arrow from './BouncingArrow';
