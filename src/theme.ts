@@ -4,7 +4,7 @@ import { red } from '@mui/material/colors';
 
 const PrimaryGrey = '#f5f5f5';
 
-const PrimaryWhite = 'white';
+const PrimaryWhite = '#ffffff';
 
 declare module '@mui/material/styles' {
   interface PaletteOptions  {
