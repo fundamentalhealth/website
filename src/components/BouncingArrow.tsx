@@ -2,7 +2,6 @@ import Box from '@mui/material/Box';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { Link } from '@mui/material';
 import { SxProps } from '@mui/system';
-
 import { BouncingObject } from './BouncingArrow.style';
 
 const Arrow = ({click} : {click  : any}) => {

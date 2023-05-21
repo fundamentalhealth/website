@@ -1,14 +1,10 @@
 import styles from '@emotion/styled';
 
-const partTwo = .7;
-const partThree = .9;
-
 interface BouncingArrowProps {
     partOnePosition: string;
     partTwoPosition: string;
     bounceRate: string;
 }
-
 
 export const BouncingObject = styles.div<BouncingArrowProps>`
     display: inline-block;
