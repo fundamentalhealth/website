@@ -8,7 +8,6 @@ interface ProviderInfoSectionProps  {
     data: Main | undefined,
     color: string,
     divider: ReactElement;
-    children: ReactNode;
 }
 
 const ProviderInfoSection = forwardRef<HTMLDivElement | null, ProviderInfoSectionProps>(
@@ -39,7 +38,6 @@ const ProviderInfoSection = forwardRef<HTMLDivElement | null, ProviderInfoSectio
             <Box sx={{backgroundColor: props.color}}>
                 {props.divider}
             </Box>
-            {props.children}
         </Box>
     )})
 

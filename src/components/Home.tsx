@@ -136,32 +136,27 @@ const Home = () => {
           ref={welcomeRef} 
           data={data?.intro} 
           color={theme.palette.lightDivider.main} 
-          divider={<DarkDivider position={{}}></DarkDivider>}>
-        </WelcomeSection>
+          divider={<DarkDivider position={{}}></DarkDivider>} />
         <ProviderInfoSection 
           ref={providerRef} 
           data={data?.provider} 
           color={theme.palette.darkDivider.main}
-          divider={<LightDivider position={{}}></LightDivider>}>
-        </ProviderInfoSection>
+          divider={<LightDivider position={{}}></LightDivider>} />
         <ServicesOfferedSection 
           ref={serviceRef} 
           data={data?.services}
           color={theme.palette.lightDivider.main} 
-          divider={<DarkDivider position={{}}></DarkDivider>}>
-        </ServicesOfferedSection>
+          divider={<DarkDivider position={{}}></DarkDivider>} />
         <TestimonialSection 
           ref={testimonailRef} 
           data={data?.testimonials}
           color={theme.palette.darkDivider.main}
-          divider={<LightDivider position={{}}></LightDivider>}>
-        </TestimonialSection>
+          divider={<LightDivider position={{}}></LightDivider>} />
         <ContactSection 
           ref={contactRef} 
           data={data?.contactInfo}
           color={theme.palette.lightDivider.main} 
-          divider={<DarkDivider position={{}}></DarkDivider>}>
-        </ContactSection>
+          divider={<DarkDivider position={{}}></DarkDivider>} />
         <Footer
           color={theme.palette.darkDivider.main} />
       </Box>

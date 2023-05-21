@@ -9,7 +9,6 @@ interface TestimonailSectionProps   {
     data: Testimonials | undefined,
     color: string,
     divider: ReactElement;
-    children: ReactNode;
 }
 
 const TestimonialSection = forwardRef<HTMLDivElement | null, TestimonailSectionProps>(
@@ -56,7 +55,6 @@ const TestimonialSection = forwardRef<HTMLDivElement | null, TestimonailSectionP
             <Box sx={{backgroundColor: props.color}}>
                 {props.divider}
             </Box>
-            {props.children}
         </Box>
     )});
 

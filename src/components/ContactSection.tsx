@@ -13,7 +13,6 @@ interface ContactSectionProps  {
     data: ContactInfo | undefined,
     color: string,
     divider: ReactElement;
-    children: ReactNode;
 }
 
 const ContactSection = forwardRef<HTMLDivElement | null, ContactSectionProps>(
@@ -91,7 +90,6 @@ const ContactSection = forwardRef<HTMLDivElement | null, ContactSectionProps>(
             <Box sx={{backgroundColor: props.color}}>
                 {props.divider}
             </Box>
-            {props.children}
         </Box>
     )})
 
