@@ -1,7 +1,7 @@
 import Box from '@mui/material/Box';
 import { Container, Grid, Typography } from '@mui/material';
 import waitingRoom from './../assets/waiting-room.jpg'
-import { ReactElement, ReactNode, forwardRef } from 'react'; 
+import { ReactElement, forwardRef } from 'react'; 
 import { Main } from './HomePageProps';
 
 interface WelcomeSectionProps   {

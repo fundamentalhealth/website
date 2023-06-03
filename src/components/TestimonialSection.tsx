@@ -2,8 +2,7 @@ import Box from '@mui/material/Box';
 import { Container, Grid, Typography } from '@mui/material';
 
 import { Testimonials } from './HomePageProps';
-import LightDivider from './Divider/LightDivider';
-import { ReactElement, ReactNode, forwardRef } from 'react'; 
+import { ReactElement, forwardRef } from 'react'; 
 
 interface TestimonailSectionProps   {
     data: Testimonials | undefined,
@@ -26,7 +25,7 @@ const TestimonialSection = forwardRef<HTMLDivElement | null, TestimonailSectionP
                             { props?.data !==undefined && <Typography align='left' variant='h4'>{props.data.title}</Typography> }
                         </Grid>
                         { props?.data !== undefined && props.data?.details.map((value, index)=>{
-                            if(testimonalLength % 2!=0 && testimonalLength == index+1)
+                            if(testimonalLength % 2!==0 && testimonalLength === index+1)
                             {
                                 return (
                                     <Grid item md={12}>

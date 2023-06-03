@@ -41,7 +41,7 @@ const initialContact: Contact = {
     body: ""
 }
 
-const ContactUsForm = ({} : {}) =>{
+const ContactUsForm = () =>{
 
     const [token, setToken] = useState('');
     const [postStatus, setPostStatus] = useState<{success: Boolean | null, loading: Boolean}>({success: null, loading: false});
@@ -104,9 +104,8 @@ const ContactUsForm = ({} : {}) =>{
 
     if(postStatus.success === null)
     {
-    return (
+        return (
         <>
-
             <Typography variant='h5' sx={{textAlign: 'left'}}>Send us a message</Typography>
             <form onSubmit={formik.handleSubmit}>
                 <Grid item container spacing={2}>

@@ -1,10 +1,6 @@
 import Box from '@mui/material/Box';
 import { Container, Grid, Typography } from '@mui/material';
 
-interface FooterSectionProps  {
-    color: string
-}
-
 const Footer = ({color}: {color: string}) => {
     return (
         <Box sx={{backgroundColor: color}}>
