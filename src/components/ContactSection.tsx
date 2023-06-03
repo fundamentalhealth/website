@@ -2,7 +2,7 @@ import Box from '@mui/material/Box';
 import { Button, Card, CardActions, CardContent, CardMedia, Container, Grid, Link, List, ListItem, ListItemIcon, ListItemText, Paper, Typography } from '@mui/material';
 import lobbyImage from './../assets/main-lobby.jpg'
 import officeImage from './../assets/outside.jpg'
-import { ReactElement, ReactNode, forwardRef } from 'react'; 
+import { ReactElement, forwardRef } from 'react'; 
 import PlaceIcon from '@mui/icons-material/Place';
 import PhoneIcon from '@mui/icons-material/Phone';
 import FaxIcon from '@mui/icons-material/Fax';
