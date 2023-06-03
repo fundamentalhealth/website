@@ -2,7 +2,7 @@ import Box from '@mui/material/Box';
 import { Container, Grid, Typography } from '@mui/material';
 import officeLeaves from './../assets/office-leaves.jpg'
 import { Services } from './HomePageProps';
-import { ReactElement, ReactNode, forwardRef } from 'react'; 
+import { ReactElement, forwardRef } from 'react'; 
 
 interface ServicesOfferedSectionProps   {
     data: Services | undefined,
