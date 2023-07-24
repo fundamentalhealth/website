@@ -7,7 +7,7 @@ import {
     useGoogleReCaptcha
   } from 'react-google-recaptcha-v3';
 import _ from 'lodash';
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import { PostToServer, ContactApi } from '../api/PostToServer';
 import TagManager from 'react-gtm-module';
 
@@ -43,11 +43,13 @@ const initialContact: Contact = {
 
 const ContactUsForm = () =>{
 
-    const [token, setToken] = useState('');
     const [postStatus, setPostStatus] = useState<{success: Boolean | null, loading: Boolean}>({success: null, loading: false});
 
     const postContactInfo = async (contact : Contact) => {
-        if(_.isEmpty(contact) || token === '') {
+
+        const token = await handleReCaptchaVerify();
+
+        if(_.isEmpty(contact) || token===undefined ||token === '') {
             return;
         }
 
@@ -78,7 +80,7 @@ const ContactUsForm = () =>{
     
     const { executeRecaptcha } = useGoogleReCaptcha();
 
-    const handleReCaptchaVerify = useCallback(async () => {
+    const handleReCaptchaVerify = async () => {
         
         if (!executeRecaptcha) {
             console.log('Execute recaptcha not yet available');
@@ -86,12 +88,8 @@ const ContactUsForm = () =>{
         }
         const token = await executeRecaptcha('contact_us');
 
-        setToken(token);
-    }, [executeRecaptcha]);
-
-    useEffect(() => {
-        handleReCaptchaVerify();
-    }, [handleReCaptchaVerify]);
+        return token;
+    };
 
     const formik = useFormik({
         initialValues: initialContact,
