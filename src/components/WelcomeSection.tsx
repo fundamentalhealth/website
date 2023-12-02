@@ -31,7 +31,7 @@ const WelcomeSection = forwardRef<HTMLDivElement | null, WelcomeSectionProps>(
                             </Grid>
                         </Grid>
                         <Grid item md={4} sm={6} order={{ xs: 1, sm: 2 }}>
-                            <Box component='img' src={waitingRoom} sx={{width: "100%"}} />
+                            <Box component='img' src={'./../assets/waiting-room.jpg'} sx={{width: "100%"}} />
                         </Grid>
                     </Grid>
                 </Container>
@@ -41,5 +41,7 @@ const WelcomeSection = forwardRef<HTMLDivElement | null, WelcomeSectionProps>(
             </Box>
         </Box>
     )});
+
+    WelcomeSection.displayName = 'WelcomeSection';
 
 export default WelcomeSection;

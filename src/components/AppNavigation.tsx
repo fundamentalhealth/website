@@ -98,9 +98,9 @@ import {
     };
   
     const getDrawerChoices = () => {
-      return appProps.headerData.map(({ label, divRef }) => {
+      return appProps.headerData.map(({ label, divRef }, index) => {
         return (
-          <List>
+          <List key={index}>
             <ListItem>
               <Link
               {...{
@@ -118,11 +118,11 @@ import {
     };
   
     const getMenuButtons = () => {
-      return appProps.headerData.map(({ label, divRef }) => {
+      return appProps.headerData.map(({ label, divRef }, index) => {
         return (
-          <Button
+          <Button 
+            key={index}
             {...{
-              key: label,
               color: 'inherit'
             }}
             sx={{     

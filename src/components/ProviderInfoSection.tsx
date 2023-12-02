@@ -20,7 +20,7 @@ const ProviderInfoSection = forwardRef<HTMLDivElement | null, ProviderInfoSectio
                 <Container maxWidth={'lg'}>
                     <Grid container spacing={2}>
                         <Grid item md={4} sm={6}>
-                            <Box component='img' src={providerImage} sx={{width: "100%"}} />
+                            <Box component='img' src={'./../assets/marisa.jpg'} sx={{width: "100%"}} />
                         </Grid>
                         <Grid item md={8} sm={6}>
                             <Grid container spacing={2}>
@@ -40,5 +40,7 @@ const ProviderInfoSection = forwardRef<HTMLDivElement | null, ProviderInfoSectio
             </Box>
         </Box>
     )})
+
+    ProviderInfoSection.displayName = 'ProviderInfoSection';
 
 export default ProviderInfoSection;

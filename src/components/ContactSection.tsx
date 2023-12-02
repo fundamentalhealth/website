@@ -29,7 +29,7 @@ const ContactSection = forwardRef<HTMLDivElement | null, ContactSectionProps>(
                         </Grid>
                         <Grid item md={6} xs={12} order={{ xs: 3, md: 1}}>
                             <Paper sx={{height:'100%', width:'100%'}}>
-                                <Box component='img' src={officeImage} sx={{width:'100%', height:'100%', objectFit:'cover'}} />
+                                <img src={'./../assets/outside.jpg'} style={{width:'100%', height:'100%', objectFit:'cover'}} />
                             </Paper>
                         </Grid>
                         <Grid item md={6} xs={12} order={{ xs: 1, md: 2}}>
@@ -81,7 +81,7 @@ const ContactSection = forwardRef<HTMLDivElement | null, ContactSectionProps>(
                         </Grid>
                         <Grid item md={6} xs={12} order={{ xs: 4 }}>
                             <Paper sx={{height:'100%', width:'100%'}}>
-                                <Box component='img' src={lobbyImage} sx={{objectFit:'cover', width:'100%', height:'100%'}} />
+                                <Box component='img' src={'./../assets/main-lobby.jpg'} sx={{objectFit:'cover', width:'100%', height:'100%'}} />
                             </Paper>
                         </Grid>
                     </Grid>
@@ -92,5 +92,7 @@ const ContactSection = forwardRef<HTMLDivElement | null, ContactSectionProps>(
             </Box>
         </Box>
     )})
+
+    ContactSection.displayName = 'ContactSection';
 
 export default ContactSection;

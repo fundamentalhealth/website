@@ -28,7 +28,7 @@ const TestimonialSection = forwardRef<HTMLDivElement | null, TestimonailSectionP
                             if(testimonalLength % 2!==0 && testimonalLength === index+1)
                             {
                                 return (
-                                    <Grid item md={12}>
+                                    <Grid key={index} item md={12}>
                                         <Grid container>
                                             <Grid md={3} item />
                                             <Grid md={6} item>
@@ -55,5 +55,7 @@ const TestimonialSection = forwardRef<HTMLDivElement | null, TestimonailSectionP
             </Box>
         </Box>
     )});
+
+    TestimonialSection.displayName = 'TestimonialSection';
 
 export default TestimonialSection;

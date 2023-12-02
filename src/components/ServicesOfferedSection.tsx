@@ -22,17 +22,17 @@ const ServicesOfferedSection = forwardRef<HTMLDivElement | null, ServicesOffered
                     <Grid item md={8} sm={6} order={{ xs: 2, sm: 1 }}>
                         { props.data?.servicesOffered !== undefined && <Typography align='left' variant='h4'>{props.data.title}</Typography> }
                         { props.data?.servicesOffered !== undefined && props.data.servicesOffered.map((value, index)=>{
-                            return (<Box><br /><Typography align='left'>{value}</Typography></Box>)
+                            return (<Box key={index}><br /><Typography align='left'>{value}</Typography></Box>)
                         })}
                     </Grid>
                     <Grid item md={4} sm={6} order={{ xs: 1, sm: 2 }}>
-                        <Box component='img' src={officeLeaves} sx={{width: "100%"}} />
+                        <Box component='img' src={'./../assets/office-leaves.jpg'} sx={{width: "100%"}} />
                     </Grid>
                 </Grid>
                 <Grid container spacing={2}>
                     <Grid item xs={12}>
                         { props.data?.insuranceInformation !== undefined && props.data.insuranceInformation.map((value, index)=>{
-                            return (<Box><br /><Typography align='left'>{value}</Typography></Box>)
+                            return (<Box key={index}><br /><Typography align='left'>{value}</Typography></Box>)
                         })}
                     </Grid>
                 </Grid>
@@ -43,5 +43,7 @@ const ServicesOfferedSection = forwardRef<HTMLDivElement | null, ServicesOffered
             </Box>
     </Box>
     )});
+
+    ServicesOfferedSection.displayName = 'ServicesOfferedSection';
 
 export default ServicesOfferedSection;

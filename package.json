@@ -1,6 +1,6 @@
 {
   "name": "fundamental-health",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
   "dependencies": {
     "@emotion/react": "^11.10.6",
@@ -16,23 +16,22 @@
     "@types/react-dom": "^18.0.0",
     "formik": "^2.2.9",
     "lodash": "^4.17.21",
+    "next": "^14.0.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-google-recaptcha-v3": "^1.10.1",
     "react-gtm-module": "^2.0.11",
     "react-helmet-async": "^1.3.0",
     "react-query": "^3.39.3",
-    "react-scripts": "5.0.1",
     "typescript": "^4.4.2",
     "web-vitals": "^2.1.0",
     "yup": "^1.1.1"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build:dev": "SET NODE_ENV=development & react-scripts build",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
   },
   "eslintConfig": {
     "extends": [
@@ -54,6 +53,28 @@
   },
   "devDependencies": {
     "@types/lodash": "^4.14.194",
-    "@types/react-gtm-module": "^2.0.1"
-  }
+    "@types/react-gtm-module": "^2.0.1",
+    "typescript": "^5",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "eslint": "^8",
+    "eslint-config-next": "14.0.3"
+  },
+  "description": "This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fundamentalhealth/website.git"
+  },
+  "keywords": [
+    "Fundamental",
+    "Health"
+  ],
+  "author": "mclaysen",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/fundamentalhealth/website/issues"
+  },
+  "homepage": "https://github.com/fundamentalhealth/website#readme"
 }
