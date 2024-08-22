@@ -8,7 +8,9 @@
 # database or a cache. For examples, see the Awesome Compose repository:
 # https://github.com/docker/awesome-compose
 services:
-  server:
+  ui:
+    container_name: fundamental-health-ui
+    image: ghcr.io/fundamentalhealth/fundamental-health-ui:latest
     build:
       context: .
     environment:
