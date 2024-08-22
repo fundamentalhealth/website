@@ -20,8 +20,8 @@ jobs:
         run: docker build . -t fundamental-health-ui
       - name: Build and push Docker image
         run: |
-          docker-compose build --no-cache
-          docker-compose push
+          docker compose build --no-cache
+          docker compose push
   deploy:
     runs-on: ubuntu-latest
     name: Deploy to server
@@ -42,7 +42,7 @@ jobs:
       - name: copy docker compose files
         run: |
             set -x
-            scp -P ${{ secrets.SSH_PORT }} -i ~/.ssh/id_rsa ./compose.prod.yaml ${{ vars.SERVER_USERNAME }}@${{ vars.SERVER_HOST }}:~/web-app
+            scp -P ${{ vars.SSH_PORT }} -i ~/.ssh/id_rsa ./compose.prod.yaml ${{ vars.SERVER_USERNAME }}@${{ vars.SERVER_HOST }}:~/web-app
       
       - name: SSH and pull Docker image on server
         run: |
