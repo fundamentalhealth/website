@@ -38,11 +38,18 @@ jobs:
             chmod 600 ~/.ssh/id_rsa
             touch ~/.ssh/known_hosts
             ssh-keyscan -p ${{ vars.SSH_PORT }} ${{ vars.SERVER_HOST }} >> ~/.ssh/known_hosts
-      
+
+      - name: Create secrets file
+        run: |
+          echo "REACT_APP_RECAPTCHA_KEY=${{ vars.PROD_RECAPTCHA }}" >> .env
+          echo "REACT_APP_SITE_VERIFICATION=${{ vars.PROD_SITE_VERIFICATION }}" >> .env
+          echo "REACT_APP_GTM_ID=${{ vars.PROD_GTM }}" >> .env
+          echo "REACT_APP_API_URL=${{ vars.DEV_API_URL }}" >> .env    
+
       - name: copy docker compose files
         run: |
             set -x
-            scp -P ${{ vars.SSH_PORT }} -i ~/.ssh/id_rsa ./compose.prod.yaml ${{ vars.SERVER_USERNAME }}@${{ vars.SERVER_HOST }}:~/web-app
+            scp -P ${{ vars.SSH_PORT }} -i ~/.ssh/id_rsa ./.env ./compose.prod.yaml ${{ vars.SERVER_USERNAME }}@${{ vars.SERVER_HOST }}:~/web-app
       
       - name: SSH and pull Docker image on server
         run: |
