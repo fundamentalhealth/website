@@ -18,6 +18,13 @@ jobs:
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GHCR_TOKEN }}
 
+      - name: Create secrets file
+        run: |
+          echo "REACT_APP_RECAPTCHA_KEY=${{ vars.PROD_RECAPTCHA }}" >> .env
+          echo "REACT_APP_SITE_VERIFICATION=${{ vars.PROD_SITE_VERIFICATION }}" >> .env
+          echo "REACT_APP_GTM_ID=${{ vars.PROD_GTM }}" >> .env
+          echo "REACT_APP_API_URL=${{ vars.DEV_API_URL }}" >> .env    
+
       - name: Build and push Docker image
         run: |
           docker compose build --no-cache
