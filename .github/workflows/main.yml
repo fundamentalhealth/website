@@ -63,9 +63,10 @@ jobs:
               set -x
               ssh -i ~/.ssh/id_rsa -p ${{ vars.SSH_PORT }} ${{ vars.SERVER_USERNAME }}@${{ vars.SERVER_HOST }} << 'EOF'
                 echo ${{ secrets.GHCR_TOKEN }} | docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin
-                docker compose down --volumes --rmi all
-                docker compose build --no-cache
-                docker compose up -d
+                docker stop fundamental-health-ui
+                docker rm fundamental-health-ui
+                docker pull ghcr.io/fundamentalhealth/fundamental-health-ui
+                docker run -p 5001:3000  --env-file ~/web-app/.env --name fundamental-health-ui ghcr.io/fundamentalhealth/fundamental-health-ui
                 docker logout
                 exit
               EOF
