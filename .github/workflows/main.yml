@@ -65,7 +65,7 @@ jobs:
                 echo ${{ secrets.GHCR_TOKEN }} | docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin
                 docker stop fundamental-health-ui
                 docker rm fundamental-health-ui
-                docker compose -f ~/web-app/compose.prod.yaml up -d
+                docker compose -f ~/web-app/compose.prod.yaml up
                 docker logout
                 exit
               EOF
