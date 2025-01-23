@@ -19,9 +19,9 @@ services:
     ports:
       - 5001:3000
     networks:
-      - proxy
+      - app_proxy
 networks:
-  proxy:
+  app_proxy:
     external: true
 
 # The commented out section below is an example of how to define a PostgreSQL
