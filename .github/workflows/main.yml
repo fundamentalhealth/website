@@ -56,7 +56,7 @@ jobs:
       - name: copy docker compose files
         run: |
             set -x
-            scp -P ${{ vars.SSH_PORT }} -i ~/.ssh/id_rsa ./.env ./compose.yaml ${{ vars.SERVER_USERNAME }}@${{ vars.SERVER_HOST }}:~/web-app
+            scp -P ${{ vars.SSH_PORT }} -i ~/.ssh/id_rsa ./.env ./compose.prod.yaml ${{ vars.SERVER_USERNAME }}@${{ vars.SERVER_HOST }}:~/web-app
       
       - name: SSH and pull Docker image on server
         run: |
@@ -65,8 +65,7 @@ jobs:
                 echo ${{ secrets.GHCR_TOKEN }} | docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin
                 docker stop fundamental-health-ui
                 docker rm fundamental-health-ui
-                docker pull ghcr.io/fundamentalhealth/fundamental-health-ui
-                docker run -p 5001:3000  --env-file ~/web-app/.env --name fundamental-health-ui ghcr.io/fundamentalhealth/fundamental-health-ui
+                docker compose -f compose.prod.yaml up -d
                 docker logout
                 exit
               EOF
