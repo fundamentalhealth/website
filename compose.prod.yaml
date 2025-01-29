@@ -13,7 +13,7 @@ services:
     image: ghcr.io/fundamentalhealth/fundamental-health-ui:latest
     restart: unless-stopped
     env_file:
-      - ~/web-app/.env
+      - ".env"
     environment:
       NODE_ENV: production
     ports:
