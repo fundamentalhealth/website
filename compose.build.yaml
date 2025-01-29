@@ -11,6 +11,10 @@ services:
   ui:
     container_name: fundamental-health-ui
     restart: unless-stopped
+    env_file:
+      - ".env"
+    environment:
+      NODE_ENV: production
     build: 
       context: .
       dockerfile: Dockerfile
