@@ -27,8 +27,8 @@ jobs:
 
       - name: Build and push Docker image
         run: |
-          docker compose build --no-cache
-          docker compose push
+          docker compose -f compose.yaml -f compose.build.yaml build --no-cache
+          docker compose -f compose.yaml -f compose.build.yaml push
   deploy:
     runs-on: ubuntu-latest
     name: Deploy to server
@@ -64,8 +64,9 @@ jobs:
               ssh -i ~/.ssh/id_rsa -p ${{ vars.SSH_PORT }} ${{ vars.SERVER_USERNAME }}@${{ vars.SERVER_HOST }} << 'EOF'
                 echo ${{ secrets.GHCR_TOKEN }} | docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin
                 docker stop fundamental-health-ui
-                docker rm fundamental-health-ui
-                docker compose -f ~/web-app/compose.prod.yaml up
+                docker compose -f ~/web-app/compose.prod.yaml down --volumes --rmi all
+                docker compose -f ~/web-app/compose.prod.yaml build
+                docker compose -f ~/web-app/compose.prod.yaml up -d
                 docker logout
                 exit
               EOF
