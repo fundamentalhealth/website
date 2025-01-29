@@ -50,34 +50,20 @@ RUN npm install -g typescript
 # Copy the rest of the source files into the image.
 COPY . .
 # Run the build script.
-RUN yarn run build
+RUN yarn build
 
 
 ################################################################################
 # Create a new stage to run the application with minimal runtime dependencies
 # where the necessary files are copied from the build stage.
-FROM base as final
-
-# Use production node environment by default.
-# ENV NODE_ENV production
-
-RUN chown -R node:node /usr/src/app
-
-# Run the application as a non-root user.
-USER node
-
-# Copy package.json so that package manager commands can be used.
-COPY package.json .
+# Production Stage
+FROM nginx:stable-alpine AS production
 
 # Copy the production dependencies from the deps stage and also
 # the built application from the build stage into the image.
-COPY --from=deps /usr/src/app/node_modules ./node_modules
-COPY --from=build /usr/src/app/public ./public
-COPY src /usr/src/app/src
-COPY tsconfig.json ./
 
-# Expose the port that the application listens on.
-EXPOSE 5001
 
-# Run the application.
-CMD yarn start
+COPY --from=build /usr/src/app/build /var/www/html/
+COPY ./default.conf /etc/nginx/conf.d
+EXPOSE 3000
+CMD ["nginx", "-g", "daemon off;"]
