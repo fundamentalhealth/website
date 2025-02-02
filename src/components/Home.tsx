@@ -20,6 +20,8 @@ import Footer from './Footer';
 import Skeleton from '@mui/material/Skeleton';
 import { useTheme } from '@mui/material/styles';
 import DarkDivider from './Divider/DarkDivider';
+import { WebsiteProps } from "../components/HomePageProps"
+
 
 interface State {
   ref: React.RefObject<HTMLDivElement>
@@ -95,7 +97,7 @@ const Home = () => {
     handleClickEvent(welcomeRef);
   }
 
-  const {data, loading} = useFetch("../../data/homepage.json");
+  const {data, loading} = useFetch<WebsiteProps>("../../data/homepage.json");
 
   const theme = useTheme();
 

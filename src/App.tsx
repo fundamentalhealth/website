@@ -7,29 +7,36 @@ import { ThemeProvider } from '@emotion/react';
 import theme from './theme';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import { GoogleReCaptchaProvider } from 'react-google-recaptcha-v3';
+import { useFetch } from './api/useFetch';
+import { EnvironmentVariables } from './components/EnvProps';
 
 const queryClient = new QueryClient()
 
-const tagManagerArgs = {
-  gtmId: process.env.REACT_APP_GTM_ID === undefined ? '' : process.env.REACT_APP_GTM_ID,
-  events: {
-    contactSubmit: 'Contact Submit'
-  }
-}
-
 function App() {
+  const { data, loading } = useFetch<EnvironmentVariables>("./data/vars.json");
+  if(loading)
+  {
+    return <></>
+  }
+  const tagManagerArgs = {
+    gtmId: data === null ? '' : data.REACT_APP_GTM_ID,
+    events: {
+      contactSubmit: 'Contact Submit'
+    }
+  }
+
   TagManager.initialize(tagManagerArgs);
   
   return (
     <HelmetProvider>
       <GoogleReCaptchaProvider
-        reCaptchaKey={process.env.REACT_APP_RECAPTCHA_KEY === undefined ? '' : process.env.REACT_APP_RECAPTCHA_KEY}
+        reCaptchaKey={data === null ? '' : data.REACT_APP_RECAPTCHA_KEY}
         language='en'
       >
         <QueryClientProvider client={queryClient}>
           <div className="App">
             <Helmet>
-              <meta name="google-site-verification" content={process.env.REACT_APP_SITE_VERIFICATION} />
+              <meta name="google-site-verification" content={data == null ? '' : data.REACT_APP_SITE_VERIFICATION} />
               <meta name="description" content="FundaMental Health - Owner Marisa Karcz Claysen" />
               <meta name="robots" content="index,follow" />
               <link rel="icon" href="/fundamental_health.ico"></link>

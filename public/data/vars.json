@@ -1,0 +1,6 @@
+{
+    "REACT_APP_RECAPTCHA_KEY": "",
+    "REACT_APP_SITE_VERIFICATION": "",
+    "REACT_APP_GTM_ID": "",
+    "REACT_APP_API_URL": "https://localhost:8000"
+}
