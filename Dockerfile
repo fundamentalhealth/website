@@ -65,5 +65,10 @@ FROM nginx:stable-alpine AS production
 
 COPY --from=build /usr/src/app/build /var/www/html/
 COPY ./default.conf /etc/nginx/conf.d
+COPY ./entrypoint.sh /entrypoint.sh
+COPY ./vars.json /vars.json
+RUN chmod +x /entrypoint.sh
+
 EXPOSE 3000
-CMD ["nginx", "-g", "daemon off;"]
+ENTRYPOINT [ "/entrypoint.sh" ]
+#CMD ["nginx", "-g", "daemon off;"]

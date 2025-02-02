@@ -75,6 +75,7 @@ COPY --from=deps /usr/src/app/node_modules ./node_modules
 COPY --from=build /usr/src/app/public ./public
 COPY src /usr/src/app/src
 COPY tsconfig.json ./
+COPY vars.json /var/www/html/data/vars.json
 
 # Expose the port that the application listens on.
 EXPOSE 5001
