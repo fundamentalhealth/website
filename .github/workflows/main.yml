@@ -25,6 +25,17 @@ jobs:
           echo "REACT_APP_GTM_ID=${{ vars.PROD_GTM }}" >> .env
           echo "REACT_APP_API_URL=${{ vars.DEV_API_URL }}" >> .env    
 
+      - name: Create secrets JSON
+        run: |
+          cat <<EOF > vars.json
+          {
+            "REACT_APP_RECAPTCHA_KEY": "${{ vars.PROD_RECAPTCHA }}",
+            "REACT_APP_SITE_VERIFICATION": "${{ vars.PROD_SITE_VERIFICATION }}",
+            "REACT_APP_GTM_ID": "${{ vars.PROD_GTM }}",
+            "REACT_APP_API_URL": "${{ vars.DEV_API_URL }}"
+          }
+          EOF
+
       - name: Build and push Docker image
         run: |
           docker compose -f compose.yaml -f compose.build.yaml build --no-cache
