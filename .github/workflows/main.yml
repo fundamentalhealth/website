@@ -59,7 +59,7 @@ jobs:
             "REACT_APP_GTM_ID": "${{ vars.PROD_GTM }}",
             "REACT_APP_API_URL": "${{ vars.PROD_API }}"
           }
-          EOF      
+          EOF
 
       - name: copy docker compose files
         run: |
