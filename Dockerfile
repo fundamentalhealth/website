@@ -71,5 +71,5 @@ RUN chmod +x /entrypoint.sh
 
 EXPOSE 3000
 EXPOSE 3001
-ENTRYPOINT [ "/entrypoint.sh" ]
-#CMD ["nginx", "-g", "daemon off;"]
+#ENTRYPOINT [ "/entrypoint.sh" ]
+CMD ["nginx", "-g", "daemon off;"]
