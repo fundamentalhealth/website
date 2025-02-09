@@ -18,24 +18,6 @@ jobs:
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GHCR_TOKEN }}
 
-      - name: Create secrets file
-        run: |
-          echo "REACT_APP_RECAPTCHA_KEY=${{ vars.PROD_RECAPTCHA }}" >> .env
-          echo "REACT_APP_SITE_VERIFICATION=${{ vars.PROD_SITE_VERIFICATION }}" >> .env
-          echo "REACT_APP_GTM_ID=${{ vars.PROD_GTM }}" >> .env
-          echo "REACT_APP_API_URL=${{ vars.DEV_API_URL }}" >> .env    
-
-      - name: Create secrets JSON
-        run: |
-          cat <<EOF > vars.json
-          {
-            "REACT_APP_RECAPTCHA_KEY": "${{ vars.PROD_RECAPTCHA }}",
-            "REACT_APP_SITE_VERIFICATION": "${{ vars.PROD_SITE_VERIFICATION }}",
-            "REACT_APP_GTM_ID": "${{ vars.PROD_GTM }}",
-            "REACT_APP_API_URL": "${{ vars.DEV_API_URL }}"
-          }
-          EOF
-
       - name: Build and push Docker image
         run: |
           docker compose -f compose.yaml -f compose.build.yaml build --no-cache
@@ -57,38 +39,56 @@ jobs:
             touch ~/.ssh/known_hosts
             ssh-keyscan -p ${{ vars.SSH_PORT }} ${{ vars.SERVER_HOST }} >> ~/.ssh/known_hosts
 
-      - name: Create secrets file
+      - name: Create test secrets JSON
         run: |
-          echo "REACT_APP_RECAPTCHA_KEY=${{ vars.PROD_RECAPTCHA }}" >> .env
-          echo "REACT_APP_SITE_VERIFICATION=${{ vars.PROD_SITE_VERIFICATION }}" >> .env
-          echo "REACT_APP_GTM_ID=${{ vars.PROD_GTM }}" >> .env
-          echo "REACT_APP_API_URL=${{ vars.DEV_API_URL }}" >> .env    
-      
-      - name: Create secrets JSON
+          cat <<EOF > vars.test.json
+          {
+            "REACT_APP_RECAPTCHA_KEY": "${{ vars.DEV_RECAPTCHA }}",
+            "REACT_APP_SITE_VERIFICATION": "${{ vars.DEV_SITE_VERIFICATION }}",
+            "REACT_APP_GTM_ID": "${{ vars.DEV_GTM }}",
+            "REACT_APP_API_URL": "${{ vars.DEV_API_URL }}"
+          }
+          EOF
+
+      - name: Create prod secrets JSON
         run: |
           cat <<EOF > vars.json
           {
             "REACT_APP_RECAPTCHA_KEY": "${{ vars.PROD_RECAPTCHA }}",
             "REACT_APP_SITE_VERIFICATION": "${{ vars.PROD_SITE_VERIFICATION }}",
             "REACT_APP_GTM_ID": "${{ vars.PROD_GTM }}",
-            "REACT_APP_API_URL": "${{ vars.DEV_API_URL }}"
+            "REACT_APP_API_URL": "${{ vars.PROD_API }}"
           }
-          EOF
+          EOF      
 
       - name: copy docker compose files
         run: |
             set -x
             scp -P ${{ vars.SSH_PORT }} -i ~/.ssh/id_rsa ./vars.json ./compose.prod.yaml ${{ vars.SERVER_USERNAME }}@${{ vars.SERVER_HOST }}:~/web-app
       
-      - name: SSH and pull Docker image on server
+      - name: SSH and pull test Docker image on server
         run: |
               set -x
               ssh -i ~/.ssh/id_rsa -p ${{ vars.SSH_PORT }} ${{ vars.SERVER_USERNAME }}@${{ vars.SERVER_HOST }} << 'EOF'
                 echo ${{ secrets.GHCR_TOKEN }} | docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin
                 docker stop fundamental-health-ui
-                docker compose -f ~/web-app/compose.prod.yaml down --volumes --rmi all
-                docker compose -f ~/web-app/compose.prod.yaml build
-                docker compose -f ~/web-app/compose.prod.yaml up -d
+                docker compose -f ~/web-app/compose.test.yaml --profile test down
+                docker compose -f ~/web-app/compose.test.yaml --profile test pull
+                docker compose -f ~/web-app/compose.test.yaml --profile test up -d
+                docker logout
+                exit
+              EOF
+        shell: bash
+
+      - name: SSH and pull prod Docker image on server
+        run: |
+              set -x
+              ssh -i ~/.ssh/id_rsa -p ${{ vars.SSH_PORT }} ${{ vars.SERVER_USERNAME }}@${{ vars.SERVER_HOST }} << 'EOF'
+                echo ${{ secrets.GHCR_TOKEN }} | docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin
+                docker stop fundamental-health-ui
+                docker compose -f ~/web-app/compose.prod.yaml --profile prod down
+                docker compose -f ~/web-app/compose.prod.yaml --profile prod pull
+                docker compose -f ~/web-app/compose.prod.yaml --profile prod up -d
                 docker logout
                 exit
               EOF

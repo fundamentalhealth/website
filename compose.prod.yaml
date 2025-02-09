@@ -6,6 +6,9 @@ services:
       NODE_ENV: production
     ports:
       - 5001:3000
+    volumes:
+      - ./vars.json:/var/www/html/data/vars.json
+    profiles: [prod]
     networks:
       - app_proxy
 networks:
