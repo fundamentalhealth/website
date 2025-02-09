@@ -64,7 +64,7 @@ jobs:
       - name: copy docker compose files
         run: |
             set -x
-            scp -P ${{ vars.SSH_PORT }} -i ~/.ssh/id_rsa ./vars.json ./compose.prod.yaml ${{ vars.SERVER_USERNAME }}@${{ vars.SERVER_HOST }}:~/web-app
+            scp -P ${{ vars.SSH_PORT }} -i ~/.ssh/id_rsa ./vars.json ./vars.test.json ./compose.test.yaml ./compose.prod.yaml ${{ vars.SERVER_USERNAME }}@${{ vars.SERVER_HOST }}:~/web-app
       
       - name: SSH and pull test Docker image on server
         run: |
