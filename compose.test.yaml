@@ -5,13 +5,13 @@ services:
     environment:
       NODE_ENV: test
     ports:
-      - 5002:3000
+      - 5002:3001
     networks:
       - app_proxy_test
     volumes:
       - ./vars.test.json:/var/www/html/data/vars.json
     profiles: [test]
 networks:
-  app_proxy:
+  app_proxy_test:
     external: true
 
