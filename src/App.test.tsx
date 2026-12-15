@@ -65,6 +65,18 @@ test.each(['/api', '../api'])('accepts a relative API base URL: %s', async apiUr
   expect(await screen.findByTestId('site')).toHaveTextContent(apiUrl);
 });
 
+test('removes trailing slashes from the API base URL', async () => {
+  fetchMock.mockResolvedValue({
+    ok: true,
+    json: async () => ({ ...config, REACT_APP_API_URL: 'https://example.test/api///' })
+  });
+
+  render(<App />);
+
+  expect(await screen.findByTestId('site')).toHaveTextContent('https://example.test/api');
+  expect(screen.getByTestId('site')).not.toHaveTextContent('https://example.test/api/');
+});
+
 test.each([
   ['missing field', { ...config, REACT_APP_GTM_ID: undefined }],
   ['wrong field type', { ...config, REACT_APP_API_URL: 123 }],

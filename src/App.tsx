@@ -52,7 +52,7 @@ function App() {
               <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"/>
             </Helmet>
             <ThemeProvider theme={theme}>
-              <Home apiUrl={data.REACT_APP_API_URL}></Home>
+              <Home apiUrl={data.REACT_APP_API_URL.replace(/\/+$/, '')}></Home>
             </ThemeProvider>
           </div>
         </QueryClientProvider>

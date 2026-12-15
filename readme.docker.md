@@ -13,8 +13,9 @@ Set these environment variables when starting the container:
 - `REACT_APP_API_URL`: optional API base URL; leave empty for a same-origin API.
 
 The startup script generates `data/vars.json` from these values before Nginx
-starts. Values are public to browsers; do not put secrets in them. The same
-image can be used in every environment.
+starts and serves it with `Cache-Control: no-store`. Values are public to
+browsers; do not put secrets in them. The same image can be used in every
+environment.
 
 To test the configuration generator without Docker, install `jq` and run
 `sh tests/entrypoint.test.sh`.
