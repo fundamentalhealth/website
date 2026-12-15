@@ -2,6 +2,34 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Local setup
+
+Install dependencies and create a local runtime configuration:
+
+```sh
+yarn install --frozen-lockfile
+cp public/data/vars.local.example.json public/data/vars.json
+yarn start
+```
+
+Edit `public/data/vars.json` with the development values. The existing
+`.env.development` contains the corresponding `REACT_APP_*` values, but the
+application now reads these settings from JSON instead. The example's `N/A`
+values let the site load but do not enable integrations such as reCAPTCHA.
+All four settings must be strings and the reCAPTCHA key must not be blank.
+Use the development API base URL for `REACT_APP_API_URL`, without a query or
+fragment, or an empty string for a same-origin API. The GTM ID and
+site-verification value can be empty.
+
+The local JSON file is Git-ignored and excluded from the Docker build. Runtime
+configuration is served to every browser and must never contain secrets. The
+application loads the same `data/vars.json` path in every environment. The
+container generates that file from its environment variables at startup; see
+the [Docker documentation](readme.docker.md).
+
+Local Docker or Compose is not required. Run `yarn test` and `yarn build` to
+validate changes.
+
 ## Available Scripts
 
 In the project directory, you can run:

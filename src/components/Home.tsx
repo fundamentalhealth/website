@@ -32,7 +32,7 @@ interface Action {
   value: React.RefObject<HTMLDivElement> | undefined
 }
 
-const Home = () => {
+const Home = ({apiUrl}: {apiUrl: string}) => {
   const scrollOffset = 70;
 
   const mainRef = useRef<HTMLDivElement>(null);
@@ -97,7 +97,7 @@ const Home = () => {
     handleClickEvent(welcomeRef);
   }
 
-  const {data, loading} = useFetch<WebsiteProps>("../../data/homepage.json");
+  const {data, loading, error} = useFetch<WebsiteProps>("../../data/homepage.json");
 
   const theme = useTheme();
 
@@ -113,6 +113,10 @@ const Home = () => {
         </Grid>
       </Container>
     )
+  }
+  else if (error)
+  {
+    return <p role="alert">Unable to load site content. {error}</p>
   }
   else
   {
@@ -157,6 +161,7 @@ const Home = () => {
         <ContactSection 
           ref={contactRef} 
           data={data?.contactInfo}
+          apiUrl={apiUrl}
           color={theme.palette.lightDivider.main} 
           divider={<DarkDivider position={{}}></DarkDivider>} />
         <Footer

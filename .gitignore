@@ -11,6 +11,10 @@
 
 # production
 /build
+/public/data/vars.json
+/public/data/vars.local.json
+/vars.prod.env
+/vars.test.env
 
 # misc
 .DS_Store

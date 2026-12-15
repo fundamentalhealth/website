@@ -8,11 +8,10 @@ import PhoneIcon from '@mui/icons-material/Phone';
 import FaxIcon from '@mui/icons-material/Fax';
 import { ContactInfo } from './HomePageProps';
 import ContactUsForm from './ContactUsForm';
-import { EnvironmentVariables } from '../components/EnvProps';
-import { useFetch } from '../api/useFetch';
 
 interface ContactSectionProps  {
     data: ContactInfo | undefined,
+    apiUrl: string,
     color: string,
     divider: ReactElement;
 }
@@ -21,13 +20,6 @@ const ContactSection = forwardRef<HTMLDivElement | null, ContactSectionProps>(
     (
         props, ref
     ) => {
-    const {data, loading} = useFetch<EnvironmentVariables>("../../data/vars.json")
-    
-    if(loading)
-    {
-        return <>Loading form</>
-    }
-
     return (
         <Box ref={ref}>  
             <Box sx={{backgroundColor: props.color}}>
@@ -85,7 +77,7 @@ const ContactSection = forwardRef<HTMLDivElement | null, ContactSectionProps>(
                         </Grid>
                         <Grid item md={6} xs={12} order={{ xs: 2, md: 3}}>
                             <Paper sx={{padding:2, height:'100%'}}>
-                                <ContactUsForm url={data == null ? "" : data.REACT_APP_API_URL}></ContactUsForm>
+                                <ContactUsForm url={props.apiUrl}></ContactUsForm>
                             </Paper>
                         </Grid>
                         <Grid item md={6} xs={12} order={{ xs: 4 }}>

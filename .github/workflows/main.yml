@@ -8,6 +8,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+      - name: Test runtime configuration
+        run: sh tests/entrypoint.test.sh
       - name: Build the Docker image
         uses: docker/setup-buildx-action@v3
 
@@ -20,8 +22,8 @@ jobs:
 
       - name: Build and push Docker image
         run: |
-          docker compose -f compose.yaml -f compose.build.yaml build --no-cache
-          docker compose -f compose.yaml -f compose.build.yaml push
+          docker compose -f compose.build.yaml build --no-cache
+          docker compose -f compose.build.yaml push
   deploy:
     runs-on: ubuntu-latest
     name: Deploy to server
@@ -39,39 +41,60 @@ jobs:
             touch ~/.ssh/known_hosts
             ssh-keyscan -p ${{ vars.SSH_PORT }} ${{ vars.SERVER_HOST }} >> ~/.ssh/known_hosts
 
-      - name: Create test secrets JSON
+      - name: Create deployment environment files
+        env:
+          DEV_RECAPTCHA: ${{ vars.DEV_RECAPTCHA }}
+          DEV_SITE_VERIFICATION: ${{ vars.DEV_SITE_VERIFICATION }}
+          DEV_GTM: ${{ vars.DEV_GTM }}
+          DEV_API_URL: ${{ vars.DEV_API_URL }}
+          PROD_RECAPTCHA: ${{ vars.PROD_RECAPTCHA }}
+          PROD_SITE_VERIFICATION: ${{ vars.PROD_SITE_VERIFICATION }}
+          PROD_GTM: ${{ vars.PROD_GTM }}
+          PROD_API: ${{ vars.PROD_API }}
         run: |
-          cat <<EOF > vars.test.json
-          {
-            "REACT_APP_RECAPTCHA_KEY": "${{ vars.DEV_RECAPTCHA }}",
-            "REACT_APP_SITE_VERIFICATION": "${{ vars.DEV_SITE_VERIFICATION }}",
-            "REACT_APP_GTM_ID": "${{ vars.DEV_GTM }}",
-            "REACT_APP_API_URL": "${{ vars.DEV_API_URL }}"
+          node <<'NODE'
+          const fs = require('fs');
+          for (const name of ['DEV_RECAPTCHA', 'PROD_RECAPTCHA']) {
+            if (!process.env[name]?.trim()) {
+              throw new Error(`${name} must be set`);
+            }
           }
-          EOF
-
-      - name: Create prod secrets JSON
-        run: |
-          cat <<EOF > vars.json
-          {
-            "REACT_APP_RECAPTCHA_KEY": "${{ vars.PROD_RECAPTCHA }}",
-            "REACT_APP_SITE_VERIFICATION": "${{ vars.PROD_SITE_VERIFICATION }}",
-            "REACT_APP_GTM_ID": "${{ vars.PROD_GTM }}",
-            "REACT_APP_API_URL": "${{ vars.PROD_API }}"
-          }
-          EOF
+          const quote = value => '"' + value
+            .replaceAll('\\', '\\\\')
+            .replaceAll('"', '\\"')
+            .replaceAll('\n', '\\n')
+            .replaceAll('\r', '\\r')
+            .replaceAll('\t', '\\t')
+            .replaceAll('$', () => '$$') + '"';
+          const writeConfig = (file, values) => {
+            fs.writeFileSync(file, Object.entries(values)
+              .map(([key, value]) => `${key}=${quote(value)}`).join('\n') + '\n');
+          };
+          writeConfig('vars.test.env', {
+            REACT_APP_RECAPTCHA_KEY: process.env.DEV_RECAPTCHA,
+            REACT_APP_SITE_VERIFICATION: process.env.DEV_SITE_VERIFICATION,
+            REACT_APP_GTM_ID: process.env.DEV_GTM,
+            REACT_APP_API_URL: process.env.DEV_API_URL
+          });
+          writeConfig('vars.prod.env', {
+            REACT_APP_RECAPTCHA_KEY: process.env.PROD_RECAPTCHA,
+            REACT_APP_SITE_VERIFICATION: process.env.PROD_SITE_VERIFICATION,
+            REACT_APP_GTM_ID: process.env.PROD_GTM,
+            REACT_APP_API_URL: process.env.PROD_API
+          });
+          NODE
 
       - name: copy docker compose files
         run: |
             set -x
-            scp -P ${{ vars.SSH_PORT }} -i ~/.ssh/id_rsa ./vars.json ./vars.test.json ./compose.test.yaml ./compose.prod.yaml ${{ vars.SERVER_USERNAME }}@${{ vars.SERVER_HOST }}:~/web-app
+            scp -P ${{ vars.SSH_PORT }} -i ~/.ssh/id_rsa ./vars.prod.env ./vars.test.env ./compose.test.yaml ./compose.prod.yaml ${{ vars.SERVER_USERNAME }}@${{ vars.SERVER_HOST }}:~/web-app
       
       - name: SSH and pull test Docker image on server
         run: |
               set -x
               ssh -i ~/.ssh/id_rsa -p ${{ vars.SSH_PORT }} ${{ vars.SERVER_USERNAME }}@${{ vars.SERVER_HOST }} << 'EOF'
+                set -e
                 echo ${{ secrets.GHCR_TOKEN }} | docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin
-                docker stop fundamental-health-ui
                 docker compose -f ~/web-app/compose.test.yaml --profile test down
                 docker compose -f ~/web-app/compose.test.yaml --profile test pull
                 docker compose -f ~/web-app/compose.test.yaml --profile test up -d
@@ -84,8 +107,8 @@ jobs:
         run: |
               set -x
               ssh -i ~/.ssh/id_rsa -p ${{ vars.SSH_PORT }} ${{ vars.SERVER_USERNAME }}@${{ vars.SERVER_HOST }} << 'EOF'
+                set -e
                 echo ${{ secrets.GHCR_TOKEN }} | docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin
-                docker stop fundamental-health-ui
                 docker compose -f ~/web-app/compose.prod.yaml --profile prod down
                 docker compose -f ~/web-app/compose.prod.yaml --profile prod pull
                 docker compose -f ~/web-app/compose.prod.yaml --profile prod up -d

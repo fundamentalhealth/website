@@ -63,13 +63,13 @@ FROM nginx:stable-alpine AS production
 # the built application from the build stage into the image.
 
 
+RUN apk add --no-cache jq
 COPY --from=build /usr/src/app/build /var/www/html/
 COPY ./default.conf /etc/nginx/conf.d
 COPY ./entrypoint.sh /entrypoint.sh
-COPY ./vars.json /vars.json
 RUN chmod +x /entrypoint.sh
 
 EXPOSE 3000
 EXPOSE 3001
-#ENTRYPOINT [ "/entrypoint.sh" ]
+ENTRYPOINT ["/bin/sh", "-c", "/entrypoint.sh > /var/www/html/data/vars.json && exec /docker-entrypoint.sh \"$@\"", "--"]
 CMD ["nginx", "-g", "daemon off;"]

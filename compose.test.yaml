@@ -2,14 +2,14 @@ services:
   ui-test:
     container_name: fundamental-health-ui-test
     image: ghcr.io/fundamentalhealth/fundamental-health-ui:latest
+    env_file:
+      - ./vars.test.env
     environment:
       NODE_ENV: test
     ports:
       - 5002:3001
     networks:
       - app_proxy_test
-    volumes:
-      - ./vars.test.json:/var/www/html/data/vars.json
     profiles: [test]
 networks:
   app_proxy_test:

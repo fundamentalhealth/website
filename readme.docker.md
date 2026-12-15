@@ -1,9 +1,24 @@
-### Building and running your application
+### Local development
 
-When you're ready, start your application by running:
-`docker compose up --build`.
+Local development uses Yarn rather than Docker. See [the README](README.md)
+for setup and validation instructions.
 
-Your application will be available at http://localhost:5001.
+### Runtime configuration
+
+Set these environment variables when starting the container:
+
+- `REACT_APP_RECAPTCHA_KEY`: required, nonempty reCAPTCHA site key.
+- `REACT_APP_SITE_VERIFICATION`: optional site-verification value.
+- `REACT_APP_GTM_ID`: optional Google Tag Manager ID.
+- `REACT_APP_API_URL`: optional API base URL; leave empty for a same-origin API.
+
+The startup script generates `data/vars.json` from these values before Nginx
+starts. Values are public to browsers; do not put secrets in them. The same
+image can be used in every environment. The existing deployment temporarily
+provides these variables through environment files.
+
+To test the configuration generator without Docker, install `jq` and run
+`sh tests/entrypoint.test.sh`.
 
 ### Deploying your application to the cloud
 

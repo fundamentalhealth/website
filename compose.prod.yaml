@@ -2,12 +2,12 @@ services:
   ui:
     container_name: fundamental-health-ui
     image: ghcr.io/fundamentalhealth/fundamental-health-ui:latest
+    env_file:
+      - ./vars.prod.env
     environment:
       NODE_ENV: production
     ports:
       - 5001:3000
-    volumes:
-      - ./vars.json:/var/www/html/data/vars.json
     profiles: [prod]
     networks:
       - app_proxy
