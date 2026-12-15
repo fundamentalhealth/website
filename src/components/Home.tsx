@@ -32,7 +32,7 @@ interface Action {
   value: React.RefObject<HTMLDivElement> | undefined
 }
 
-const Home = ({apiUrl}: {apiUrl: string}) => {
+const Home = ({apiUrl, contactFormEnabled}: {apiUrl: string, contactFormEnabled: boolean}) => {
   const scrollOffset = 70;
 
   const mainRef = useRef<HTMLDivElement>(null);
@@ -162,6 +162,7 @@ const Home = ({apiUrl}: {apiUrl: string}) => {
           ref={contactRef} 
           data={data?.contactInfo}
           apiUrl={apiUrl}
+          contactFormEnabled={contactFormEnabled}
           color={theme.palette.lightDivider.main} 
           divider={<DarkDivider position={{}}></DarkDivider>} />
         <Footer

@@ -31,14 +31,10 @@ function App() {
   }
 
   TagManager.initialize(tagManagerArgs);
+  const contactFormEnabled = data.REACT_APP_CONTACT_FORM_ENABLED !== false;
   
-  return (
-    <HelmetProvider>
-      <GoogleReCaptchaProvider
-        reCaptchaKey={data.REACT_APP_RECAPTCHA_KEY}
-        language='en'
-      >
-        <QueryClientProvider client={queryClient}>
+  const site = (
+    <QueryClientProvider client={queryClient}>
           <div className="App">
             <Helmet>
               <meta name="google-site-verification" content={data.REACT_APP_SITE_VERIFICATION} />
@@ -52,11 +48,19 @@ function App() {
               <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"/>
             </Helmet>
             <ThemeProvider theme={theme}>
-              <Home apiUrl={data.REACT_APP_API_URL.replace(/\/+$/, '')}></Home>
+              <Home apiUrl={data.REACT_APP_API_URL.replace(/\/+$/, '')} contactFormEnabled={contactFormEnabled}></Home>
             </ThemeProvider>
           </div>
-        </QueryClientProvider>
-      </GoogleReCaptchaProvider>
+    </QueryClientProvider>
+  );
+
+  return (
+    <HelmetProvider>
+      {contactFormEnabled ? (
+        <GoogleReCaptchaProvider reCaptchaKey={data.REACT_APP_RECAPTCHA_KEY} language='en'>
+          {site}
+        </GoogleReCaptchaProvider>
+      ) : site}
     </HelmetProvider>
   );
 }

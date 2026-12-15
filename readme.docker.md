@@ -7,10 +7,14 @@ for setup and validation instructions.
 
 Set these environment variables when starting the container:
 
-- `REACT_APP_RECAPTCHA_KEY`: required, nonempty reCAPTCHA site key.
+- `REACT_APP_CONTACT_FORM_ENABLED`: `true` (default) or `false`. Set to `false`
+  to hide the message form while keeping the address, phone, and map.
+- `REACT_APP_RECAPTCHA_KEY`: nonempty reCAPTCHA site key when the form is enabled;
+  not required when it is disabled.
 - `REACT_APP_SITE_VERIFICATION`: optional site-verification value.
 - `REACT_APP_GTM_ID`: optional Google Tag Manager ID.
-- `REACT_APP_API_URL`: optional API base URL; leave empty for a same-origin API.
+- `REACT_APP_API_URL`: optional API base URL; leave empty for a same-origin API
+  or when the form is disabled.
 
 The startup script generates `data/vars.json` from these values before Nginx
 starts and serves it with `Cache-Control: no-store`. Values are public to
@@ -28,9 +32,9 @@ Successful pushes to this repository publish one image to
 SHA. Pull requests run checks without publishing.
 
 The workflow records the image digest in the job output and run summary.
-Promote that digest between environments rather than relying on a mutable tag.
-Publishing does not deploy the image. Existing server containers are not
-automatically updated.
+The infrastructure repository can pin that digest or the commit-SHA tag when
+deploying. Publishing does not deploy the image. Existing server containers are
+not automatically updated.
 
 Publishing uses GitHub's built-in token. The GHCR package must grant this
 repository's Actions workflow write access; an existing package may need to be

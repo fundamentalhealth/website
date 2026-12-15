@@ -2,15 +2,15 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-jest.mock('./components/Home', () => ({ apiUrl }: { apiUrl: string }) => (
-  <div data-testid="site">{apiUrl}</div>
+jest.mock('./components/Home', () => ({ apiUrl, contactFormEnabled }: { apiUrl: string, contactFormEnabled: boolean }) => (
+  <div data-testid="site" data-contact-form-enabled={String(contactFormEnabled)}>{apiUrl}</div>
 ));
 jest.mock('react-gtm-module', () => ({
   __esModule: true,
   default: { initialize: jest.fn() }
 }));
 jest.mock('react-google-recaptcha-v3', () => ({
-  GoogleReCaptchaProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>
+  GoogleReCaptchaProvider: ({ children }: { children: React.ReactNode }) => <div data-testid="recaptcha-provider">{children}</div>
 }));
 
 const config = {
@@ -34,8 +34,27 @@ test('loads runtime configuration before rendering the site', async () => {
 
   expect(screen.getByRole('status')).toHaveTextContent('Loading site configuration');
   expect(await screen.findByTestId('site')).toHaveTextContent(config.REACT_APP_API_URL);
+  expect(screen.getByTestId('site')).toHaveAttribute('data-contact-form-enabled', 'true');
+  expect(screen.getByTestId('recaptcha-provider')).toBeInTheDocument();
   expect(fetchMock).toHaveBeenCalledTimes(1);
   expect(fetchMock).toHaveBeenCalledWith('/data/vars.json');
+});
+
+test('disables the contact form and reCAPTCHA without an API or key', async () => {
+  fetchMock.mockResolvedValue({
+    ok: true,
+    json: async () => ({
+      ...config,
+      REACT_APP_CONTACT_FORM_ENABLED: false,
+      REACT_APP_RECAPTCHA_KEY: '',
+      REACT_APP_API_URL: ''
+    })
+  });
+
+  render(<App />);
+
+  expect(await screen.findByTestId('site')).toHaveAttribute('data-contact-form-enabled', 'false');
+  expect(screen.queryByTestId('recaptcha-provider')).not.toBeInTheDocument();
 });
 
 test('allows optional integrations and a same-origin API', async () => {
@@ -81,6 +100,7 @@ test.each([
   ['missing field', { ...config, REACT_APP_GTM_ID: undefined }],
   ['wrong field type', { ...config, REACT_APP_API_URL: 123 }],
   ['blank field', { ...config, REACT_APP_RECAPTCHA_KEY: '  ' }],
+  ['non-boolean contact form flag', { ...config, REACT_APP_CONTACT_FORM_ENABLED: 'false' }],
   ['invalid API URL', { ...config, REACT_APP_API_URL: 'javascript:alert(1)' }],
   ['non-object', null]
 ])('shows an error for configuration with a %s', async (_description, invalidConfig) => {

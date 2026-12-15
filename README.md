@@ -16,10 +16,12 @@ Edit `public/data/vars.json` with the development values. The existing
 `.env.development` contains the corresponding `REACT_APP_*` values, but the
 application now reads these settings from JSON instead. The example's `N/A`
 values let the site load but do not enable integrations such as reCAPTCHA.
-All four settings must be strings and the reCAPTCHA key must not be blank.
-Use the development API base URL for `REACT_APP_API_URL`, without a query or
-fragment, or an empty string for a same-origin API. The GTM ID and
-site-verification value can be empty.
+Set the boolean `REACT_APP_CONTACT_FORM_ENABLED` to `false` to hide the message
+form while keeping the contact details. It defaults to `true` when omitted.
+The other settings must be strings; the reCAPTCHA key must not be blank when the
+form is enabled. Use the development API base URL for `REACT_APP_API_URL`,
+without a query or fragment, or an empty string for a same-origin API or when
+the form is disabled. The GTM ID and site-verification value can be empty.
 
 The local JSON file is Git-ignored and excluded from the Docker build. Runtime
 configuration is served to every browser and must never contain secrets. The
