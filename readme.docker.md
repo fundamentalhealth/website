@@ -14,24 +14,30 @@ Set these environment variables when starting the container:
 
 The startup script generates `data/vars.json` from these values before Nginx
 starts. Values are public to browsers; do not put secrets in them. The same
-image can be used in every environment. The existing deployment temporarily
-provides these variables through environment files.
+image can be used in every environment.
 
 To test the configuration generator without Docker, install `jq` and run
 `sh tests/entrypoint.test.sh`.
 
-### Deploying your application to the cloud
+### Publishing images
 
-First, build your image, e.g.: `docker build -t myapp .`.
-If your cloud uses a different CPU architecture than your development
-machine (e.g., you are on a Mac M1 and your cloud provider is amd64),
-you'll want to build the image for that platform, e.g.:
-`docker build --platform=linux/amd64 -t myapp .`.
+CI runs the application and runtime-configuration tests and builds the app.
+Successful pushes to this repository publish one image to
+`ghcr.io/fundamentalhealth/fundamental-health-ui`, tagged with the full commit
+SHA. Pull requests run checks without publishing.
 
-Then, push it to your registry, e.g. `docker push myregistry.com/myapp`.
+The workflow records the image digest in the job output and run summary.
+Promote that digest between environments rather than relying on a mutable tag.
+Publishing does not deploy the image. Existing server containers are not
+automatically updated.
 
-Consult Docker's [getting started](https://docs.docker.com/go/get-started-sharing/)
-docs for more detail on building and pushing.
+Publishing uses GitHub's built-in token. The GHCR package must grant this
+repository's Actions workflow write access; an existing package may need to be
+linked or granted access in its package settings.
+
+The remaining `compose.prod.yaml` and `compose.test.yaml` files are legacy
+deployment references. They are no longer used by CI and reference `latest`;
+do not use them to select a release.
 
 ### References
 * [Docker's Node.js guide](https://docs.docker.com/language/nodejs/)
