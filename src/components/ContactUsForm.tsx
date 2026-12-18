@@ -11,7 +11,6 @@ import { useState } from 'react';
 import { PostToServer, ContactApi } from '../api/PostToServer';
 import TagManager from 'react-gtm-module';
 
-
 const validationSchema = yup.object({
     firstName: yup
         .string()
@@ -41,7 +40,7 @@ const initialContact: Contact = {
     body: ""
 }
 
-const ContactUsForm = () =>{
+const ContactUsForm = ({url}: {url: string}) => {
 
     const [postStatus, setPostStatus] = useState<{success: Boolean | null, loading: Boolean}>({success: null, loading: false});
 
@@ -63,7 +62,7 @@ const ContactUsForm = () =>{
         });
         try
         {
-            const result = await PostToServer(process.env.REACT_APP_API_URL+'/BAL/EmailHandler.php', contactApi);
+            const result = await PostToServer(url+'/BAL/EmailHandler.php', contactApi);
             if(result.ok){
                 setPostStatus({success: true, loading: false});
             }

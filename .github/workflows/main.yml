@@ -1,58 +1,64 @@
-name: fundamental-health-ui-deploy
-on: [push]
+name: Build and publish
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
 
 jobs:
-  staging:
-    name: Deploy to staging
+  checks:
     runs-on: ubuntu-latest
-    env:
-      REACT_APP_RECAPTCHA_KEY: ${{ vars.DEV_RECAPTCHA }}
-      REACT_APP_SITE_VERIFICATION: ${{ vars.DEV_SITE_VERIFICATION }}
-      REACT_APP_GTM_ID: ${{ vars.DEV_GTM }}
-      REACT_APP_API_URL: ${{ vars.DEV_API }}
     steps:
-      - uses: actions/checkout@v3
-      - name: Create Artifact
-        uses: ./.github/actions/build
-      - name: Download artifact
-        uses: actions/download-artifact@v3
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          name: fundamental-health-ui-artifact
-          path: build
-      - name: Deploy Code - Staging
-        uses: wangyucode/sftp-upload-action@v2.0.2
-        with:
-          localDir: 'build'
-          host: ${{ secrets.SERVER_ADDRESS }}
-          port: ${{ secrets.SERVER_PORT }}
-          username: ${{ secrets.SERVER_USER }}
-          password: ${{ secrets.SERVER_PASSWORD }}
-          remoteDir: '/fundamentalhealthdev/'
-  production:
-    if: github.ref_name == 'main'
-    name: Deploy to production
+          node-version: 20.11.1
+          cache: yarn
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+      - name: Test application
+        run: CI=true yarn test --watchAll=false --runInBand
+      - name: Test runtime configuration
+        run: sh tests/entrypoint.test.sh
+      - name: Build application
+        run: CI=true yarn build
+
+  publish:
+    if: github.event_name == 'push' && github.repository == 'fundamentalhealth/website'
+    needs: checks
     runs-on: ubuntu-latest
-    env:
-      REACT_APP_RECAPTCHA_KEY: ${{ vars.PROD_RECAPTCHA }}
-      REACT_APP_SITE_VERIFICATION: ${{ vars.PROD_SITE_VERIFICATION }}
-      REACT_APP_GTM_ID: ${{ vars.PROD_GTM }}
-      REACT_APP_API_URL: ${{ vars.PROD_API }}
-    needs: [staging]
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      digest: ${{ steps.image.outputs.digest }}
     steps:
-      - uses: actions/checkout@v3
-      - name: Create Artifact
-        uses: ./.github/actions/build
-      - name: Download artifact
-        uses: actions/download-artifact@v3
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
-          name: fundamental-health-ui-artifact
-          path: build
-      - name: Deploy Code - Production
-        uses: wangyucode/sftp-upload-action@v2.0.2
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and publish image
+        id: image
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
-          localDir: 'build'
-          host: ${{ secrets.SERVER_ADDRESS }}
-          port: ${{ secrets.SERVER_PORT }}
-          username: ${{ secrets.SERVER_USER }}
-          password: ${{ secrets.SERVER_PASSWORD }}
-          remoteDir: '/fundamentalhealthmain/'
+          context: .
+          push: true
+          tags: ghcr.io/fundamentalhealth/fundamental-health-ui:${{ github.sha }}
+      - name: Record image digest
+        env:
+          IMAGE_DIGEST: ${{ steps.image.outputs.digest }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          {
+            echo '### Published image'
+            printf 'Tag: `ghcr.io/fundamentalhealth/fundamental-health-ui:%s`\n\n' "$COMMIT_SHA"
+            printf 'Digest: `ghcr.io/fundamentalhealth/fundamental-health-ui@%s`\n' "$IMAGE_DIGEST"
+          } >> "$GITHUB_STEP_SUMMARY"

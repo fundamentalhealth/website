@@ -11,6 +11,8 @@ import ContactUsForm from './ContactUsForm';
 
 interface ContactSectionProps  {
     data: ContactInfo | undefined,
+    apiUrl: string,
+    contactFormEnabled: boolean,
     color: string,
     divider: ReactElement;
 }
@@ -74,14 +76,16 @@ const ContactSection = forwardRef<HTMLDivElement | null, ContactSectionProps>(
                                 </CardActions>
                             </Card>
                         </Grid>
-                        <Grid item md={6} xs={12} order={{ xs: 2, md: 3}}>
-                            <Paper sx={{padding:2, height:'100%'}}>
-                                <ContactUsForm></ContactUsForm>
-                            </Paper>
-                        </Grid>
-                        <Grid item md={6} xs={12} order={{ xs: 4 }}>
+                        {props.contactFormEnabled && (
+                            <Grid item md={6} xs={12} order={{ xs: 2, md: 3}}>
+                                <Paper sx={{padding:2, height:'100%'}}>
+                                    <ContactUsForm url={props.apiUrl}></ContactUsForm>
+                                </Paper>
+                            </Grid>
+                        )}
+                        <Grid item md={props.contactFormEnabled ? 6 : 12} xs={12} order={{ xs: 4 }}>
                             <Paper sx={{height:'100%', width:'100%'}}>
-                                <Box component='img' src={lobbyImage} sx={{objectFit:'cover', width:'100%', height:'100%'}} />
+                                <Box component='img' src={lobbyImage} sx={{objectFit:'cover', width:'100%', height:'100%', maxHeight: props.contactFormEnabled ? undefined : 400}} />
                             </Paper>
                         </Grid>
                     </Grid>
