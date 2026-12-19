@@ -38,7 +38,10 @@ not automatically updated.
 
 Publishing uses GitHub's built-in token. The GHCR package must grant this
 repository's Actions workflow write access; an existing package may need to be
-linked or granted access in its package settings.
+linked or granted access in its package settings. Check the Actions run for
+the pushed commit before selecting its image: both checks and publishing must
+succeed. Before removing old deployment credentials, verify that the default
+branch and any other active workflows no longer need them.
 
 The remaining `compose.prod.yaml` and `compose.test.yaml` files are legacy
 deployment references. They are no longer used by CI and reference `latest`;
